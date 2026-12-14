@@ -4,6 +4,7 @@ import type { PgBoss } from "pg-boss";
 import type { Logger } from "pino";
 import { BACKGROUND_POLL_SECONDS } from "../polling.js";
 import { runAccessRequests, runFamilyInvites } from "./access.js";
+import { runReviewAlerts, runSilentDevices } from "./admin.js";
 import { handleAlert } from "./alerts.js";
 import { runDigest, runMorning } from "./digest.js";
 import type { PushSender } from "./send.js";
@@ -17,17 +18,27 @@ export interface PushJobs {
   morningNow(): Promise<Awaited<ReturnType<typeof runMorning>>>;
   /** Announces new family invites and access requests now (same schedule). */
   accessNow(): Promise<Awaited<ReturnType<typeof runAccessRequests>>>;
+  /** Announces new review queue items and silent source phones to the admins now (same schedule). */
+  adminNow(): Promise<{ review: Awaited<ReturnType<typeof runReviewAlerts>>; devices: Awaited<ReturnType<typeof runSilentDevices>> }>;
 }
 
 /**
- * Web Push jobs on the worker's pg-boss instance: family invites, access requests for the admins, the morning
+ * Web Push jobs on the worker's pg-boss instance: family invites, access requests, review queue and silent phone
+ * alerts for the admins, the morning
  * plan, deadline reminders and the evening digest (checked every 5 minutes) and push-alert jobs enqueued after extractions.
  */
 export async function registerPushJobs(
   boss: PgBoss,
   pool: pg.Pool,
   logger: Logger,
-  deps: { sender: PushSender; digestWindowMinutes: number; now?: () => Date; digestSchedule?: string | null },
+  deps: {
+    sender: PushSender;
+    digestWindowMinutes: number;
+    /** Hours without contact before a source phone counts as silent (DEVICE_SILENT_HOURS). */
+    deviceSilentHours?: number;
+    now?: () => Date;
+    digestSchedule?: string | null;
+  },
 ): Promise<PushJobs> {
   const now = deps.now ?? (() => new Date());
   await boss.createQueue(DIGEST_QUEUE, { policy: "singleton" });
@@ -42,8 +53,13 @@ export async function registerPushJobs(
     await runFamilyInvites(digestDeps);
     return runAccessRequests(digestDeps);
   };
+  const adminNow = async () => ({
+    review: await runReviewAlerts(digestDeps),
+    devices: await runSilentDevices({ ...digestDeps, silentHours: deps.deviceSilentHours ?? 12 }, now()),
+  });
   await boss.work(DIGEST_QUEUE, { pollingIntervalSeconds: BACKGROUND_POLL_SECONDS }, async () => {
     await accessNow();
+    await adminNow();
     await morningNow();
     await digestNow();
   });
@@ -54,5 +70,5 @@ export async function registerPushJobs(
   });
 
   logger.info("push jobs started");
-  return { digestNow, morningNow, accessNow };
+  return { digestNow, morningNow, accessNow, adminNow };
 }

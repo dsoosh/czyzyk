@@ -124,6 +124,7 @@ export default defineRailway(() => {
       VAPID_PRIVATE_KEY: preserve(),
       VAPID_SUBJECT: preserve(),
       DIGEST_WINDOW_MINUTES: "120",
+      DEVICE_SILENT_HOURS: "12",
     },
   });
 

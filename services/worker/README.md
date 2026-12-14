@@ -15,7 +15,7 @@ Logi i `sync_log` zawierają tylko identyfikatory, liczby i kody błędów – n
 
 ## Powiadomienia push
 
-Worker wysyła też Web Push (dawniej osobna usługa `cron`; kod w `src/push/`): co 5 minut sprawdza, komu wysłać wieczorny skrót („Jutro: …”), a po ekstrakcji obsługuje zadania `push-alert` (dzień wolny, płatność, sprawa – każdy alert raz). Kolejka alertów budzi się przez LISTEN/NOTIFY pg-boss, więc alert idzie od razu. Bez `VAPID_*` worker działa, a push jest wyłączony. Klucze: `npm run vapid:generate -w @czyzyk/worker`.
+Worker wysyła też Web Push (dawniej osobna usługa `cron`; kod w `src/push/`): co 5 minut sprawdza, komu wysłać wieczorny skrót („Jutro: …”), a po ekstrakcji obsługuje zadania `push-alert` (dzień wolny, płatność, sprawa – każdy alert raz). W tym samym pięciominutowym sprawdzeniu admin dostaje powiadomienia o prośbach o dostęp, nowych elementach w kolejce przeglądu (jedno zbiorcze na sprawdzenie) i o telefonie-źródle, który nie łączy się dłużej niż `DEVICE_SILENT_HOURS` (`src/push/admin.ts`; każdy rodzaj można wyłączyć w ustawieniach). Kolejka alertów budzi się przez LISTEN/NOTIFY pg-boss, więc alert idzie od razu. Bez `VAPID_*` worker działa, a push jest wyłączony. Klucze: `npm run vapid:generate -w @czyzyk/worker`.
 
 Odpytywanie kolejek (`src/polling.ts`): ekstrakcja co 10 s, pozostałe co 30 s – każde zapytanie to ruch do Supabase liczony przez Railway.
 
@@ -31,6 +31,7 @@ Wszystkie w [`.env.example`](.env.example). Wymagane: `DATABASE_URL`, `ANTHROPIC
 | `EXTRACTION_CONTEXT_MESSAGES` | 50 | liczba wcześniejszych wiadomości w prompcie |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | – | Web Push; bez nich powiadomienia są wyłączone |
 | `DIGEST_WINDOW_MINUTES` | 120 | jak długo po wybranej godzinie można jeszcze wysłać zaległy skrót |
+| `DEVICE_SILENT_HOURS` | 12 | po ilu godzinach bez kontaktu telefonu-źródła admin dostaje powiadomienie (7–168; telefon łączy się najrzadziej co 6 godz.) |
 
 ## Ewaluacja promptu
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadWorkerConfig } from "../config.js";
 import { pushConfig } from "./config.js";
-import { dateRange, eventLabel, formatAmount, paymentLabel, truncate } from "./format.js";
+import { andOthers, dateRange, eventLabel, formatAmount, paymentLabel, truncate } from "./format.js";
 
 describe("format", () => {
   it("daty i kwoty po polsku", () => {
@@ -52,7 +52,14 @@ describe("pushConfig", () => {
   };
 
   it("push działa przy pełnej parze VAPID i poprawnym subject", () => {
-    expect(pushConfig(loadWorkerConfig(base))).toMatchObject({ VAPID_SUBJECT: "mailto:rodzina@example.com", DIGEST_WINDOW_MINUTES: 120 });
+    expect(pushConfig(loadWorkerConfig(base))).toMatchObject({
+      VAPID_SUBJECT: "mailto:rodzina@example.com",
+      DIGEST_WINDOW_MINUTES: 120,
+      DEVICE_SILENT_HOURS: 12,
+    });
+    expect(pushConfig(loadWorkerConfig({ ...base, DEVICE_SILENT_HOURS: "24" }))).toMatchObject({ DEVICE_SILENT_HOURS: 24 });
+    // A working phone syncs at least every 6 hours: a lower threshold would alert about it.
+    expect(() => loadWorkerConfig({ ...base, DEVICE_SILENT_HOURS: "6" })).toThrow(/DEVICE_SILENT_HOURS/);
     expect(() => loadWorkerConfig({ ...base, VAPID_SUBJECT: "rodzina@example.com" })).toThrow(/VAPID_SUBJECT/);
   });
 
@@ -60,5 +67,19 @@ describe("pushConfig", () => {
     const { VAPID_PUBLIC_KEY: _p, VAPID_PRIVATE_KEY: _k, VAPID_SUBJECT: _s, ...withoutPush } = base;
     expect(pushConfig(loadWorkerConfig(withoutPush))).toBeNull();
     expect(pushConfig(loadWorkerConfig({ ...withoutPush, VAPID_PUBLIC_KEY: base.VAPID_PUBLIC_KEY }))).toBeNull();
+  });
+});
+
+describe("andOthers", () => {
+  it("odmienia „inny” po liczbie", () => {
+    expect([1, 2, 4, 5, 12, 22, 25].map(andOthers)).toEqual([
+      "i 1 inny",
+      "i 2 inne",
+      "i 4 inne",
+      "i 5 innych",
+      "i 12 innych",
+      "i 22 inne",
+      "i 25 innych",
+    ]);
   });
 });
