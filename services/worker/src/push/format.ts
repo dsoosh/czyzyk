@@ -59,3 +59,9 @@ export function eventLabel(e: {
   const places = [e.location, bring].filter(Boolean);
   return places.length ? `${label} (${places.join("; ")})` : label;
 }
+
+/** "i 1 inny", "i 2 inne", "i 5 innych": the rest of a list cut short. */
+export function andOthers(n: number): string {
+  const word = n === 1 ? "inny" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "inne" : "innych";
+  return `i ${n} ${word}`;
+}

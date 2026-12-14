@@ -50,7 +50,7 @@ export async function startWorker(
     now?: () => Date;
     scanSchedule?: string | null;
     /** Web Push (formerly the separate cron service); absent = push off. */
-    push?: { sender: PushSender; digestWindowMinutes: number; digestSchedule?: string | null } | null;
+    push?: { sender: PushSender; digestWindowMinutes: number; deviceSilentHours?: number; digestSchedule?: string | null } | null;
   },
 ): Promise<RunningWorker> {
   const now = deps.now ?? (() => new Date());

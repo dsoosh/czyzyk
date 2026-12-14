@@ -164,6 +164,21 @@ describe("PUT /push/settings", () => {
       reminders_enabled: true,
       alert_events: true,
       alert_bring_items: true,
+      alert_admin_review: true,
+      alert_admin_access: true,
+      alert_admin_device: true,
+    });
+  });
+
+  it("przełączniki alertów admina; starsza PWA bez tych pól ich nie zmienia", async () => {
+    const token = await jwt(olaId);
+    const base = { digest_enabled: true, digest_time: "19:00", alert_closures: true, alert_actions: true, alert_payments: true };
+    const res = await post("/push/settings", { ...base, alert_admin_review: false, alert_admin_device: false }, token, "PUT");
+    expect(res.json()).toMatchObject({ alert_admin_review: false, alert_admin_access: true, alert_admin_device: false });
+    expect((await post("/push/settings", base, token, "PUT")).json()).toMatchObject({
+      alert_admin_review: false,
+      alert_admin_access: true,
+      alert_admin_device: false,
     });
   });
 

@@ -1,10 +1,11 @@
 import type pg from "pg";
 import type { Logger } from "pino";
+import { adminsWith } from "./admin.js";
 import { sendToUsers, type DeliverySummary, type PushSender } from "./send.js";
 
 /**
- * Announces new access requests to the admins (families-joining). Each request is claimed
- * (notified_at) before sending, so it is announced once even when the check runs again.
+ * Announces new access requests to the admins who keep that alert on (families-joining, admin-alerts).
+ * Each request is claimed (notified_at) before sending, so it is announced once even when the check runs again.
  */
 export async function runAccessRequests(deps: { db: pg.Pool; sender: PushSender; logger: Logger }): Promise<DeliverySummary & { requests: number }> {
   const { rows: requests } = await deps.db.query<{ email: string; display_name: string | null }>(
@@ -15,8 +16,7 @@ export async function runAccessRequests(deps: { db: pg.Pool; sender: PushSender;
   let summary: DeliverySummary = { users: 0, sent: 0, removed: 0, failed: 0 };
   if (requests.length === 0) return { ...summary, requests: 0 };
 
-  const { rows: admins } = await deps.db.query<{ id: string }>("select id from public.profiles where role = 'admin'");
-  const adminIds = admins.map((a) => a.id);
+  const adminIds = await adminsWith(deps.db, "alert_admin_access");
   for (const r of requests) {
     const who = r.display_name ? `${r.display_name} (${r.email})` : r.email;
     const result = await sendToUsers(

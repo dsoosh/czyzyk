@@ -82,9 +82,33 @@ describe("Powiadomienia w ustawieniach", () => {
         morning_enabled: true,
         morning_time: "06:45",
         reminders_enabled: true,
+        alert_admin_review: true,
+        alert_admin_access: true,
+        alert_admin_device: true,
       }),
     });
     expect(within(section).getByRole("status")).toHaveTextContent("Zapisano ustawienia powiadomień.");
+  });
+
+  it("przełączniki „Dla admina” widzi tylko admin i może je wyłączyć", async () => {
+    vi.mocked(push.currentSubscription).mockResolvedValue({} as PushSubscription);
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({}), { status: 200 }));
+    const settings = { digest_enabled: true, digest_time: "19:00:00", alert_closures: true, alert_actions: true, alert_payments: true };
+
+    const family = renderAt("/ustawienia", { tables: { ical_tokens: [], push_settings: [settings] } });
+    const familySection = await screen.findByRole("region", { name: "Powiadomienia" });
+    await within(familySection).findByLabelText("Alert: dzień wolny");
+    expect(within(familySection).queryByRole("group", { name: "Dla admina" })).toBeNull();
+    family.unmount();
+
+    renderAt("/ustawienia", { admin: true, tables: { ical_tokens: [], push_settings: [{ ...settings, alert_admin_access: true }] } });
+    const section = await screen.findByRole("region", { name: "Powiadomienia" });
+    const admin = await within(section).findByRole("group", { name: "Dla admina" });
+    expect(within(admin).getByLabelText(/Prośby o dołączenie/)).toBeChecked();
+    fireEvent.click(within(admin).getByLabelText(/Nowe elementy do przejrzenia/));
+    await act(async () => fireEvent.click(within(section).getByRole("button", { name: "Zapisz" })));
+    const body = JSON.parse((fetchMock.mock.calls[0]?.[1] as RequestInit).body as string);
+    expect(body).toMatchObject({ alert_admin_review: false, alert_admin_access: true, alert_admin_device: true });
   });
 
   it("spóźniona odpowiedź o istniejącej subskrypcji nie cofa włączenia", async () => {

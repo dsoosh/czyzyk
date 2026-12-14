@@ -28,6 +28,10 @@ export const settingsSchema = z
     reminders_enabled: z.boolean().optional(),
     alert_events: z.boolean().optional(),
     alert_bring_items: z.boolean().optional(),
+    // admin-alerts; only the worker's admin alerts read them.
+    alert_admin_review: z.boolean().optional(),
+    alert_admin_access: z.boolean().optional(),
+    alert_admin_device: z.boolean().optional(),
   })
   .strict();
 
@@ -107,9 +111,9 @@ export async function pushRoutes(
     const { rows } = await db.query(
       `insert into public.push_settings
          (user_id, digest_enabled, digest_time, alert_closures, alert_actions, alert_payments, morning_enabled, morning_time, reminders_enabled,
-          alert_events, alert_bring_items)
+          alert_events, alert_bring_items, alert_admin_review, alert_admin_access, alert_admin_device)
        values ($1, $2, $3::time, $4, $5, $6, coalesce($7, true), coalesce($8::time, '06:45'), coalesce($9, true),
-               coalesce($10, true), coalesce($11, true))
+               coalesce($10, true), coalesce($11, true), coalesce($12, true), coalesce($13, true), coalesce($14, true))
        on conflict (user_id) do update set
          digest_enabled = excluded.digest_enabled, digest_time = excluded.digest_time,
          alert_closures = excluded.alert_closures, alert_actions = excluded.alert_actions,
@@ -118,10 +122,13 @@ export async function pushRoutes(
          morning_time = coalesce($8::time, push_settings.morning_time),
          reminders_enabled = coalesce($9, push_settings.reminders_enabled),
          alert_events = coalesce($10, push_settings.alert_events),
-         alert_bring_items = coalesce($11, push_settings.alert_bring_items)
+         alert_bring_items = coalesce($11, push_settings.alert_bring_items),
+         alert_admin_review = coalesce($12, push_settings.alert_admin_review),
+         alert_admin_access = coalesce($13, push_settings.alert_admin_access),
+         alert_admin_device = coalesce($14, push_settings.alert_admin_device)
        returning digest_enabled, to_char(digest_time, 'HH24:MI') as digest_time, alert_closures, alert_actions, alert_payments,
                  morning_enabled, to_char(morning_time, 'HH24:MI') as morning_time, reminders_enabled,
-                 alert_events, alert_bring_items`,
+                 alert_events, alert_bring_items, alert_admin_review, alert_admin_access, alert_admin_device`,
       [
         request.userId,
         s.digest_enabled,
@@ -134,6 +141,9 @@ export async function pushRoutes(
         s.reminders_enabled ?? null,
         s.alert_events ?? null,
         s.alert_bring_items ?? null,
+        s.alert_admin_review ?? null,
+        s.alert_admin_access ?? null,
+        s.alert_admin_device ?? null,
       ],
     );
     return rows[0];

@@ -18,6 +18,7 @@ const worker = await startWorker(config, logger, {
   push: push && {
     sender: webPushSender({ subject: push.VAPID_SUBJECT, publicKey: push.VAPID_PUBLIC_KEY, privateKey: push.VAPID_PRIVATE_KEY }),
     digestWindowMinutes: push.DIGEST_WINDOW_MINUTES,
+    deviceSilentHours: push.DEVICE_SILENT_HOURS,
   },
 });
 

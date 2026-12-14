@@ -15,6 +15,10 @@ export interface PushSettings {
   morning_time: string;
   /** Payments and answers due today or tomorrow, at the morning hour. */
   reminders_enabled: boolean;
+  /** Admin only (admin-alerts): new items in the review queue, access requests, a silent source phone. */
+  alert_admin_review: boolean;
+  alert_admin_access: boolean;
+  alert_admin_device: boolean;
 }
 
 export const DEFAULT_PUSH_SETTINGS: PushSettings = {
@@ -28,6 +32,9 @@ export const DEFAULT_PUSH_SETTINGS: PushSettings = {
   morning_enabled: true,
   morning_time: "06:45",
   reminders_enabled: true,
+  alert_admin_review: true,
+  alert_admin_access: true,
+  alert_admin_device: true,
 };
 
 /** iPhone/iPad, including iPadOS that reports itself as a Mac. */

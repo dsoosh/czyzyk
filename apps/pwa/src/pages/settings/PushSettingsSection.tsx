@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useAuth } from "../../auth/AuthProvider";
+import { useAuth, useProfile } from "../../auth/AuthProvider";
 import { readPublicEnv } from "../../lib/env";
 import {
   callApi,
@@ -30,6 +30,7 @@ function IosInstructions() {
 
 export function PushSettingsSection() {
   const { client } = useAuth();
+  const isAdmin = useProfile().role === "admin";
   const { apiUrl, vapidPublicKey } = readPublicEnv();
   const support = pushSupport();
   const [subscribed, setSubscribed] = useState<boolean | null>(null);
@@ -47,7 +48,7 @@ export function PushSettingsSection() {
     );
     void client
       .from("push_settings")
-      .select("digest_enabled, digest_time, alert_closures, alert_actions, alert_payments, alert_events, alert_bring_items, morning_enabled, morning_time, reminders_enabled")
+      .select("digest_enabled, digest_time, alert_closures, alert_actions, alert_payments, alert_events, alert_bring_items, morning_enabled, morning_time, reminders_enabled, alert_admin_review, alert_admin_access, alert_admin_device")
       .maybeSingle()
       .then(({ data }) => {
         if (alive && data) {
@@ -210,6 +211,23 @@ export function PushSettingsSection() {
             <input type="checkbox" checked={settings.alert_bring_items} onChange={toggle("alert_bring_items")} />
             Alert: nowa rzecz do przyniesienia
           </label>
+          {isAdmin && (
+            <fieldset className="space-y-2 border-t border-slate-100 pt-3">
+              <legend className="font-semibold text-ink">Dla admina</legend>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={settings.alert_admin_review} onChange={toggle("alert_admin_review")} />
+                Nowe elementy do przejrzenia (niepewne wyniki analizy i propozycje zmian)
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={settings.alert_admin_access} onChange={toggle("alert_admin_access")} />
+                Prośby o dołączenie do Czyżyka
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={settings.alert_admin_device} onChange={toggle("alert_admin_device")} />
+                Telefon-źródło nie łączy się od wielu godzin
+              </label>
+            </fieldset>
+          )}
           <button type="submit" disabled={busy} className="rounded-lg bg-brand-700 px-4 py-2 font-semibold text-white disabled:opacity-50">
             Zapisz
           </button>
