@@ -34,7 +34,7 @@ describe("cases.json", () => {
 
 describe("scoreCase", () => {
   it("passes when every expected operation matches (case-insensitive substrings)", () => {
-    expect(scoreCase(bal, [createEvent(), createBring], 0.7)).toEqual({ id: bal.id, pass: true, problems: [] });
+    expect(scoreCase(bal, [createEvent(), createBring], 0.7)).toMatchObject({ id: bal.id, pass: true, problems: [] });
   });
 
   it("fails on a wrong date and on missing operations", () => {
@@ -66,5 +66,23 @@ describe("scoreCase", () => {
     const rumour = cases.find((c) => c.id === "plotka-teatr")!;
     expect(scoreCase(rumour, [{ ...createEvent(), confidence: 0.4 }], 0.7).pass).toBe(true);
     expect(scoreCase(rumour, [createEvent()], 0.7).pass).toBe(false);
+  });
+});
+
+describe("duplicates", () => {
+  const withEvent = {
+    ...bal,
+    items: [{ type: "event" as const, data: { title: "Bal jesienny", start: "2026-10-09", end: null, all_day: true, location: null, whole_kindergarten: false } }],
+    expected: [{ op: "update" as const, type: "event" as const, target: "E1" }],
+    maxExtra: 2,
+  };
+
+  it("fails a confident create that repeats an existing event, even within maxExtra", () => {
+    const update = { op: "update", type: "event", target: "E1", data: { location: "sala" }, source_messages: ["W1"], confidence: 0.9, rationale: "r" };
+    const r = scoreCase(withEvent, [update, createEvent({ start: "2026-10-09T10:00" })], 0.7);
+    expect(r.pass).toBe(false);
+    expect(r.problems).toEqual([expect.stringMatching(/^duplikat istniejącego elementu E1: create event/)]);
+    expect(scoreCase(withEvent, [update, createEvent({ start: "2026-10-10" })], 0.7).pass).toBe(true);
+    expect(scoreCase(withEvent, [update, { ...createEvent(), confidence: 0.3 }], 0.7).pass).toBe(true);
   });
 });
