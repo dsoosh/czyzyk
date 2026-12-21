@@ -14,10 +14,10 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AnthropicExtractionModel } from "../src/extraction/model.js";
 import { flag, intOption, option } from "./cli.js";
-import { AnthropicJudge, judgeAnswer, type JudgeRecord } from "./judge.js";
-import { buildReport, compareReports, formatReport, parseResults } from "./report.js";
-import { pool, runCases, selectCases, sha256, systemPromptHash, type RunMeta } from "./runner.js";
-import type { EvalCase } from "./score.js";
+import { AnthropicJudge, judgeAnswer, type JudgeRecord } from "../src/eval/judge.js";
+import { buildReport, compareReports, formatReport, parseResults } from "../src/eval/report.js";
+import { pool, runCases, selectCases, sha256, systemPromptHash, type RunMeta } from "../src/eval/runner.js";
+import type { EvalCase } from "../src/eval/score.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const apiKey = process.env.ANTHROPIC_API_KEY;

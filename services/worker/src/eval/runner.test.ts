@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { ExtractionModel } from "../src/extraction/model.js";
-import { buildExtractionPrompt } from "../src/extraction/prompt.js";
+import type { ExtractionModel } from "../extraction/model.js";
+import { buildExtractionPrompt } from "../extraction/prompt.js";
 import { batchFor, pool, runCases, selectCases, systemPromptHash } from "./runner.js";
 import type { EvalCase } from "./score.js";
 
-const { cases } = JSON.parse(readFileSync(new URL("./cases.json", import.meta.url), "utf8")) as { cases: EvalCase[] };
+const { cases } = JSON.parse(readFileSync(new URL("../../eval/cases.json", import.meta.url), "utf8")) as { cases: EvalCase[] };
 
 const exported: EvalCase = {
   id: "eksport",
@@ -85,5 +85,15 @@ describe("runCases", () => {
   it("hashes the system prompt so results of different prompts are told apart", () => {
     expect(systemPromptHash(cases)).toMatch(/^[0-9a-f]{12}$/);
     expect(systemPromptHash([])).toBe("");
+  });
+});
+
+describe("prompt setup", () => {
+  it("uses the admin's template and the kindergarten description", () => {
+    const setup = { promptTemplate: "Własny prompt. {{przedszkole}}", kindergarten: "Przedszkole Słoneczko" };
+    const { batch, now } = batchFor(cases[0]!, setup);
+    const { system } = buildExtractionPrompt(batch, now);
+    expect(system).toContain("Własny prompt. Przedszkole Słoneczko");
+    expect(systemPromptHash(cases, setup)).not.toBe(systemPromptHash(cases));
   });
 });

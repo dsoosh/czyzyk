@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { scoreCase, type EvalCase } from "./score.js";
 
-const { cases } = JSON.parse(readFileSync(new URL("./cases.json", import.meta.url), "utf8")) as { cases: EvalCase[] };
+const { cases } = JSON.parse(readFileSync(new URL("../../eval/cases.json", import.meta.url), "utf8")) as { cases: EvalCase[] };
 
 const bal = cases.find((c) => c.id === "bal-przebrania")!;
 const createEvent = (over: Record<string, unknown> = {}) => ({

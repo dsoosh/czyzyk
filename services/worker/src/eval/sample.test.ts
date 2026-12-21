@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCases, itemStateAt, sampleMessages, stratumOf, type ChangeRow, type ExportRows, type ItemRow, type MessageRow } from "./sample.js";
+import { buildCases, caseForMessage, itemStateAt, sampleMessages, stratumOf, type ChangeRow, type ExportRows, type ItemRow, type MessageRow } from "./sample.js";
 
 const G = "group-1";
 const at = (s: string) => new Date(s);
@@ -126,5 +126,16 @@ describe("buildCases", () => {
   it("can keep real names when asked (local debugging)", () => {
     const raw = buildCases(rows, { perStratum: 5, seed: 1, pseudonymize: false });
     expect(JSON.stringify(raw)).toContain("Zosia");
+  });
+});
+
+describe("caseForMessage", () => {
+  it("builds the case of one message, with real names", () => {
+    const c = caseForMessage(rows, move.id)!;
+    expect(c).toMatchObject({ id: "update", stratum: "update", review: "draft" });
+    expect(c.messages.map((m) => m.text)).toEqual(["ZOO przesunięte na 22.10"]);
+    expect(c.messages[0]!.author).toBe("Anna Kowalska");
+    expect(c.expected[0]).toMatchObject({ op: "update", type: "event", fields: { start: "2026-10-22" } });
+    expect(caseForMessage(rows, "missing")).toBeNull();
   });
 });

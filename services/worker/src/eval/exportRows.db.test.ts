@@ -1,6 +1,6 @@
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createTestDb, type TestDb } from "../../../supabase/tests/db.js";
+import { createTestDb, type TestDb } from "../../../../supabase/tests/db.js";
 import { loadExportRows } from "./exportRows.js";
 import { buildCases } from "./sample.js";
 

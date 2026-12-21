@@ -10,8 +10,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { flag, intOption, option } from "./cli.js";
-import { loadExportRows } from "./exportRows.js";
-import { buildCases, STRATA } from "./sample.js";
+import { loadExportRows } from "../src/eval/exportRows.js";
+import { buildCases, STRATA } from "../src/eval/sample.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const url = process.env.DATABASE_URL;

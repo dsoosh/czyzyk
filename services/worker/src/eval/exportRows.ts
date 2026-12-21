@@ -1,6 +1,6 @@
 import { ITEM_TYPES, type ItemType } from "@czyzyk/shared";
 import type pg from "pg";
-import { ITEM_DATA_SQL } from "../src/extraction/batch.js";
+import { ITEM_DATA_SQL } from "../extraction/batch.js";
 import type { ExportRows } from "./sample.js";
 
 const TABLES: Record<ItemType, string> = {

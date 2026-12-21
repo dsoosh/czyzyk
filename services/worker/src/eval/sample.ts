@@ -186,106 +186,126 @@ function batchOf(m: MessageRow, byMessage: Map<string, ChangeRow[]>): string[] {
 }
 
 export function buildCases(rows: ExportRows, options: SampleOptions): EvalCase[] {
-  const { contextSize = 10, maxItems = 30, pseudonymize = true } = options;
-  const p = pseudonymize ? new Pseudonymizer(rows.roles) : null;
+  const p = options.pseudonymize === false ? null : pseudonymizerFor(rows);
+  const cases: EvalCase[] = [];
+  for (const [stratum, messages] of sampleMessages(rows, options)) {
+    messages.forEach((target, n) => cases.push(caseFrom(rows, target, `${stratum}-${n + 1}`, stratum, options, p)));
+  }
+  return cases;
+}
+
+/**
+ * The case for one message (an admin's "add to tests" in the chat): same construction as the
+ * export, without pseudonymisation – the case stays in the database next to the messages.
+ */
+export function caseForMessage(rows: ExportRows, messageId: string, options: Pick<SampleOptions, "contextSize" | "maxItems"> = {}): EvalCase | null {
+  const target = rows.messages.find((m) => m.id === messageId);
+  if (!target) return null;
+  const stratum = stratumOf(target, changesByMessage(rows.changes).get(target.id) ?? []);
+  return caseFrom(rows, target, stratum, stratum, options, null);
+}
+
+/** Every name known before any text is rewritten, so early mentions are replaced too. */
+function pseudonymizerFor(rows: ExportRows): Pseudonymizer {
+  const p = new Pseudonymizer(rows.roles);
+  for (const c of rows.children) for (const n of [c.name, ...c.aliases]) p.name(n);
+  for (const m of rows.messages) p.registerAuthor(m.author);
+  return p;
+}
+
+function caseFrom(
+  rows: ExportRows,
+  target: MessageRow,
+  id: string,
+  stratum: Stratum,
+  { contextSize = 10, maxItems = 30 }: Pick<SampleOptions, "contextSize" | "maxItems">,
+  p: Pseudonymizer | null,
+): EvalCase {
   const byMessage = changesByMessage(rows.changes);
   const messagesById = new Map(rows.messages.map((m) => [m.id, m]));
-  const picked = sampleMessages(rows, options);
-
-  // Every name is known before any text is rewritten, so early mentions are replaced too.
-  if (p) {
-    for (const c of rows.children) for (const n of [c.name, ...c.aliases]) p.name(n);
-    for (const m of rows.messages) p.registerAuthor(m.author);
-  }
   const author = (a: string) => (p ? p.author(a) : a);
   const text = (t: string) => (p ? p.text(t) : t);
   const childName = (n: string) => (p ? p.name(n) : n);
   const toEval = (m: MessageRow): EvalMessage => ({ author: author(m.author), sent_at: m.sent_at.toISOString(), text: text(m.text) });
 
-  const cases: EvalCase[] = [];
-  for (const [stratum, messages] of picked) {
-    messages.forEach((target, n) => {
-      const batch = batchOf(target, byMessage)
-        .map((id) => messagesById.get(id))
-        .filter((m): m is MessageRow => !!m && m.group_id === target.group_id)
-        .sort((a, b) => a.sent_at.getTime() - b.sent_at.getTime())
-        .slice(0, 5);
-      const first = batch[0]!;
-      const context = rows.messages
-        .filter((m) => m.group_id === target.group_id && m.sent_at < first.sent_at && first.sent_at.getTime() - m.sent_at.getTime() <= 3 * DAY_MS)
-        .sort((a, b) => a.sent_at.getTime() - b.sent_at.getTime())
-        .slice(-contextSize);
+  const batch = batchOf(target, byMessage)
+    .map((id) => messagesById.get(id))
+    .filter((m): m is MessageRow => !!m && m.group_id === target.group_id)
+    .sort((a, b) => a.sent_at.getTime() - b.sent_at.getTime())
+    .slice(0, 5);
+  const first = batch[0]!;
+  const context = rows.messages
+    .filter((m) => m.group_id === target.group_id && m.sent_at < first.sent_at && first.sent_at.getTime() - m.sent_at.getTime() <= 3 * DAY_MS)
+    .sort((a, b) => a.sent_at.getTime() - b.sent_at.getTime())
+    .slice(-contextSize);
 
-      const ownChanges = [...new Set(batch.flatMap((m) => byMessage.get(m.id) ?? []))].sort((a, b) => a.created_at.getTime() - b.created_at.getTime());
-      const cited = new Set(ownChanges.filter((c) => c.op !== "create").map((c) => c.item_id));
-      const day = warsawDay(first.sent_at);
-      const existing = rows.items
-        .filter((i) => i.group_id === target.group_id || i.group_id === null)
-        .map((i) => ({ item: i, data: itemStateAt(i, rows.changes, first.sent_at) }))
-        .filter((x): x is { item: ItemRow; data: Record<string, unknown> } => x.data !== null)
-        .filter((x) => cited.has(x.item.id) || relevantOn(x.item.type, x.data, day))
-        .sort((a, b) => Number(cited.has(b.item.id)) - Number(cited.has(a.item.id)) || b.item.created_at.getTime() - a.item.created_at.getTime())
-        .slice(0, maxItems)
-        .sort((a, b) => a.item.created_at.getTime() - b.item.created_at.getTime());
-      const aliasById = new Map(existing.map((x, i) => [x.item.id, `E${i + 1}`]));
-      const aliasOf = (id: string) => aliasById.get(id) ?? null;
-      const itemById = new Map(rows.items.map((i) => [i.id, i]));
+  const ownChanges = [...new Set(batch.flatMap((m) => byMessage.get(m.id) ?? []))].sort((a, b) => a.created_at.getTime() - b.created_at.getTime());
+  const cited = new Set(ownChanges.filter((c) => c.op !== "create").map((c) => c.item_id));
+  const day = warsawDay(first.sent_at);
+  const existing = rows.items
+    .filter((i) => i.group_id === target.group_id || i.group_id === null)
+    .map((i) => ({ item: i, data: itemStateAt(i, rows.changes, first.sent_at) }))
+    .filter((x): x is { item: ItemRow; data: Record<string, unknown> } => x.data !== null)
+    .filter((x) => cited.has(x.item.id) || relevantOn(x.item.type, x.data, day))
+    .sort((a, b) => Number(cited.has(b.item.id)) - Number(cited.has(a.item.id)) || b.item.created_at.getTime() - a.item.created_at.getTime())
+    .slice(0, maxItems)
+    .sort((a, b) => a.item.created_at.getTime() - b.item.created_at.getTime());
+  const aliasById = new Map(existing.map((x, i) => [x.item.id, `E${i + 1}`]));
+  const aliasOf = (id: string) => aliasById.get(id) ?? null;
+  const itemById = new Map(rows.items.map((i) => [i.id, i]));
 
-      const expected: ExpectedOperation[] = [];
-      const reference: ReferenceOperation[] = [];
-      for (const c of ownChanges) {
-        const type = c.item_type;
-        const children = (itemById.get(c.item_id)?.children ?? []).map(childName);
-        if (c.op === "create") {
-          const data = cleanData((c.changes ?? {}) as Record<string, unknown>, p, aliasOf);
-          const fields = keyFields(type, data);
-          expected.push({ op: "create", type, ...(fields ? { fields } : {}), ...(children.length ? { children } : {}) });
-          reference.push({ op: "create", type, data, ...(children.length ? { children } : {}) });
-          continue;
-        }
-        const target = aliasOf(c.item_id);
-        if (!target) continue; // the item is not in the case (should not happen: cited items are kept)
-        if (c.op === "cancel") {
-          expected.push({ op: "cancel", type, target });
-          reference.push({ op: "cancel", type, target });
-        } else {
-          const to = Object.fromEntries(Object.entries((c.changes ?? {}) as Record<string, { to?: unknown }>).map(([k, v]) => [k, v?.to]));
-          const data = cleanData(to, p, aliasOf);
-          const fields = keyFields(type, data);
-          expected.push({ op: "update", type, target, ...(fields ? { fields } : {}) });
-          reference.push({ op: "update", type, target, data });
-        }
-      }
-
-      const groupChildren = rows.children.filter((c) => c.group_id === target.group_id);
-      const authors = [...new Set([...context, ...batch].map((m) => m.author))];
-      const roles = authors.flatMap((a) => {
-        const role = rows.roles.find((r) => r.author_key === normalizeAuthor(a))?.role ?? null;
-        return role ? [{ author: author(a), role }] : [];
-      });
-
-      cases.push({
-        id: `${stratum}-${n + 1}`,
-        review: "draft",
-        stratum,
-        note: "Szkic z historii zmian w produkcji: sprawdź oczekiwane operacje, dopisz „contains” dla tekstów, usuń zbędne pola, potem zmień review na „gold”.",
-        ...(groupChildren.length ? { children: groupChildren.map((c) => ({ name: childName(c.name), aliases: c.aliases.map(childName), group: null })) } : {}),
-        ...(roles.length ? { roles } : {}),
-        ...(existing.length
-          ? {
-              items: existing.map((x) => ({
-                type: x.item.type,
-                data: cleanData(x.data, p, aliasOf),
-                ...(x.item.children.length ? { children: x.item.children.map(childName) } : {}),
-              })),
-            }
-          : {}),
-        ...(context.length ? { context: context.map(toEval) } : {}),
-        messages: batch.map(toEval),
-        expected,
-        ...(reference.length ? { reference } : {}),
-      });
-    });
+  const expected: ExpectedOperation[] = [];
+  const reference: ReferenceOperation[] = [];
+  for (const c of ownChanges) {
+    const type = c.item_type;
+    const children = (itemById.get(c.item_id)?.children ?? []).map(childName);
+    if (c.op === "create") {
+      const data = cleanData((c.changes ?? {}) as Record<string, unknown>, p, aliasOf);
+      const fields = keyFields(type, data);
+      expected.push({ op: "create", type, ...(fields ? { fields } : {}), ...(children.length ? { children } : {}) });
+      reference.push({ op: "create", type, data, ...(children.length ? { children } : {}) });
+      continue;
+    }
+    const alias = aliasOf(c.item_id);
+    if (!alias) continue; // the item is not in the case (should not happen: cited items are kept)
+    if (c.op === "cancel") {
+      expected.push({ op: "cancel", type, target: alias });
+      reference.push({ op: "cancel", type, target: alias });
+    } else {
+      const to = Object.fromEntries(Object.entries((c.changes ?? {}) as Record<string, { to?: unknown }>).map(([k, v]) => [k, v?.to]));
+      const data = cleanData(to, p, aliasOf);
+      const fields = keyFields(type, data);
+      expected.push({ op: "update", type, target: alias, ...(fields ? { fields } : {}) });
+      reference.push({ op: "update", type, target: alias, data });
+    }
   }
-  return cases;
+
+  const groupChildren = rows.children.filter((c) => c.group_id === target.group_id);
+  const authors = [...new Set([...context, ...batch].map((m) => m.author))];
+  const roles = authors.flatMap((a) => {
+    const role = rows.roles.find((r) => r.author_key === normalizeAuthor(a))?.role ?? null;
+    return role ? [{ author: author(a), role }] : [];
+  });
+
+  return {
+    id,
+    review: "draft",
+    stratum,
+    note: "Szkic z historii zmian w produkcji: sprawdź oczekiwane operacje, dopisz „contains” dla tekstów, usuń zbędne pola, potem zatwierdź.",
+    ...(groupChildren.length ? { children: groupChildren.map((c) => ({ name: childName(c.name), aliases: c.aliases.map(childName), group: null })) } : {}),
+    ...(roles.length ? { roles } : {}),
+    ...(existing.length
+      ? {
+          items: existing.map((x) => ({
+            type: x.item.type,
+            data: cleanData(x.data, p, aliasOf),
+            ...(x.item.children.length ? { children: x.item.children.map(childName) } : {}),
+          })),
+        }
+      : {}),
+    ...(context.length ? { context: context.map(toEval) } : {}),
+    messages: batch.map(toEval),
+    expected,
+    ...(reference.length ? { reference } : {}),
+  };
 }

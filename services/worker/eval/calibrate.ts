@@ -10,9 +10,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { intOption, option } from "./cli.js";
-import { agreement, formatAgreement, makeTemplate, type HumanLabel } from "./calibration.js";
-import { parseResults } from "./report.js";
-import type { EvalCase } from "./score.js";
+import { agreement, formatAgreement, makeTemplate, type HumanLabel } from "../src/eval/calibration.js";
+import { parseResults } from "../src/eval/report.js";
+import type { EvalCase } from "../src/eval/score.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const templateOf = option("template");

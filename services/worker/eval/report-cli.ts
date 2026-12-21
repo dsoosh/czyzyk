@@ -6,8 +6,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { flag, option } from "./cli.js";
-import { buildReport, compareReports, formatReport, parseResults } from "./report.js";
-import type { EvalCase } from "./score.js";
+import { buildReport, compareReports, formatReport, parseResults } from "../src/eval/report.js";
+import type { EvalCase } from "../src/eval/score.js";
 
 // The results file comes first, before any option.
 const file = process.argv[2]?.startsWith("--") ? undefined : process.argv[2];

@@ -1,14 +1,22 @@
 import { createHash } from "node:crypto";
 import { normalizeAuthor, type ItemData, type ItemType } from "@czyzyk/shared";
-import type { BatchMessage, ExtractionBatch } from "../src/extraction/batch.js";
-import type { ExtractionModel } from "../src/extraction/model.js";
-import { buildExtractionPrompt } from "../src/extraction/prompt.js";
+import type { BatchMessage, ExtractionBatch } from "../extraction/batch.js";
+import type { ExtractionModel } from "../extraction/model.js";
+import { buildExtractionPrompt } from "../extraction/prompt.js";
 import type { EvalCase, EvalMessage } from "./score.js";
 
 const FAMILY_ID = "family-1";
 
+/** What the production prompt adds to every batch (llm-prompts, kindergarten-profile); default: none. */
+export interface PromptSetup {
+  promptTemplate: string | null;
+  kindergarten: string;
+}
+
+const DEFAULT_SETUP: PromptSetup = { promptTemplate: null, kindergarten: "" };
+
 /** The extraction batch a case stands for; "now" is 30 minutes after its last new message. */
-export function batchFor(c: EvalCase): { batch: ExtractionBatch; now: Date } {
+export function batchFor(c: EvalCase, setup: PromptSetup = DEFAULT_SETUP): { batch: ExtractionBatch; now: Date } {
   const itemId = (alias: string) => `item-${alias.slice(1)}`;
   const items = (c.items ?? []).map((item, i) => {
     const data = { ...item.data } as Record<string, unknown>;
@@ -47,8 +55,8 @@ export function batchFor(c: EvalCase): { batch: ExtractionBatch; now: Date } {
       laterMessages: [],
       items,
       families,
-      kindergarten: "",
-      promptTemplate: null,
+      kindergarten: setup.kindergarten,
+      promptTemplate: setup.promptTemplate,
       contactRoles,
     },
     now: new Date(last + 30 * 60_000),
@@ -85,9 +93,11 @@ export function sha256(text: string): string {
 }
 
 /** Hash of the system prompt the cases are run with (same for every case). */
-export function systemPromptHash(cases: readonly EvalCase[]): string {
+export function systemPromptHash(cases: readonly EvalCase[], setup: PromptSetup = DEFAULT_SETUP): string {
   const first = cases[0];
-  return first ? sha256(buildExtractionPrompt(batchFor(first).batch, batchFor(first).now).system) : "";
+  if (!first) return "";
+  const { batch, now } = batchFor(first, setup);
+  return sha256(buildExtractionPrompt(batch, now).system);
 }
 
 /** Runs `tasks` with at most `limit` in flight. */
@@ -111,11 +121,16 @@ export async function pool<T>(tasks: (() => Promise<T>)[], limit: number): Promi
 export async function runCases(
   cases: readonly EvalCase[],
   model: ExtractionModel,
-  { runs, concurrency, onRecord }: { runs: number; concurrency: number; onRecord?: (r: RunRecord) => void },
+  {
+    runs,
+    concurrency,
+    onRecord,
+    setup = DEFAULT_SETUP,
+  }: { runs: number; concurrency: number; onRecord?: (r: RunRecord) => void | Promise<void>; setup?: PromptSetup },
 ): Promise<RunRecord[]> {
   const tasks = cases.flatMap((c) =>
     Array.from({ length: runs }, (_, run) => async (): Promise<RunRecord> => {
-      const { batch, now } = batchFor(c);
+      const { batch, now } = batchFor(c, setup);
       const prompt = buildExtractionPrompt(batch, now);
       const started = Date.now();
       let record: RunRecord;
@@ -126,7 +141,7 @@ export async function runCases(
       } catch (error) {
         record = { kind: "run", case: c.id, run: run + 1, operations: [], error: (error as Error).message, durationMs: Date.now() - started };
       }
-      onRecord?.(record);
+      await onRecord?.(record);
       return record;
     }),
   );
