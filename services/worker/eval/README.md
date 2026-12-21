@@ -10,6 +10,10 @@ Czy prompt (albo model) dobrze wyciąga z wiadomości wydarzenia, płatności, r
 
 Wszystko poza `cases.json` (wymyślone przypadki) zostaje lokalnie: `eval/local/` (prawdziwe wiadomości, etykiety) i `eval/results/` (odpowiedzi modelu) są w `.gitignore`.
 
+## W panelu admina
+
+Bez terminala i bez kopiowania plików: **Do testów** przy wiadomości w historii czatu → szkic w **Admin → Testy** → popraw `expected`, **Zatwierdź** → **Uruchom** (N przebiegów, opcjonalnie sędzia). Przypadki i wyniki są w bazie (tylko dla admina), raport liczy ten sam kod co CLI (`src/eval/`). Panel nadaje się do szybkiego sprawdzenia po zmianie promptu; ćwiczenia poniżej (kalibracja, porównania wielu plików) wygodniej robić lokalnie.
+
 ## Szybki start
 
 ```bash

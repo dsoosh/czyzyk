@@ -145,10 +145,19 @@ describe("Czaty", () => {
     expect(await within(message).findByRole("status")).toHaveTextContent("Wiadomość wróciła do analizy");
   });
 
+  it("admin dodaje wiadomość do testów", async () => {
+    const { rpc } = renderAt("/czaty/g2", { admin: true, tables: { wa_groups: groups, messages }, rpc: { admin_add_eval_case: () => ({ id: "t1" }) } });
+    const message = (await screen.findByText("Zebranie w czwartek")).closest("li")!;
+    await userEvent.click(within(message).getByRole("button", { name: "Do testów" }));
+    expect(rpc).toHaveBeenCalledWith("admin_add_eval_case", { p_message_id: "r1" });
+    expect(await within(message).findByRole("link", { name: "Dodano do testów" })).toHaveAttribute("href", "/admin/testy");
+  });
+
   it("bez uprawnień admina nie ma przycisku ponownej analizy", async () => {
     renderAt("/czaty/g2", { tables: { wa_groups: groups, messages } });
     await screen.findByText("Zebranie w czwartek");
     expect(screen.queryByRole("button", { name: "Analizuj ponownie" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Do testów" })).not.toBeInTheDocument();
   });
 
   it("oznacza role autorów, wiadomości rodziny i wzmianki o rodzinie", async () => {

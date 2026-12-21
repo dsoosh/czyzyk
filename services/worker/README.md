@@ -44,4 +44,8 @@ DATABASE_URL=… npm run eval:export -w @czyzyk/worker -- --since 2026-09-01   #
 npm run eval:report -w @czyzyk/worker -- eval/results/<plik>.jsonl --baseline eval/results/<wcześniejszy>.jsonl
 ```
 
+### Testy w panelu admina
+
+To samo bez terminala: w historii czatu admin klika **Do testów** przy wiadomości, worker (kolejka `eval-scan`, co minutę) buduje z niej szkic przypadku – oczekiwane operacje biorą się z tego, co system faktycznie zapisał. W **Admin → Testy** admin poprawia przypadek (JSON), zatwierdza go jako wzorzec i uruchamia N przebiegów; raport (odsetek zaliczeń z przedziałem, przypadki niestabilne, duplikaty, porównanie z poprzednim uruchomieniem) pojawia się po zakończeniu. Uruchomienie używa produkcyjnego promptu z zakładki **LLM** i modelu `EXTRACTION_MODEL`; limit 300 wywołań modelu na uruchomienie, jedno naraz. Sędzia działa, gdy ustawiono `JUDGE_MODEL` (tylko Anthropic) – najlepiej inny, mocniejszy model niż ekstrakcja.
+
 W CI ewaluacja nie uruchamia się automatycznie (zużywa płatne API).
