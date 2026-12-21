@@ -10,11 +10,15 @@ import { runGroupExtraction, type ExtractionDeps } from "./extraction/run.js";
 import { listenForMessages } from "./extraction/listen.js";
 import { findDueGroups } from "./extraction/scheduler.js";
 import { BACKGROUND_POLL_SECONDS, EXTRACTION_POLL_SECONDS } from "./polling.js";
+import { buildPendingCases, runQueuedEval } from "./eval/jobs.js";
+import type { JudgeClient } from "./eval/judge.js";
 import { registerPushJobs, type PushJobs } from "./push/cron.js";
 import type { PushSender } from "./push/send.js";
 
 export const EXTRACT_QUEUE = "extract-group";
 export const SCAN_QUEUE = "extraction-scan";
+/** Evaluation from the admin panel (extraction-eval): drafts from the chat and queued runs. */
+export const EVAL_QUEUE = "eval-scan";
 
 export interface RunningWorker {
   boss: PgBoss;
@@ -47,6 +51,8 @@ export async function startWorker(
     documents?: DocumentChecker;
     /** Cheap first look at a batch (message-triage). */
     triage?: TriageModel;
+    /** Judge of evaluation runs (extraction-eval); absent = runs without quality scores. */
+    judge?: JudgeClient;
     now?: () => Date;
     scanSchedule?: string | null;
     /** Web Push (formerly the separate cron service); absent = push off. */
@@ -114,6 +120,15 @@ export async function startWorker(
     await scanNow();
   });
   if (deps.scanSchedule !== null) await boss.schedule(SCAN_QUEUE, deps.scanSchedule ?? "* * * * *");
+
+  // One evaluation job at a time; a run of up to 300 model calls may take a while.
+  await boss.createQueue(EVAL_QUEUE, { policy: "singleton", expireInSeconds: 3 * 3600, retryLimit: 0 });
+  await boss.work(EVAL_QUEUE, { pollingIntervalSeconds: BACKGROUND_POLL_SECONDS }, async () => {
+    const evalDeps = { db: pool, model: deps.model, judge: deps.judge, logger, threshold: config.EXTRACTION_CONFIDENCE_THRESHOLD };
+    await buildPendingCases(evalDeps);
+    await runQueuedEval(evalDeps);
+  });
+  if (deps.scanSchedule !== null) await boss.schedule(EVAL_QUEUE, deps.scanSchedule ?? "* * * * *");
 
   // One process for extraction and push keeps a single pg-boss instance and connection pool.
   const push = deps.push ? await registerPushJobs(boss, pool, logger, { ...deps.push, now }) : null;

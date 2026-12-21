@@ -13,3 +13,6 @@ apps/android/local.properties
 apps/android/.idea/
 *.apk
 *.keystore
+# Evaluation: real (pseudonymised) messages and model answers stay local
+services/worker/eval/local/
+services/worker/eval/results/

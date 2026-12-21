@@ -35,11 +35,17 @@ Wszystkie w [`.env.example`](.env.example). Wymagane: `DATABASE_URL`, `ANTHROPIC
 
 ## Ewaluacja promptu
 
-Zestaw 30 przykładowych wiadomości z oczekiwanym wynikiem: [`eval/cases.json`](eval/cases.json). Uruchamiaj przy każdej zmianie promptu lub modelu (koszt: ok. 30 wywołań modelu):
+Przy każdej zmianie promptu lub modelu. Zestaw 35 wymyślonych przypadków: [`eval/cases.json`](eval/cases.json); własny zestaw z prawdziwych (pseudonimizowanych) wiadomości buduje `eval:export`. Każdy przypadek uruchamiany jest kilka razy, raport podaje odsetek zaliczeń z przedziałami ufności; opcjonalnie sędzia LLM ocenia jakość. Szczegóły, pojęcia i ćwiczenia: [`eval/README.md`](eval/README.md).
 
 ```bash
-ANTHROPIC_API_KEY=… EXTRACTION_MODEL=claude-haiku-5-5 npm run eval:extraction -w @czyzyk/worker
+ANTHROPIC_API_KEY=… EXTRACTION_MODEL=claude-haiku-5-5 npm run eval:extraction -w @czyzyk/worker -- --runs 5
 npm run eval:extraction -w @czyzyk/worker -- --only bal-przebrania   # jeden przypadek
+DATABASE_URL=… npm run eval:export -w @czyzyk/worker -- --since 2026-09-01   # kandydaci z bazy → eval/local/
+npm run eval:report -w @czyzyk/worker -- eval/results/<plik>.jsonl --baseline eval/results/<wcześniejszy>.jsonl
 ```
 
-Raport pokazuje ✓/✗ dla każdego przypadku z listą rozbieżności oraz łączną zgodność. W CI ewaluacja nie uruchamia się automatycznie (zużywa płatne API).
+### Testy w panelu admina
+
+To samo bez terminala: w historii czatu admin klika **Do testów** przy wiadomości, worker (kolejka `eval-scan`, co minutę) buduje z niej szkic przypadku – oczekiwane operacje biorą się z tego, co system faktycznie zapisał. W **Admin → Testy** admin poprawia przypadek (JSON), zatwierdza go jako wzorzec i uruchamia N przebiegów; raport (odsetek zaliczeń z przedziałem, przypadki niestabilne, duplikaty, porównanie z poprzednim uruchomieniem) pojawia się po zakończeniu. Uruchomienie używa produkcyjnego promptu z zakładki **LLM** i modelu `EXTRACTION_MODEL`; limit 300 wywołań modelu na uruchomienie, jedno naraz. Sędzia działa, gdy ustawiono `JUDGE_MODEL` (tylko Anthropic) – najlepiej inny, mocniejszy model niż ekstrakcja.
+
+W CI ewaluacja nie uruchamia się automatycznie (zużywa płatne API).

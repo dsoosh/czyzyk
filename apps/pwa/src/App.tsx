@@ -11,6 +11,9 @@ import { LlmCallsPage } from "./pages/admin/LlmCallsPage";
 import { PromptsPage } from "./pages/admin/PromptsPage";
 import { ContactsPage } from "./pages/admin/ContactsPage";
 import { ReviewPage } from "./pages/admin/ReviewPage";
+import { EvalCasePage } from "./pages/admin/EvalCasePage";
+import { EvalRunPage } from "./pages/admin/EvalRunPage";
+import { TestsPage } from "./pages/admin/TestsPage";
 import { CalendarPage } from "./pages/CalendarPage";
 import { ChatsPage } from "./pages/chats/ChatsPage";
 import { GroupHistoryPage } from "./pages/chats/GroupHistoryPage";
@@ -76,6 +79,9 @@ export function App() {
                 <Route path="kontakty" element={<ContactsPage />} />
                 <Route path="prompty" element={<PromptsPage />} />
                 <Route path="llm" element={<LlmCallsPage />} />
+                <Route path="testy" element={<TestsPage />} />
+                <Route path="testy/uruchomienia/:id" element={<EvalRunPage />} />
+                <Route path="testy/:id" element={<EvalCasePage />} />
               </Route>
             )}
             <Route path="*" element={<Navigate to="/" replace />} />

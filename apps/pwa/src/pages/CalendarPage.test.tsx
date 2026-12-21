@@ -209,6 +209,15 @@ describe("Szczegóły wydarzenia", () => {
     expect(screen.getAllByText("Hiszpański")).toHaveLength(1);
   });
 
+  it("wydarzenie cykliczne ma ikonę przy tytule, jednorazowe nie", async () => {
+    const pool = f.event({ id: "e7", title: "Basen", repeat_weekdays: [2], repeat_until: null });
+    renderAt("/kalendarz", { tables: { ...tables, events: [pool, f.event({ id: "e9", title: "Wycieczka" })] } });
+    const poolRow = (await screen.findAllByRole("link", { name: "Basen" }))[0]!.closest("li")!;
+    expect(within(poolRow).getByRole("img", { name: "wydarzenie cykliczne" })).toHaveAttribute("title", "co wt");
+    const tripRow = screen.getByRole("link", { name: "Wycieczka" }).closest("li")!;
+    expect(within(tripRow).queryByRole("img", { name: "wydarzenie cykliczne" })).not.toBeInTheDocument();
+  });
+
   it("miejsce wydarzenia z linkiem do mapy", async () => {
     renderAt("/kalendarz/wydarzenie/e2", { tables });
     expect(await screen.findByRole("heading", { name: "Zebranie" })).toBeInTheDocument();

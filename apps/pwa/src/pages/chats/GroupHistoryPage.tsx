@@ -7,6 +7,7 @@ import { MessageText } from "../../components/MessageText";
 import { LoadError, Loading } from "../../components/ui";
 import { dayLabel, warsawDay, warsawTime } from "../../lib/dates";
 import { fetchContactRoles } from "../../lib/contacts";
+import { addEvalCase } from "../../lib/evals";
 import { fetchGroupHistory, HISTORY_PAGE, reprocessMessage } from "../../lib/history";
 import { useLoader, useOnForeground } from "../../lib/useLoader";
 
@@ -25,6 +26,8 @@ function GroupHistory({ id }: { id: string }) {
   const isAdmin = useProfile().role === "admin";
   // Message id → state of an admin's "analyse again" request.
   const [reprocess, setReprocess] = useState<Record<string, "pending" | "queued" | "failed">>({});
+  // Message id → state of an admin's "add to tests" request (extraction-eval).
+  const [toTests, setToTests] = useState<Record<string, "pending" | "added" | "failed">>({});
   const [limit, setLimit] = useState(HISTORY_PAGE);
   // The message whose details (verdict, items, model calls) are open.
   const [open, setOpen] = useState<string | null>(null);
@@ -45,6 +48,16 @@ function GroupHistory({ id }: { id: string }) {
       setReprocess((r) => ({ ...r, [messageId]: "queued" }));
     } catch {
       setReprocess((r) => ({ ...r, [messageId]: "failed" }));
+    }
+  };
+
+  const addToTests = async (messageId: string) => {
+    setToTests((r) => ({ ...r, [messageId]: "pending" }));
+    try {
+      await addEvalCase(client, messageId);
+      setToTests((r) => ({ ...r, [messageId]: "added" }));
+    } catch {
+      setToTests((r) => ({ ...r, [messageId]: "failed" }));
     }
   };
 
@@ -172,6 +185,24 @@ function GroupHistory({ id }: { id: string }) {
                           className="text-brand-700 underline disabled:opacity-50"
                         >
                           {reprocess[m.id] === "failed" ? "Nie udało się – spróbuj ponownie" : "Analizuj ponownie"}
+                        </button>
+                      )}
+                      {toTests[m.id] === "added" ? (
+                        <Link to="/admin/testy" onClick={(e) => e.stopPropagation()} className="text-brand-700 underline">
+                          Dodano do testów
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={toTests[m.id] === "pending"}
+                          title="Dodaj tę wiadomość jako przypadek testowy analizy (zakładka Admin → Testy)"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void addToTests(m.id);
+                          }}
+                          className="text-brand-700 underline disabled:opacity-50"
+                        >
+                          {toTests[m.id] === "failed" ? "Nie dodano – spróbuj ponownie" : "Do testów"}
                         </button>
                       )}
                     </div>

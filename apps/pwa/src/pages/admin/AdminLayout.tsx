@@ -38,6 +38,9 @@ export function AdminLayout() {
         <NavLink to="/admin/llm" className={tab}>
           LLM
         </NavLink>
+        <NavLink to="/admin/testy" className={tab}>
+          Testy
+        </NavLink>
       </nav>
       <Outlet context={context} />
     </div>

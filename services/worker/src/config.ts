@@ -15,6 +15,11 @@ export const workerEnvSchema = baseEnvSchema.extend({
   TRIAGE_MODEL: z.string().min(1).optional(),
   /** Vision model checking document images for people (document-import); defaults to EXTRACTION_MODEL. */
   DOCUMENT_MODEL: z.string().min(1).optional(),
+  /**
+   * Judge for evaluation runs from the admin panel (extraction-eval); Anthropic only, needs
+   * ANTHROPIC_API_KEY. Unset = runs without the judge.
+   */
+  JUDGE_MODEL: z.string().min(1).optional(),
   /** Seconds between a new message and its extraction; messages arriving meanwhile join the same run. */
   EXTRACTION_DELAY_SECONDS: z.coerce.number().min(0).max(3600).default(15),
   /** Operations below this confidence produce items with status needs_review. */

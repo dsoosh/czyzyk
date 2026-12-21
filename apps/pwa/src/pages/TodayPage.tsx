@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useAuth, useProfile } from "../auth/AuthProvider";
 import { KindTag } from "../components/KindTag";
 import { ResolveButton } from "../components/ResolveButton";
+import { RepeatIcon } from "../components/RepeatIcon";
 import { ChildTag, DoneToggle, LoadError, Loading, Meta, Row, Section, SourceLink } from "../components/ui";
 import { childrenOf } from "../lib/children";
 import { addDays, dayLabel, longDayLabel, shortDate, warsawDay, warsawTime } from "../lib/dates";
@@ -209,9 +210,12 @@ function EventRow({ e, data, today, withDay = false }: { e: EventItem; data: Tod
   const day = warsawDay(e.starts_at);
   return (
     <Row>
-      <Link to={`/kalendarz/wydarzenie/${e.id}`} className="font-semibold hover:underline">
-        {e.title}
-      </Link>
+      <span>
+        <RepeatIcon event={e} />
+        <Link to={`/kalendarz/wydarzenie/${e.id}`} className="font-semibold hover:underline">
+          {e.title}
+        </Link>
+      </span>
       <Meta>
         {withDay && <span className="font-semibold text-ink">{dayLabel(day, today)}</span>}
         <span>{e.all_day ? "cały dzień" : warsawTime(e.starts_at)}</span>

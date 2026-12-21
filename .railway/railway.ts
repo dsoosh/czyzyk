@@ -109,6 +109,9 @@ export default defineRailway(() => {
       EXTRACTION_MODEL: "claude-haiku-5-5",
       // Short first look at a batch (message-triage); remove to keep only the free rules.
       TRIAGE_MODEL: "claude-haiku-5-5",
+      // Optional LLM judge for the admin-panel tests (extraction-eval); Anthropic only, unset = no judge.
+      // Prefer a different (stronger) model than EXTRACTION_MODEL.
+      JUDGE_MODEL: preserve(),
       // OpenAI instead of Claude (llm-provider): set the key and OPENAI_EXTRACTION_MODEL in Railway;
       // OPENAI_TRIAGE_MODEL and OPENAI_DOCUMENT_MODEL (vision) are optional. Unset = Claude.
       OPENAI_API_KEY: preserve(),

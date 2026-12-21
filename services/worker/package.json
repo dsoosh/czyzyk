@@ -8,9 +8,12 @@
     "dev": "tsx watch src/main.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/main.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p eval/tsconfig.json",
     "eval:extraction": "tsx eval/run.ts",
-    "vapid:generate": "web-push generate-vapid-keys --json"
+    "vapid:generate": "web-push generate-vapid-keys --json",
+    "eval:report": "tsx eval/report-cli.ts",
+    "eval:export": "tsx eval/export.ts",
+    "eval:calibrate": "tsx eval/calibrate.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
