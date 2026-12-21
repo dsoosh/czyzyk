@@ -68,6 +68,13 @@
     <path d="M139 96 C138 74 156 62 178 62 C198 62 212 72 214 84 C200 82 186 84 174 90 C160 94 148 96 139 96 Z" fill="#1b1b18"/>
     <!-- yellow eyebrow -->
     <path d="M168 92 C184 86 204 88 216 98 C204 96 188 96 174 100 Z" fill="#f6dc1e"/>
+    <!-- santa hat (seasonal) -->
+    <g id="santa-hat" stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M140 84 C138 52 166 24 204 24 C232 24 254 40 264 62 C250 54 236 56 226 64 C220 70 218 76 216 80 Z" fill="#d62828"/>
+      <path d="M226 64 C236 56 250 54 264 62 C252 60 240 62 230 70 Z" fill="#a61e1e" stroke="none"/>
+      <path d="M130 92 C148 74 196 64 222 72 C228 78 228 86 223 91 C198 82 158 88 136 104 C128 101 126 96 130 92 Z" fill="#fbfaf5"/>
+      <circle cx="266" cy="66" r="11" fill="#fbfaf5"/>
+    </g>
     <!-- black bib -->
     <path d="M142 117 C146 126 152 130 160 129 C156 123 151 118 147 115 Z" fill="#1b1b18"/>
     <!-- bill -->
