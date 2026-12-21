@@ -1,4 +1,5 @@
 import { DropOffs } from "../components/PlaceTag";
+import { RepeatIcon } from "../components/RepeatIcon";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useAuth } from "../auth/AuthProvider";
@@ -76,9 +77,12 @@ function DayItems({ entries, groups, ranges = true }: { entries: DayEntries; gro
         const range = ranges ? rangeLabel(s) : null;
         return (
           <li key={eventKey(e)} className="flex flex-col gap-1 p-4">
-            <Link to={`/kalendarz/wydarzenie/${e.id}`} className="font-medium hover:underline">
-              {e.title}
-            </Link>
+            <span>
+              <RepeatIcon event={e} />
+              <Link to={`/kalendarz/wydarzenie/${e.id}`} className="font-medium hover:underline">
+                {e.title}
+              </Link>
+            </span>
             <Meta>
               {range && <span>{range}</span>}
               {e.all_day ? s.from === s.to && <span>cały dzień</span> : <span>{warsawTime(e.starts_at)}</span>}
@@ -141,6 +145,7 @@ function RoutineClasses({ events, groups }: { events: EventItem[]; groups: Map<s
       <ul aria-label="Stałe zajęcia w przedszkolu" className="mt-2 space-y-1 text-sm">
         {events.map((e) => (
           <li key={e.id}>
+            <RepeatIcon event={e} />
             <Link to={`/kalendarz/wydarzenie/${e.id}`} className="font-semibold hover:underline">
               {e.title}
             </Link>{" "}

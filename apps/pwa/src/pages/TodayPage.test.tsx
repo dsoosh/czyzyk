@@ -50,6 +50,7 @@ describe("Dziś i jutro", () => {
     expect(within(section("Jutro")).getByText("Basen")).toBeInTheDocument();
     expect(within(events).getAllByText("Basen")).toHaveLength(1);
     expect(within(events).getByText("co wt, pt")).toBeInTheDocument();
+    expect(within(events).getByRole("img", { name: "wydarzenie cykliczne" })).toHaveAttribute("title", "co wt, pt");
     expect(within(events).getByText("wt 13.10")).toBeInTheDocument();
     // Routine classes during kindergarten hours stay out of the home screen.
     expect(screen.queryByText("Angielski")).not.toBeInTheDocument();

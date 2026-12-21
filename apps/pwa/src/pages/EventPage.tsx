@@ -9,6 +9,7 @@ import { deleteEvent, eventPlanSteps, fetchEvent, formatAmount, itemGroupsLabel 
 import { DropOffTag } from "../components/PlaceTag";
 import { useLoader } from "../lib/useLoader";
 import { repeatLabel } from "../lib/recurrence";
+import { RepeatIcon } from "../components/RepeatIcon";
 
 /** Map search for an event's place (event location). */
 export function mapUrl(location: string): string {
@@ -36,7 +37,10 @@ export function EventPage() {
       <Link to="/kalendarz" className="text-sm text-brand-700">
         ← Kalendarz
       </Link>
-      <h1 className="font-display text-4xl font-bold text-ink">{event.title}</h1>
+      <h1 className="font-display text-4xl font-bold text-ink">
+        <RepeatIcon event={event} />
+        {event.title}
+      </h1>
       {event.status === "cancelled" && <p className="font-semibold text-red-700">Odwołane</p>}
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-2xl bg-white p-4 shadow-sm">
         <dt className="text-slate-500">Termin</dt>
