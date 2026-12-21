@@ -19,6 +19,8 @@ export interface ExportFilter {
   until: Date;
   /** Only groups whose name contains this (case-insensitive); default: all tracked groups. */
   group?: string;
+  /** Only this group (by id). */
+  groupId?: string;
 }
 
 /**
@@ -30,8 +32,9 @@ export async function loadExportRows(client: pg.ClientBase, filter: ExportFilter
   try {
     const { rows: groups } = await client.query<{ id: string }>(
       `select id from public.wa_groups
-        where tracked and ($1::text is null or coalesce(display_name, wa_name) ilike '%' || $1 || '%')`,
-      [filter.group ?? null],
+        where tracked and ($1::text is null or coalesce(display_name, wa_name) ilike '%' || $1 || '%')
+          and ($2::uuid is null or id = $2)`,
+      [filter.group ?? null, filter.groupId ?? null],
     );
     const groupIds = groups.map((g) => g.id);
     // Three days before the period: context for its first messages.
