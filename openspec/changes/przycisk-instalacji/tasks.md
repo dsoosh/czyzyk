@@ -15,4 +15,5 @@
 
 - [x] 3.1 `npm run spec:validate`, `npm run typecheck`, `npm run test:unit`
 - [x] 3.2 Okno instalacji na telefonie z Androidem w Chrome po wdrożeniu
-- [ ] 3.3 Instrukcja na iPhonie w Safari po wdrożeniu
+
+Instrukcji na iPhonie nie sprawdzono na prawdziwym urządzeniu, bo żadne nie jest dostępne. Pokrywają ją tylko testy komponentu z zadań 2.1 i 2.2.
