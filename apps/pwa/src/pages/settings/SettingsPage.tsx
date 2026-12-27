@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
+import { InstallButton } from "../../components/InstallButton";
 import { androidBridge } from "../../lib/androidApp";
 import { CalendarSubscription } from "./CalendarSubscription";
 import { ChildrenSection } from "./ChildrenSection";
@@ -18,6 +19,7 @@ export function SettingsPage() {
     <div className="space-y-4">
       <h1 className="font-display text-4xl font-bold text-ink">Ustawienia</h1>
       <PhoneSettingsButton />
+      <InstallButton />
       <ChildrenSection />
       <FamilySection />
       <MyPhoneSection />

@@ -162,6 +162,7 @@ Migracje `0005`–`0008` stosują się same przy wdrożeniu (sekcja 3). Usunięc
 
 ## 12. Telefony rodziny
 
+- **Instalacja:** **Zainstaluj aplikację** na ekranie logowania albo na górze **Ustawień**. W Chrome i Edge otwiera okno instalacji, na iPhonie pokazuje kroki. Przycisku nie ma w zainstalowanej aplikacji, w Czyżyk Connect i w przeglądarkach bez instalacji.
 - **Android (Chrome):** PWA → **Ustawienia → Powiadomienia → Włącz powiadomienia** i zezwól.
 - **iPhone (iOS 16.4+):** w Safari **Udostępnij → Do ekranu początkowego**, otwórz Czyżyka z ikony, potem **Ustawienia → Powiadomienia → Włącz powiadomienia**. W samej przeglądarce Safari aplikacja pokazuje tę instrukcję zamiast prośby o zgodę.
 - Godzinę skrótu (domyślnie 19:00) i rodzaje alertów każdy ustawia u siebie; zmiana obowiązuje od następnego skrótu.
