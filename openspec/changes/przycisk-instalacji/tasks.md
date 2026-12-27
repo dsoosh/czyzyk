@@ -14,4 +14,5 @@
 ## 3. Sprawdzenie całości
 
 - [x] 3.1 `npm run spec:validate`, `npm run typecheck`, `npm run test:unit`
-- [ ] 3.2 Okno instalacji na telefonie z Androidem w Chrome i instrukcja na iPhonie po wdrożeniu
+- [x] 3.2 Okno instalacji na telefonie z Androidem w Chrome po wdrożeniu
+- [ ] 3.3 Instrukcja na iPhonie w Safari po wdrożeniu
