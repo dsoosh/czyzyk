@@ -116,6 +116,133 @@ const snow = `<g class="snow" fill="#fff" stroke="#5fb8ad" stroke-width="2.5">${
   .map(([x, y], i) => `<circle class="bit" style="animation-delay:-${((i * 0.43) % 2.6).toFixed(2)}s" cx="${x}" cy="${y}" r="${7 + (i % 3) * 1.6}"/>`)
   .join("")}</g>`;
 
+// --- Polish holidays --------------------------------------------------------------------------
+
+const heart = (x, y, s) =>
+  `M${x} ${y + s} C${x - s * 1.7} ${y - s * 0.1} ${x - s * 0.9} ${y - s * 1.2} ${x} ${y - s * 0.35} C${x + s * 0.9} ${y - s * 1.2} ${x + s * 1.7} ${y - s * 0.1} ${x} ${y + s} Z`;
+const drop = (x, y, s) =>
+  `M${x} ${y - s * 1.5} C${x + s * 0.4} ${y - s * 0.7} ${x + s} ${y - s * 0.2} ${x + s} ${y + s * 0.35} A${s} ${s} 0 0 1 ${x - s} ${y + s * 0.35} C${x - s} ${y - s * 0.2} ${x - s * 0.4} ${y - s * 0.7} ${x} ${y - s * 1.5} Z`;
+
+const bunnyEars = `<g ${OUTLINE}>
+  <g transform="translate(26 14) scale(.85)">
+  <g class="ear"><path d="M184 70 C178 40 188 10 208 6 C224 8 222 44 204 72 Z" fill="#fbfaf5"/><path d="M193 62 C190 40 196 22 206 18 C213 24 210 46 201 63 Z" fill="#f4a3b8" stroke="none"/></g>
+  <path d="M150 74 C136 48 136 14 154 6 C172 8 180 40 174 68 Z" fill="#fbfaf5"/><path d="M157 64 C147 44 147 24 155 18 C165 24 170 44 167 62 Z" fill="#f4a3b8" stroke="none"/></g>
+  <path d="M136 86 C156 66 194 60 217 73 C221 77 220 82 217 85 C194 76 162 80 140 97 C135 94 133 90 136 86 Z" fill="#e5487a"/>
+</g>`;
+
+const egg = (x, y, fill, tilt, pattern) =>
+  `<g transform="translate(${x} ${y}) rotate(${tilt})"><path d="M0 -21 C11 -21 17 -5 17 4 C17 14 9 20 0 20 C-9 20 -17 14 -17 4 C-17 -5 -11 -21 0 -21 Z" fill="${fill}"/>${pattern}</g>`;
+const easterBasket = `<g ${OUTLINE}>
+  <path d="M38 212 C36 150 124 150 122 212" fill="none" stroke-width="9"/><path d="M38 212 C36 150 124 150 122 212" fill="none" stroke="#c98a4b" stroke-width="4.500"/>
+  ${egg(58, 200, "#e5487a", -14, '<path d="M-16 0 L-8 -7 L0 0 L8 -7 L16 0" fill="none" stroke="#fbfaf5" stroke-width="3.500"/>')}
+  ${egg(102, 200, "#22b3a6", 14, '<g fill="#fbfaf5" stroke="none"><circle cx="-7" cy="-4" r="3"/><circle cx="6" cy="-4" r="3"/><circle cy="-13" r="3"/></g>')}
+  ${egg(80, 194, "#f7d117", 0, '<path d="M-15 -4 H15 M-17 4 H17" fill="none" stroke="#d62828" stroke-width="3.500"/>')}
+  <path d="M32 209 H128 L117 248 C115 253 45 253 43 248 Z" fill="#c98a4b"/>
+  <path d="M38 223 H122 M41 237 H119 M56 211 L60 250 M80 211 V251 M104 211 L100 250" stroke="#7d4f24" stroke-width="2.600" fill="none"/>
+  <path d="M29 205 C36 214 44 214 50 206 C58 216 66 216 72 206 C78 216 86 216 92 206 C98 216 106 216 112 206 C118 214 125 213 131 205 L129 216 H31 Z" fill="#8dc63f"/>
+</g>`;
+
+const rainHat = `<g ${OUTLINE}>
+  <path d="M142 84 C138 44 168 28 190 32 C216 36 226 58 219 82 C194 70 166 72 142 84 Z" fill="#f7d117"/>
+  <path d="M190 32 C216 36 226 58 219 82 C212 78 204 76 197 75 C204 58 202 42 190 32 Z" fill="#e8a91a" stroke="none"/>
+  <path d="M172 34 C164 46 161 60 162 75" fill="none"/>
+  <path d="M120 98 C136 74 194 60 226 74 C246 82 258 98 262 116 C240 98 220 90 198 87 C172 84 146 90 126 104 C120 105 117 102 120 98 Z" fill="#f7d117"/>
+</g>`;
+const DROPS = [[46, 36], [92, 60], [60, 118], [112, 150], [280, 30], [322, 66], [372, 34], [346, 128], [396, 100], [384, 196]];
+const drops = `<g fill="#49b6e8" ${OUTLINE}>${DROPS.map(
+  ([x, y], i) => `<path class="bit" style="animation-delay:-${((i * 0.43) % 2.6).toFixed(2)}s" d="${drop(x, y, 8 + (i % 3) * 2)}"/>`,
+).join("")}</g>`;
+const bucket = `<g ${OUTLINE}>
+  <path d="M42 200 C46 168 114 168 118 200" fill="none" stroke-width="3.500"/>
+  <path d="M38 200 H122 L112 250 C104 255 56 255 48 250 Z" fill="#e5487a"/><path d="M100 200 H122 L112 250 C108 252 102 253 96 253 Z" fill="#b52f5c" stroke="none"/>
+  <path d="M43 222 C64 228 96 228 117 222" fill="none" stroke="#fbfaf5" stroke-width="5"/>
+  <path d="M38 200 H122 L112 250 C104 255 56 255 48 250 Z" fill="none"/>
+  <ellipse cx="80" cy="200" rx="42" ry="10" fill="#49b6e8"/><path d="M58 200 C66 196 72 204 80 200 C88 196 94 204 102 200" fill="none" stroke="#fbfaf5" stroke-width="3"/>
+</g>`;
+
+const FLAG = "M312 22 C332 10 350 32 390 18";
+const polishFlag = `<g ${OUTLINE}>
+  <g class="flag"><path d="${FLAG} L390 47 C350 61 332 39 312 51 Z" fill="#fff"/><path d="M312 51 C332 39 350 61 390 47 L390 76 C350 90 332 68 312 80 Z" fill="#dc143c"/></g>
+  <path d="M310 20 V250" stroke-width="8"/><path d="M310 20 V250" stroke="#d8a868" stroke-width="3.600"/><circle cx="310" cy="17" r="5" fill="#f7d117"/>
+</g>`;
+const cockade = `<g ${OUTLINE}>
+  <path d="M168 176 L156 212 L168 206 L174 216 L180 180 Z" fill="#dc143c"/><path d="M176 178 L180 216 L188 207 L199 211 L186 174 Z" fill="#fff"/>
+  <path d="${star(176, 164, 25, 0.84, 12)}" fill="#dc143c"/><circle cx="176" cy="164" r="13" fill="#fff"/>
+</g>`;
+
+const propellerCap = `<g ${OUTLINE}>
+  <path d="M142 86 C140 50 164 34 184 36 C206 38 220 56 217 78 C192 68 166 72 142 86 Z" fill="#d62828"/>
+  <path d="M184 36 C166 42 158 60 160 77 C172 72 186 71 198 73 C202 56 196 42 184 36 Z" fill="#f7d117"/>
+  <path d="M184 36 C196 42 202 56 198 73 C205 74 211 75 217 78 C220 56 206 38 184 36 Z" fill="#22b3a6"/>
+  <path d="M112 97 C122 82 150 74 176 73 C194 72 210 74 219 78 C222 82 221 86 218 88 C196 80 166 84 142 98 C130 103 118 104 112 97 Z" fill="#2f6fd0"/>
+  <g transform="translate(0 12)"><path d="M184 26 V20" stroke-width="5"/>
+  <g class="propeller"><path d="M184 19 C172 4 150 6 146 16 C150 26 172 28 184 19 Z" fill="#e5487a"/><path d="M184 19 C196 4 218 6 222 16 C218 26 196 28 184 19 Z" fill="#8dc63f"/></g>
+  <circle cx="184" cy="19" r="4.500" fill="#f7d117"/></g>
+</g>`;
+const balloon = (x, y, fill) =>
+  `<path d="M${x} ${y + 24} C${x - 4} ${y + 80} 336 160 330 236" fill="none"/><path d="M${x - 5} ${y + 29} L${x} ${y + 21} L${x + 5} ${y + 29} Z" fill="${fill}"/><ellipse cx="${x}" cy="${y}" rx="20" ry="24" fill="${fill}"/><path d="M${x - 11} ${y - 4} C${x - 11} ${y - 11} ${x - 8} ${y - 15} ${x - 4} ${y - 17}" fill="none" stroke="#fff" stroke-width="4"/>`;
+const balloons = `<g class="balloons" ${OUTLINE}>${balloon(284, 66, "#e5487a")}${balloon(362, 74, "#f58a1f")}${balloon(323, 44, "#2f6fd0")}</g>`;
+
+const tulip = (x, y, tilt, fill) =>
+  `<g transform="translate(${x} ${y}) rotate(${tilt})"><path d="M0 14 C-15 12 -17 -4 -14 -17 L-6 -8 L0 -20 L6 -8 L14 -17 C17 -4 15 12 0 14 Z" fill="${fill}"/></g>`;
+const bouquet = `<g class="bouquet" ${OUTLINE}>
+  <g fill="none" stroke-width="7"><path d="M134 128 C112 110 92 88 78 66"/><path d="M136 122 C108 112 80 104 52 104"/><path d="M130 116 C110 116 90 126 70 142"/></g>
+  <g fill="none" stroke="#5a9e2f" stroke-width="3.400"><path d="M134 128 C112 110 92 88 78 66"/><path d="M136 122 C108 112 80 104 52 104"/><path d="M130 116 C110 116 90 126 70 142"/></g>
+  <path d="M96 90 C96 74 104 64 112 60 C116 74 110 86 100 95 Z" fill="#8dc63f"/><path d="M92 126 C92 142 100 150 110 152 C112 140 106 130 97 122 Z" fill="#8dc63f"/>
+  ${tulip(72, 54, -32, "#e5487a")}${tulip(42, 103, -88, "#f7b917")}${tulip(60, 150, -130, "#d62828")}
+  <path d="M108 100 L124 106 L122 120 L106 116 Z" fill="#fbfaf5"/>
+</g>`;
+const HEARTS = [[258, 30, 13], [306, 62, 17], [356, 32, 14], [388, 88, 16], [350, 134, 13], [396, 176, 12]];
+const hearts = `<g fill="#e5487a" ${OUTLINE}>${HEARTS.map(
+  ([x, y, s], i) => `<path class="rising" style="animation-delay:-${(i * 0.7).toFixed(1)}s" d="${heart(x, y, s)}"/>`,
+).join("")}</g>`;
+
+const chefHat = `<g ${OUTLINE}>
+  <path d="M148 78 C126 70 124 40 146 36 C150 14 180 8 192 24 C212 12 236 30 226 50 C230 64 222 72 214 74 Z" fill="#fff"/>
+  <path d="M214 74 C222 72 230 64 226 50 C236 30 212 12 192 24 C210 28 214 50 200 72 Z" fill="#dfe6e4" stroke="none"/>
+  <path d="M164 52 L168 70 M186 46 L187 66" fill="none"/>
+  <path d="M148 78 C126 70 124 40 146 36 C150 14 180 8 192 24 C212 12 236 30 226 50 C230 64 222 72 214 74" fill="none"/>
+  <path d="M138 80 C158 64 196 60 218 70 L219 86 C196 77 164 81 142 97 Z" fill="#fff"/>
+</g>`;
+/** A Polish pączek: no hole, pale ring around the middle, icing with candied orange peel. */
+const paczek = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+  <path d="M-36 2 C-36 -20 -18 -28 0 -28 C18 -28 36 -20 36 2 C36 20 20 27 0 27 C-20 27 -36 20 -36 2 Z" fill="#b8692a"/>
+  <path d="M-36 2 C-20 11 20 11 36 2 C36 6 35 9 34 11 C18 19 -18 19 -34 11 C-35 9 -36 6 -36 2 Z" fill="#f3d79b" stroke="none"/>
+  <path d="M-32 -11 C-26 -24 -12 -28 0 -28 C14 -28 27 -23 32 -11 C28 -2 22 -8 17 -3 C12 3 7 -6 0 -2 C-7 3 -11 -6 -17 -2 C-23 2 -28 -4 -32 -11 Z" fill="#fff6ea"/>
+  <path d="M-16 -17 l7 4 M-1 -20 l6 -3 M11 -13 l8 1 M-3 -11 l5 3" stroke="#f58a1f" stroke-width="4.500" fill="none"/>
+</g>`;
+const paczekInBeak = `<g ${OUTLINE}>${paczek(82, 108, 0.95)}</g>`;
+const paczkiPile = `<g ${OUTLINE}>${paczek(52, 228, 0.72)}${paczek(104, 228, 0.72)}${paczek(78, 197, 0.72)}<path d="M18 244 H138 C132 256 24 256 18 244 Z" fill="#fff"/></g>`;
+
+const paperHat = `<g ${OUTLINE}>
+  <path d="M146 82 L186 14 L222 74 Z" fill="#fff"/><path d="M186 14 L222 74 L190 75 Z" fill="#a8ddd6" stroke="none"/><path d="M146 82 L186 14 L222 74 M186 14 L190 74" fill="none"/>
+  <path d="M126 98 L140 74 C166 62 198 60 226 66 L240 88 C202 76 160 80 126 98 Z" fill="#49b6e8"/>
+  <path d="${star(184, 50, 11)}" fill="#f7d117"/>
+</g>`;
+const crayon = (x, y, tilt, fill, dark, s = 1) => `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${s})">
+  <path d="M-34 -9 H30 V9 H-34 Z" fill="${fill}"/><path d="M-34 -9 L-54 -3 V3 L-34 9 Z" fill="${dark}"/><path d="M-24 -9 V9 M20 -9 V9" fill="none"/></g>`;
+const crayonInBeak = `<g class="crayon" ${OUTLINE}>${crayon(92, 114, -38, "#e5487a", "#b52f5c", 1.05)}</g>`;
+const drawing = `<g ${OUTLINE}>
+  <g class="sun"><path d="M338 24 V12 M338 112 V124 M294 68 H282 M382 68 H394 M307 37 L298 28 M369 37 L378 28 M307 99 L298 108 M369 99 L378 108" stroke-width="8"/><path d="M338 24 V12 M338 112 V124 M294 68 H282 M382 68 H394 M307 37 L298 28 M369 37 L378 28 M307 99 L298 108 M369 99 L378 108" stroke="#f58a1f" stroke-width="4"/>
+  <circle cx="338" cy="68" r="32" fill="#f7d117"/><path d="M324 76 C330 86 346 86 352 76" fill="none" stroke-width="3.600"/><g fill="${INK}" stroke="none"><circle cx="327" cy="62" r="3.600"/><circle cx="349" cy="62" r="3.600"/></g></g>
+  ${crayon(62, 232, 8, "#8dc63f", "#5a9e2f", 0.9)}${crayon(84, 212, -14, "#f58a1f", "#c4650b", 0.9)}
+</g>`;
+
+const HOLIDAY_MOTION = `
+  .rising { animation: rising 4.2s ease-in-out infinite; }
+  .propeller { animation: spin .9s linear infinite alternate; transform-origin: 184px 19px; }
+  .balloons { animation: sway 4s ease-in-out infinite alternate; transform-origin: 330px 236px; }
+  .flag { animation: wave 2.4s ease-in-out infinite alternate; transform-origin: 312px 50px; }
+  .sun { animation: turn 5s ease-in-out infinite alternate; transform-origin: 338px 68px; }
+  .ear { animation: sway 1.7s ease-in-out infinite alternate; transform-origin: 196px 70px; }
+  .crayon { animation: sway 1.1s ease-in-out infinite alternate; transform-origin: 118px 108px; }
+  .bouquet { animation: sway 2.2s ease-in-out infinite alternate; transform-origin: 118px 110px; }
+  @keyframes rising { 0% { transform: translateY(35px); opacity: 0 } 25%, 70% { opacity: 1 } 100% { transform: translateY(-35px); opacity: 0 } }
+  @keyframes spin { from { transform: scaleX(1) } to { transform: scaleX(-1) } }
+  @keyframes sway { from { transform: rotate(-4deg) } to { transform: rotate(4deg) } }
+  @keyframes turn { from { transform: rotate(-14deg) } to { transform: rotate(14deg) } }
+  @keyframes wave { from { transform: skewY(-4deg) } to { transform: skewY(5deg) scaleX(.95) } }`;
+
 // --- Occasions ------------------------------------------------------------------------------
 
 const OCCASIONS = {
@@ -124,6 +251,13 @@ const OCCASIONS = {
   "new-years-eve": { label: "Czyżyk świętuje Nowy Rok", hat: partyHat, back: confetti, front: blower, motion: "hop" },
   sleeping: { label: "Śpiący czyżyk", hat: nightcap, front: snore, asleep: true, motion: "breathe" },
   crown: { label: "Czyżyk w koronie", hat: crown, back: bethlehemStar, motion: "hop" },
+  "fat-thursday": { label: "Czyżyk z pączkiem", hat: chefHat, back: paczkiPile, front: paczekInBeak, motion: "hop", holiday: true },
+  easter: { label: "Wielkanocny czyżyk", hat: bunnyEars, back: easterBasket, motion: "hop", holiday: true },
+  "wet-monday": { label: "Czyżyk w lany poniedziałek", hat: rainHat, back: drops + bucket, markBack: bucket, motion: "hop", holiday: true },
+  poland: { label: "Czyżyk z flagą Polski", back: polishFlag, front: cockade, motion: "hop", holiday: true },
+  "childrens-day": { label: "Czyżyk na Dzień Dziecka", hat: propellerCap, back: balloons, motion: "hop", holiday: true },
+  family: { label: "Czyżyk z kwiatami", back: hearts, markBack: "", front: bouquet, motion: "hop", holiday: true },
+  preschool: { label: "Czyżyk na Dzień Przedszkolaka", hat: paperHat, back: drawing, front: crayonInBeak, motion: "hop", holiday: true },
 };
 
 const headTilt = (asleep, cx, cy) => (asleep ? ` transform="rotate(-13 ${cx} ${cy})"` : "");
@@ -194,7 +328,7 @@ const landingMotion = (o) => `<style>
   .bit { animation: fall 2.6s linear infinite; }
   .blower { animation: blow 10s ease-in-out 1.7s infinite both; transform-origin: 112px 108px; }
   .z { animation: snooze 3.6s ease-in-out infinite both; }
-  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 326px 50px; }
+  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 326px 50px; }${o.holiday ? HOLIDAY_MOTION : ""}
   @keyframes paint { from { clip-path: inset(-20% 100% -20% 0) } to { clip-path: inset(-20% -5% -20% 0) } }
   @keyframes jolt { 25% { transform: translateY(7px) } 60% { transform: translateY(-3px) } }
   @keyframes fly {
@@ -253,6 +387,8 @@ const markHead = between(simple, '<circle cx="200" cy="118"', '<path d="M168 118
 const TO_MARK = 'transform="translate(200 118) scale(0.85) translate(-176 -104)"';
 const markZ = `<g transform="translate(66 44) scale(.95)">${Z(52, 34, 15, 0)}${Z(14, 4, 24, 0)}</g>`.replace(/ class="z" style="[^"]*"/g, ' class="snore"');
 
+/** Places a prop drawn for the detailed logo on the simple mark. */
+const onMark = (prop) => `<g transform="translate(-2 5)"><g ${TO_MARK}>${prop}</g></g>`;
 const MARK_EXTRAS = {
   "new-years-eve": `<g transform="translate(-2 5)"><g ${TO_MARK}>${blower}</g></g>`,
   sleeping: markZ,
@@ -266,6 +402,8 @@ const falling = (shape) =>
     .join("")}</g>`;
 const MARK_FALLING = {
   santa: falling((x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#5fb8ad" stroke-width="6"/>`),
+  "wet-monday": falling((x, y) => `<path d="${drop(x, y, 14)}" fill="#49b6e8" stroke="${INK}" stroke-width="3"/>`),
+  family: falling((x, y, i) => (i < 2 ? "" : `<path d="${heart(x, y, 20)}" fill="#e5487a" stroke="${INK}" stroke-width="3"/>`)),
   "new-years-eve": falling(
     (x, y, i) =>
       `<rect x="${x - 13}" y="${y - 8}" width="26" height="16" rx="3" fill="${["#e5487a", "#22b3a6", "#f7b917", "#e5487a"][i]}" stroke="${INK}" stroke-width="3" transform="rotate(${i * 40 - 30} ${x} ${y})"/>`,
@@ -277,7 +415,7 @@ const markMotion = (o) => `<style>
   .bit { animation: fall 3.6s linear infinite; }
   .blower { animation: blow 10s ease-in-out 1s infinite both; transform-origin: 112px 108px; }
   .snore { animation: snooze 3.6s ease-in-out infinite; }
-  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 334px 72px; }
+  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 334px 72px; }${o.holiday ? HOLIDAY_MOTION : ""}
   @keyframes hop { 0%, 10%, 100% { transform: none } 2% { transform: scale(1.03, .96) } 5.5% { transform: translateY(-14px) scale(.99, 1.02) } }
   @keyframes breathe { 50% { transform: scale(1.03, 1.04) } }
   @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
@@ -290,7 +428,7 @@ const markMotion = (o) => `<style>
 /** Still for reduced motion, moving otherwise. */
 const markSvg = (key, o, moving) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
   ${moving ? markMotion(o) : ""}
-  ${markBands}
+  ${markBands}${o.holiday ? onMark(o.markBack ?? o.back ?? "") : ""}
     ${moving ? '<g class="idle">' : ""}
     ${markBody}
     <g${headTilt(o.asleep, 212, 142)}>
@@ -304,7 +442,7 @@ const markSvg = (key, o, moving) => `<svg xmlns="http://www.w3.org/2000/svg" vie
       }
     </g>
     ${o.asleep && moving ? "</g>" : ""}
-    ${MARK_EXTRAS[key] ?? ""}
+    ${o.holiday ? onMark(o.front ?? "") : (MARK_EXTRAS[key] ?? "")}
     ${!o.asleep && moving ? "</g>" : ""}
     ${moving ? (MARK_FALLING[key] ?? "") : ""}
   </g>

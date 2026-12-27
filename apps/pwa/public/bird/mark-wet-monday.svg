@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  
+  <g stroke-linecap="round" stroke-width="16" fill="none">
+    <path d="M70 92 H370" stroke="#8dc63f"/>
+    <path d="M70 128 H370" stroke="#f7d117"/>
+    <path d="M70 164 H370" stroke="#22b3a6"/>
+    <path d="M70 200 H370" stroke="#a8ddd6"/>
+  </g>
+  <path d="M120 236 H330" stroke="#1b1b18" stroke-width="8" stroke-linecap="round"/>
+  <g>
+    <g transform="translate(-2 5)"><g transform="translate(200 118) scale(0.85) translate(-176 -104)"><g stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M42 200 C46 168 114 168 118 200" fill="none" stroke-width="3.500"/>
+  <path d="M38 200 H122 L112 250 C104 255 56 255 48 250 Z" fill="#e5487a"/><path d="M100 200 H122 L112 250 C108 252 102 253 96 253 Z" fill="#b52f5c" stroke="none"/>
+  <path d="M43 222 C64 228 96 228 117 222" fill="none" stroke="#fbfaf5" stroke-width="5"/>
+  <path d="M38 200 H122 L112 250 C104 255 56 255 48 250 Z" fill="none"/>
+  <ellipse cx="80" cy="200" rx="42" ry="10" fill="#49b6e8"/><path d="M58 200 C66 196 72 204 80 200 C88 196 94 204 102 200" fill="none" stroke="#fbfaf5" stroke-width="3"/>
+</g></g></g>
+    
+    <path d="M276 196 L338 230 L300 230 Z" fill="#1b1b18"/>
+    <path d="M178 172 C180 142 206 130 234 136 C266 144 290 170 290 196 C290 224 262 234 232 234 C200 234 178 206 178 172 Z" fill="#c8d634"/>
+    <path d="M180 178 C184 206 202 226 230 232 C210 220 202 198 202 174 Z" fill="#f7d117"/>
+    <path d="M226 152 C258 152 286 178 296 214 C266 208 236 192 226 152 Z" fill="#1b1b18"/>
+    <path d="M236 174 C254 180 268 190 280 202" stroke="#f7d117" stroke-width="7" stroke-linecap="round" fill="none"/>
+    
+    <g>
+      <circle cx="200" cy="118" r="34" fill="#c8d634"/>
+    <path d="M166 114 A34 34 0 0 1 232 106 C214 100 186 104 166 114 Z" fill="#1b1b18"/>
+    
+      <g transform="translate(200 118) scale(0.85) translate(-176 -104)"><g stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M142 84 C138 44 168 28 190 32 C216 36 226 58 219 82 C194 70 166 72 142 84 Z" fill="#f7d117"/>
+  <path d="M190 32 C216 36 226 58 219 82 C212 78 204 76 197 75 C204 58 202 42 190 32 Z" fill="#e8a91a" stroke="none"/>
+  <path d="M172 34 C164 46 161 60 162 75" fill="none"/>
+  <path d="M120 98 C136 74 194 60 226 74 C246 82 258 98 262 116 C240 98 220 90 198 87 C172 84 146 90 126 104 C120 105 117 102 120 98 Z" fill="#f7d117"/>
+</g></g>
+      <path d="M168 118 L140 126 L168 132 Z" fill="#1b1b18"/>
+      <circle class="eye" cx="188" cy="120" r="5.5" fill="#1b1b18"/>
+    </g>
+    
+    <g transform="translate(-2 5)"><g transform="translate(200 118) scale(0.85) translate(-176 -104)"></g></g>
+    
+    
+  </g>
+</svg>

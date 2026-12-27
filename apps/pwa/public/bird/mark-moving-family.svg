@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  <style>
+  .idle { animation: hop 10s ease-in-out 5s infinite; transform-origin: 232px 234px; }
+  .eye { animation: blink 3.4s 1s infinite; transform-origin: 188px 120px; }
+  .bit { animation: fall 3.6s linear infinite; }
+  .blower { animation: blow 10s ease-in-out 1s infinite both; transform-origin: 112px 108px; }
+  .snore { animation: snooze 3.6s ease-in-out infinite; }
+  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 334px 72px; }
+  .rising { animation: rising 4.2s ease-in-out infinite; }
+  .propeller { animation: spin .9s linear infinite alternate; transform-origin: 184px 19px; }
+  .balloons { animation: sway 4s ease-in-out infinite alternate; transform-origin: 330px 236px; }
+  .flag { animation: wave 2.4s ease-in-out infinite alternate; transform-origin: 312px 50px; }
+  .sun { animation: turn 5s ease-in-out infinite alternate; transform-origin: 338px 68px; }
+  .ear { animation: sway 1.7s ease-in-out infinite alternate; transform-origin: 196px 70px; }
+  .crayon { animation: sway 1.1s ease-in-out infinite alternate; transform-origin: 118px 108px; }
+  .bouquet { animation: sway 2.2s ease-in-out infinite alternate; transform-origin: 118px 110px; }
+  @keyframes rising { 0% { transform: translateY(35px); opacity: 0 } 25%, 70% { opacity: 1 } 100% { transform: translateY(-35px); opacity: 0 } }
+  @keyframes spin { from { transform: scaleX(1) } to { transform: scaleX(-1) } }
+  @keyframes sway { from { transform: rotate(-4deg) } to { transform: rotate(4deg) } }
+  @keyframes turn { from { transform: rotate(-14deg) } to { transform: rotate(14deg) } }
+  @keyframes wave { from { transform: skewY(-4deg) } to { transform: skewY(5deg) scaleX(.95) } }
+  @keyframes hop { 0%, 10%, 100% { transform: none } 2% { transform: scale(1.03, .96) } 5.5% { transform: translateY(-14px) scale(.99, 1.02) } }
+  @keyframes breathe { 50% { transform: scale(1.03, 1.04) } }
+  @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
+  @keyframes fall { 0% { transform: translateY(-45px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(60px); opacity: 0 } }
+  @keyframes blow { 0%, 12%, 100% { transform: scaleX(.45) } 5.5% { transform: none } }
+  @keyframes snooze { 0%, 100% { opacity: 0; transform: translate(6px, 8px) } 35%, 75% { opacity: 1; transform: none } }
+  @keyframes twinkle { 50% { transform: scale(1.18) rotate(8deg) } }
+</style>
+  <g stroke-linecap="round" stroke-width="16" fill="none">
+    <path d="M70 92 H370" stroke="#8dc63f"/>
+    <path d="M70 128 H370" stroke="#f7d117"/>
+    <path d="M70 164 H370" stroke="#22b3a6"/>
+    <path d="M70 200 H370" stroke="#a8ddd6"/>
+  </g>
+  <path d="M120 236 H330" stroke="#1b1b18" stroke-width="8" stroke-linecap="round"/>
+  <g>
+    <g transform="translate(-2 5)"><g transform="translate(200 118) scale(0.85) translate(-176 -104)"></g></g>
+    <g class="idle">
+    <path d="M276 196 L338 230 L300 230 Z" fill="#1b1b18"/>
+    <path d="M178 172 C180 142 206 130 234 136 C266 144 290 170 290 196 C290 224 262 234 232 234 C200 234 178 206 178 172 Z" fill="#c8d634"/>
+    <path d="M180 178 C184 206 202 226 230 232 C210 220 202 198 202 174 Z" fill="#f7d117"/>
+    <path d="M226 152 C258 152 286 178 296 214 C266 208 236 192 226 152 Z" fill="#1b1b18"/>
+    <path d="M236 174 C254 180 268 190 280 202" stroke="#f7d117" stroke-width="7" stroke-linecap="round" fill="none"/>
+    
+    <g>
+      <circle cx="200" cy="118" r="34" fill="#c8d634"/>
+    <path d="M166 114 A34 34 0 0 1 232 106 C214 100 186 104 166 114 Z" fill="#1b1b18"/>
+    
+      
+      <path d="M168 118 L140 126 L168 132 Z" fill="#1b1b18"/>
+      <circle class="eye" cx="188" cy="120" r="5.5" fill="#1b1b18"/>
+    </g>
+    
+    <g transform="translate(-2 5)"><g transform="translate(200 118) scale(0.85) translate(-176 -104)"><g class="bouquet" stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="none" stroke-width="7"><path d="M134 128 C112 110 92 88 78 66"/><path d="M136 122 C108 112 80 104 52 104"/><path d="M130 116 C110 116 90 126 70 142"/></g>
+  <g fill="none" stroke="#5a9e2f" stroke-width="3.400"><path d="M134 128 C112 110 92 88 78 66"/><path d="M136 122 C108 112 80 104 52 104"/><path d="M130 116 C110 116 90 126 70 142"/></g>
+  <path d="M96 90 C96 74 104 64 112 60 C116 74 110 86 100 95 Z" fill="#8dc63f"/><path d="M92 126 C92 142 100 150 110 152 C112 140 106 130 97 122 Z" fill="#8dc63f"/>
+  <g transform="translate(72 54) rotate(-32)"><path d="M0 14 C-15 12 -17 -4 -14 -17 L-6 -8 L0 -20 L6 -8 L14 -17 C17 -4 15 12 0 14 Z" fill="#e5487a"/></g><g transform="translate(42 103) rotate(-88)"><path d="M0 14 C-15 12 -17 -4 -14 -17 L-6 -8 L0 -20 L6 -8 L14 -17 C17 -4 15 12 0 14 Z" fill="#f7b917"/></g><g transform="translate(60 150) rotate(-130)"><path d="M0 14 C-15 12 -17 -4 -14 -17 L-6 -8 L0 -20 L6 -8 L14 -17 C17 -4 15 12 0 14 Z" fill="#d62828"/></g>
+  <path d="M108 100 L124 106 L122 120 L106 116 Z" fill="#fbfaf5"/>
+</g></g></g>
+    </g>
+    <g><g class="bit" style="animation-delay:-0.0s"></g><g class="bit" style="animation-delay:-0.9s"></g><g class="bit" style="animation-delay:-1.8s"><path d="M306 90 C272 68 288 46 306 63 C324 46 340 68 306 90 Z" fill="#e5487a" stroke="#1b1b18" stroke-width="3"/></g><g class="bit" style="animation-delay:-2.7s"><path d="M352 150 C318 128 334 106 352 123 C370 106 386 128 352 150 Z" fill="#e5487a" stroke="#1b1b18" stroke-width="3"/></g></g>
+  </g>
+</svg>
