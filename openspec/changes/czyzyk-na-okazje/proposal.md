@@ -16,7 +16,10 @@ Zmiana należy do etapu 6 (szlify). Gotowe, gdy aplikacja sama pokazuje właści
   - w pozostałe dni: bez przebrania.
 - Wybrana wersja jest w nagłówku, na ekranie logowania, na ekranach oczekiwania i braku dostępu oraz na ekranie ładowania.
 - Przy starcie aplikacji malują się cztery pasy logo „Cztery Żywioły”, a czyżyk nadlatuje i na nich ląduje (ok. 1,5 s). Jeśli ładowanie trwa dłużej, czyżyk siedzi, mruga i podskakuje co 10 s (1 stycznia śpi i oddycha).
+- Czyżyk rusza się wszędzie tam, gdzie jest logo, przez cały czas: zależnie od okazji pada śnieg, sypie się konfetti, unosi się „Zzz” albo błyska gwiazda, a w zwykłe dni czyżyk mruga i podskakuje. Na ekranie logowania ląduje przy każdym otwarciu.
 - Pierwsze uruchomienie danego dnia czeka na koniec lądowania; kolejne pokazują animację tylko tak długo, jak trwa ładowanie.
+- Lądowanie raz dziennie liczone jest osobno dla zainstalowanej aplikacji i dla strony w przeglądarce.
+- Nowa wersja aplikacji wczytuje się już przy pierwszym otwarciu po wdrożeniu.
 - Ikona aplikacji i ikona karty przeglądarki wracają do wersji bez czapki.
 
 Poza zakresem: ikona aplikacji zmieniana według daty, ikona aplikacji Android (Connect), inne okazje (np. Wielkanoc, Dzień Dziecka), ustawienie wyłączające przebrania oraz napisy „Wczytywanie…” wewnątrz poszczególnych stron.
@@ -25,7 +28,7 @@ Poza zakresem: ikona aplikacji zmieniana według daty, ikona aplikacji Android (
 
 ### New Capabilities
 
-- `seasonal-mascot`: wygląd czyżyka w aplikacji zależnie od daty oraz na ekranie ładowania.
+- `seasonal-mascot`: wygląd i ruch czyżyka w aplikacji zależnie od daty oraz na ekranie ładowania i logowania, a także wczytywanie nowej wersji po wdrożeniu.
 
 ### Modified Capabilities
 

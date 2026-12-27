@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  
   <g stroke-linecap="round" stroke-width="16" fill="none">
     <path d="M70 92 H370" stroke="#8dc63f"/>
     <path d="M70 128 H370" stroke="#f7d117"/>
@@ -7,6 +8,7 @@
   </g>
   <path d="M120 236 H330" stroke="#1b1b18" stroke-width="8" stroke-linecap="round"/>
   <g>
+    
     
     <path d="M276 196 L338 230 L300 230 Z" fill="#1b1b18"/>
     <path d="M178 172 C180 142 206 130 234 136 C266 144 290 170 290 196 C290 224 262 234 232 234 C200 234 178 206 178 172 Z" fill="#c8d634"/>
@@ -27,8 +29,11 @@
   <ellipse cx="157" cy="82" rx="5" ry="4" fill="#d62828"/><ellipse cx="180" cy="76" rx="5.500" ry="4.500" fill="#22b3a6"/><ellipse cx="203" cy="76" rx="5" ry="4" fill="#d62828"/>
 </g></g>
       <path d="M168 118 L140 126 L168 132 Z" fill="#1b1b18"/>
-      <circle cx="188" cy="120" r="5.5" fill="#1b1b18"/>
+      <circle class="eye" cx="188" cy="120" r="5.5" fill="#1b1b18"/>
     </g>
-    <path d="M334.0 47.0 L338.0 62.3 L351.7 54.3 L343.7 68.0 L359.0 72.0 L343.7 76.0 L351.7 89.7 L338.0 81.7 L334.0 97.0 L330.0 81.7 L316.3 89.7 L324.3 76.0 L309.0 72.0 L324.3 68.0 L316.3 54.3 L330.0 62.3 Z" fill="#f7d117" stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <path class="guide-star" d="M334.0 47.0 L338.0 62.3 L351.7 54.3 L343.7 68.0 L359.0 72.0 L343.7 76.0 L351.7 89.7 L338.0 81.7 L334.0 97.0 L330.0 81.7 L316.3 89.7 L324.3 76.0 L309.0 72.0 L324.3 68.0 L316.3 54.3 L330.0 62.3 Z" fill="#f7d117" stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    
   </g>
 </svg>

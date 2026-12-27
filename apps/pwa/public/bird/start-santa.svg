@@ -37,7 +37,7 @@
   @keyframes hop { 0%, 10%, 100% { transform: none } 2% { transform: scale(1.03, .96) } 5.5% { transform: translateY(-9px) scale(.99, 1.02) } }
   @keyframes breathe { 50% { transform: scale(1.02, 1.03) } }
   @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
-  @keyframes fall { 0% { transform: translateY(-26px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(30px); opacity: 0 } }
+  @keyframes fall { 0% { transform: translateY(-45px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(50px); opacity: 0 } }
   @keyframes blow { 0%, 12%, 100% { transform: scaleX(.45) } 5.5% { transform: none } }
   @keyframes snooze { 0% { opacity: 0; transform: translate(6px, 8px) } 35%, 70% { opacity: 1; transform: none } 100% { opacity: 0; transform: translate(-4px, -6px) } }
   @keyframes twinkle { 50% { transform: scale(1.12) rotate(6deg) } }
@@ -80,7 +80,7 @@
 
 
   </g></g>
-  <g class="props"><g class="snow" fill="#fff" stroke="#a8ddd6" stroke-width="1.5"><circle class="bit" style="animation-delay:-0.00s" cx="58" cy="30" r="4"/><circle class="bit" style="animation-delay:-0.43s" cx="98" cy="70" r="5"/><circle class="bit" style="animation-delay:-0.86s" cx="70" cy="128" r="6"/><circle class="bit" style="animation-delay:-1.29s" cx="108" cy="190" r="4"/><circle class="bit" style="animation-delay:-1.72s" cx="284" cy="30" r="5"/><circle class="bit" style="animation-delay:-2.15s" cx="324" cy="80" r="6"/><circle class="bit" style="animation-delay:-2.58s" cx="366" cy="40" r="4"/><circle class="bit" style="animation-delay:-0.41s" cx="348" cy="140" r="5"/><circle class="bit" style="animation-delay:-0.84s" cx="392" cy="104" r="6"/><circle class="bit" style="animation-delay:-1.27s" cx="378" cy="208" r="4"/><circle class="bit" style="animation-delay:-1.70s" cx="46" cy="220" r="5"/></g></g>
+  <g class="props"><g class="snow" fill="#fff" stroke="#5fb8ad" stroke-width="2.5"><circle class="bit" style="animation-delay:-0.00s" cx="58" cy="30" r="7"/><circle class="bit" style="animation-delay:-0.43s" cx="98" cy="70" r="8.6"/><circle class="bit" style="animation-delay:-0.86s" cx="70" cy="128" r="10.2"/><circle class="bit" style="animation-delay:-1.29s" cx="108" cy="190" r="7"/><circle class="bit" style="animation-delay:-1.72s" cx="284" cy="30" r="8.6"/><circle class="bit" style="animation-delay:-2.15s" cx="324" cy="80" r="10.2"/><circle class="bit" style="animation-delay:-2.58s" cx="366" cy="40" r="7"/><circle class="bit" style="animation-delay:-0.41s" cx="348" cy="140" r="8.6"/><circle class="bit" style="animation-delay:-0.84s" cx="392" cy="104" r="10.2"/><circle class="bit" style="animation-delay:-1.27s" cx="378" cy="208" r="7"/><circle class="bit" style="animation-delay:-1.70s" cx="46" cy="220" r="8.6"/></g></g>
   <g class="flight"><g class="squash"><g class="idle">
     <g class="airborne"><g class="flap"><path d="M196 134 C186 92 194 46 232 6 C246 28 254 50 252 72 C256 90 252 104 244 116 C238 132 222 142 196 134 Z" fill="#1f2612"/></g></g>
     <!-- tail -->

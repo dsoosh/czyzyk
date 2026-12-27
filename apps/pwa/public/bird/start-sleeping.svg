@@ -37,7 +37,7 @@
   @keyframes hop { 0%, 10%, 100% { transform: none } 2% { transform: scale(1.03, .96) } 5.5% { transform: translateY(-9px) scale(.99, 1.02) } }
   @keyframes breathe { 50% { transform: scale(1.02, 1.03) } }
   @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
-  @keyframes fall { 0% { transform: translateY(-26px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(30px); opacity: 0 } }
+  @keyframes fall { 0% { transform: translateY(-45px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(50px); opacity: 0 } }
   @keyframes blow { 0%, 12%, 100% { transform: scaleX(.45) } 5.5% { transform: none } }
   @keyframes snooze { 0% { opacity: 0; transform: translate(6px, 8px) } 35%, 70% { opacity: 1; transform: none } 100% { opacity: 0; transform: translate(-4px, -6px) } }
   @keyframes twinkle { 50% { transform: scale(1.12) rotate(6deg) } }

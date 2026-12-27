@@ -32,6 +32,28 @@ Nagłówek, ekran logowania, ekran ładowania oraz ekrany oczekiwania i braku do
 - **WHEN** niezalogowana osoba otwiera aplikację 24 grudnia
 - **THEN** logo na ekranie logowania i znak w nagłówku po zalogowaniu mają czapkę Mikołaja
 
+### Requirement: Ruchomy czyżyk na wszystkich ekranach
+Logo w nagłówku, na ekranie logowania oraz na ekranach oczekiwania i braku dostępu SHALL poruszać się przez cały czas odpowiednio do okazji: padający śnieg, konfetti, „Zzz” albo błyskająca gwiazda, a w pozostałe dni mruganie i podskok. Przy ograniczeniu ruchu w systemie logo MUST być nieruchome.
+
+#### Scenario: Nagłówek w święta
+- **WHEN** zalogowana osoba korzysta z aplikacji 24 grudnia
+- **THEN** na znaku w nagłówku cały czas pada śnieg, a czyżyk nie przylatuje
+
+#### Scenario: Ograniczenie ruchu w nagłówku
+- **WHEN** użytkownik ma w systemie włączone ograniczenie ruchu
+- **THEN** znak w nagłówku jest nieruchomy
+
+### Requirement: Lądowanie na ekranie logowania
+Przy każdym otwarciu ekranu logowania PWA SHALL pokazać lądującego czyżyka, a po lądowaniu ruch właściwy dla okazji. Przycisk logowania MUST działać od razu, bez czekania na lądowanie.
+
+#### Scenario: Kolejne otwarcie tego samego dnia
+- **WHEN** niezalogowana osoba otwiera aplikację drugi raz tego samego dnia
+- **THEN** widzi przycisk logowania od razu, a czyżyk przylatuje i siada na logo
+
+#### Scenario: Przejście ze startu do logowania
+- **WHEN** ekran startowy zmienia się w ekran logowania w trakcie lądowania
+- **THEN** lądowanie trwa dalej i nie zaczyna się od nowa
+
 ### Requirement: Czyżyk na ekranie ładowania
 Podczas uruchamiania aplikacji PWA SHALL pokazywać czyżyka lądującego na logo „Cztery Żywioły” oraz napis „Wczytywanie…”. Napis MUST być dostępny dla czytników ekranu, a grafika MUST być dla nich pominięta.
 
@@ -48,7 +70,7 @@ Podczas uruchamiania aplikacji PWA SHALL pokazywać czyżyka lądującego na log
 - **THEN** na ekranie ładowania jest od razu nieruchome logo, bez lądowania
 
 ### Requirement: Lądowanie nie spowalnia codziennego użycia
-Przy pierwszym uruchomieniu danego dnia na urządzeniu PWA SHALL pokazać lądowanie do końca, nie dłużej niż 1,6 s od startu ekranu ładowania. Przy kolejnych uruchomieniach tego dnia oraz przy ograniczeniu ruchu aplikacja MUST przejść dalej od razu po załadowaniu.
+Przy pierwszym uruchomieniu danego dnia na urządzeniu PWA SHALL pokazać lądowanie do końca, nie dłużej niż 1,6 s od startu ekranu ładowania. Dzień MUST być liczony osobno dla zainstalowanej aplikacji i dla strony w przeglądarce. Przy kolejnych uruchomieniach tego dnia oraz przy ograniczeniu ruchu aplikacja MUST przejść dalej od razu po załadowaniu.
 
 #### Scenario: Pierwsze uruchomienie dnia
 - **WHEN** aplikacja jest gotowa po 0,4 s przy pierwszym uruchomieniu danego dnia
@@ -57,6 +79,21 @@ Przy pierwszym uruchomieniu danego dnia na urządzeniu PWA SHALL pokazać lądow
 #### Scenario: Kolejne uruchomienie
 - **WHEN** aplikacja jest gotowa po 0,4 s przy drugim uruchomieniu tego dnia
 - **THEN** aplikacja pojawia się od razu
+
+#### Scenario: Strona i zainstalowana aplikacja
+- **WHEN** ktoś obejrzał dziś lądowanie na stronie w przeglądarce i pierwszy raz tego dnia otwiera zainstalowaną aplikację
+- **THEN** aplikacja też pokazuje lądowanie do końca
+
+### Requirement: Nowa wersja od pierwszego otwarcia
+Gdy po wdrożeniu przeglądarka pobierze nową wersję w ciągu 15 s od otwarcia aplikacji, PWA SHALL wczytać ją od razu. Aplikacja MUST NOT odświeżyć się sama, jeśli użytkownik już jej dotknął lub coś napisał, ani przy powrocie z logowania Google.
+
+#### Scenario: Pierwsze otwarcie po wdrożeniu
+- **WHEN** ktoś otwiera aplikację pierwszy raz po wdrożeniu i jeszcze niczego nie dotknął
+- **THEN** aplikacja sama przechodzi na nową wersję
+
+#### Scenario: Ktoś już korzysta z aplikacji
+- **WHEN** nowa wersja jest gotowa, ale użytkownik zdążył dotknąć ekranu
+- **THEN** aplikacja się nie odświeża, a nowa wersja pojawia się przy następnym otwarciu
 
 ### Requirement: Stała ikona aplikacji
 Ikona zainstalowanej aplikacji, ikona karty przeglądarki i ikona powiadomień SHALL przedstawiać czyżyka bez przebrania przez cały rok.

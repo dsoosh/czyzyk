@@ -110,10 +110,10 @@ const bethlehemStar = `<g class="guide-star" ${OUTLINE}>
   <path d="${star(326, 50, 27, 0.42, 8)}" fill="#f7d117"/>
 </g>`;
 
-const snow = `<g class="snow" fill="#fff" stroke="#a8ddd6" stroke-width="1.5">${[
+const snow = `<g class="snow" fill="#fff" stroke="#5fb8ad" stroke-width="2.5">${[
   [58, 30], [98, 70], [70, 128], [108, 190], [284, 30], [324, 80], [366, 40], [348, 140], [392, 104], [378, 208], [46, 220],
 ]
-  .map(([x, y], i) => `<circle class="bit" style="animation-delay:-${((i * 0.43) % 2.6).toFixed(2)}s" cx="${x}" cy="${y}" r="${4 + (i % 3)}"/>`)
+  .map(([x, y], i) => `<circle class="bit" style="animation-delay:-${((i * 0.43) % 2.6).toFixed(2)}s" cx="${x}" cy="${y}" r="${7 + (i % 3) * 1.6}"/>`)
   .join("")}</g>`;
 
 // --- Occasions ------------------------------------------------------------------------------
@@ -139,7 +139,7 @@ function bird({ hat = "", front = "", asleep }, filter) {
   </g>`;
 }
 
-/** Login screen: bird with the wordmark. */
+/** Login and app start with reduced motion: bird with the wordmark. */
 const loginSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 460" role="img" aria-label="Czyżyk">
   ${defs}
   ${bands}
@@ -150,7 +150,7 @@ const loginSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44
 </svg>
 `;
 
-// --- App start: the four bands paint in, the bird flies in and lands on them ---------------
+// --- App start and login: the four bands paint in, the bird flies in and lands on them ---------------
 
 const TOUCHDOWN = 1.35; // seconds
 
@@ -213,13 +213,13 @@ const landingMotion = (o) => `<style>
   @keyframes hop { 0%, 10%, 100% { transform: none } 2% { transform: scale(1.03, .96) } 5.5% { transform: translateY(-9px) scale(.99, 1.02) } }
   @keyframes breathe { 50% { transform: scale(1.02, 1.03) } }
   @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
-  @keyframes fall { 0% { transform: translateY(-26px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(30px); opacity: 0 } }
+  @keyframes fall { 0% { transform: translateY(-45px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(50px); opacity: 0 } }
   @keyframes blow { 0%, 12%, 100% { transform: scaleX(.45) } 5.5% { transform: none } }
   @keyframes snooze { 0% { opacity: 0; transform: translate(6px, 8px) } 35%, 70% { opacity: 1; transform: none } 100% { opacity: 0; transform: translate(-4px, -6px) } }
   @keyframes twinkle { 50% { transform: scale(1.12) rotate(6deg) } }
 </style>`;
 
-// 1.5x the logo's canvas around the same centre: room to fly in, and the logo lines up with the login screen.
+// 1.5x the logo's canvas around the same centre: room to fly in, and the logo lines up with logo-*.svg.
 const startSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -115 660 690" role="img" aria-label="Czyżyk">
   ${landingMotion(o)}
   ${defs}
@@ -251,16 +251,47 @@ const markBands = between(simple, '<g stroke-linecap="round" stroke-width="16"',
 const markBody = between(simple, '<path d="M276 196', '<circle cx="200" cy="118"');
 const markHead = between(simple, '<circle cx="200" cy="118"', '<path d="M168 118');
 const TO_MARK = 'transform="translate(200 118) scale(0.85) translate(-176 -104)"';
-const markZ = `<g transform="translate(66 44) scale(.95)">${Z(52, 34, 15, 0)}${Z(14, 4, 24, 0)}</g>`.replace(/ class="z" style="[^"]*"/g, "");
+const markZ = `<g transform="translate(66 44) scale(.95)">${Z(52, 34, 15, 0)}${Z(14, 4, 24, 0)}</g>`.replace(/ class="z" style="[^"]*"/g, ' class="snore"');
 
 const MARK_EXTRAS = {
   "new-years-eve": `<g transform="translate(-2 5)"><g ${TO_MARK}>${blower}</g></g>`,
   sleeping: markZ,
-  crown: `<path d="${star(334, 72, 25, 0.42, 8)}" fill="#f7d117" ${OUTLINE}/>`,
+  crown: `<path class="guide-star" d="${star(334, 72, 25, 0.42, 8)}" fill="#f7d117" ${OUTLINE}/>`,
 };
 
-const markSvg = (key, o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+/** Falling bits drawn large: the header badge shows the whole mark about 36 px wide. */
+const falling = (shape) =>
+  `<g>${[[86, 80], [128, 165], [306, 70], [352, 130]]
+    .map(([x, y], i) => `<g class="bit" style="animation-delay:-${(i * 0.9).toFixed(1)}s">${shape(x, y, i)}</g>`)
+    .join("")}</g>`;
+const MARK_FALLING = {
+  santa: falling((x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#5fb8ad" stroke-width="6"/>`),
+  "new-years-eve": falling(
+    (x, y, i) =>
+      `<rect x="${x - 13}" y="${y - 8}" width="26" height="16" rx="3" fill="${["#e5487a", "#22b3a6", "#f7b917", "#e5487a"][i]}" stroke="${INK}" stroke-width="3" transform="rotate(${i * 40 - 30} ${x} ${y})"/>`,
+  ),
+};
+const markMotion = (o) => `<style>
+  .idle { animation: ${o.motion === "hop" ? "hop 10s ease-in-out 5s" : "breathe 3.6s ease-in-out"} infinite; transform-origin: 232px 234px; }
+  .eye { animation: blink 3.4s 1s infinite; transform-origin: 188px 120px; }
+  .bit { animation: fall 3.6s linear infinite; }
+  .blower { animation: blow 10s ease-in-out 1s infinite both; transform-origin: 112px 108px; }
+  .snore { animation: snooze 3.6s ease-in-out infinite; }
+  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 334px 72px; }
+  @keyframes hop { 0%, 10%, 100% { transform: none } 2% { transform: scale(1.03, .96) } 5.5% { transform: translateY(-14px) scale(.99, 1.02) } }
+  @keyframes breathe { 50% { transform: scale(1.03, 1.04) } }
+  @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
+  @keyframes fall { 0% { transform: translateY(-45px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(60px); opacity: 0 } }
+  @keyframes blow { 0%, 12%, 100% { transform: scaleX(.45) } 5.5% { transform: none } }
+  @keyframes snooze { 0%, 100% { opacity: 0; transform: translate(6px, 8px) } 35%, 75% { opacity: 1; transform: none } }
+  @keyframes twinkle { 50% { transform: scale(1.18) rotate(8deg) } }
+</style>`;
+
+/** Still for reduced motion, moving otherwise. */
+const markSvg = (key, o, moving) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  ${moving ? markMotion(o) : ""}
   ${markBands}
+    ${moving ? '<g class="idle">' : ""}
     ${markBody}
     <g${headTilt(o.asleep, 212, 142)}>
       ${markHead}
@@ -269,16 +300,20 @@ const markSvg = (key, o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="54
       ${
         o.asleep
           ? `<path d="M179 122 C182 129 192 129 195 122" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
-          : `<circle cx="188" cy="120" r="5.5" fill="${INK}"/>`
+          : `<circle class="eye" cx="188" cy="120" r="5.5" fill="${INK}"/>`
       }
     </g>
+    ${o.asleep && moving ? "</g>" : ""}
     ${MARK_EXTRAS[key] ?? ""}
+    ${!o.asleep && moving ? "</g>" : ""}
+    ${moving ? (MARK_FALLING[key] ?? "") : ""}
   </g>
 </svg>
 `;
 
 for (const [key, occasion] of Object.entries(OCCASIONS)) {
-  write(`mark-${key}.svg`, markSvg(key, occasion));
+  write(`mark-${key}.svg`, markSvg(key, occasion, false));
+  write(`mark-moving-${key}.svg`, markSvg(key, occasion, true));
   write(`logo-${key}.svg`, loginSvg(occasion));
   write(`start-${key}.svg`, startSvg(occasion));
 }

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  
   <g stroke-linecap="round" stroke-width="16" fill="none">
     <path d="M70 92 H370" stroke="#8dc63f"/>
     <path d="M70 128 H370" stroke="#f7d117"/>
@@ -7,6 +8,7 @@
   </g>
   <path d="M120 236 H330" stroke="#1b1b18" stroke-width="8" stroke-linecap="round"/>
   <g>
+    
     
     <path d="M276 196 L338 230 L300 230 Z" fill="#1b1b18"/>
     <path d="M178 172 C180 142 206 130 234 136 C266 144 290 170 290 196 C290 224 262 234 232 234 C200 234 178 206 178 172 Z" fill="#c8d634"/>
@@ -30,6 +32,9 @@
       <path d="M168 118 L140 126 L168 132 Z" fill="#1b1b18"/>
       <path d="M179 122 C182 129 192 129 195 122" fill="none" stroke="#1b1b18" stroke-width="4" stroke-linecap="round"/>
     </g>
-    <g transform="translate(66 44) scale(.95)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M52 34 h15 l-15 16.5 h15" stroke="#fffdf6" stroke-width="10.3"/><path d="M52 34 h15 l-15 16.5 h15" stroke="#3f4f9e" stroke-width="3.3"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 h24 l-24 26.4 h24" stroke="#fffdf6" stroke-width="12.3"/><path d="M14 4 h24 l-24 26.4 h24" stroke="#3f4f9e" stroke-width="5.3"/></g></g>
+    
+    <g transform="translate(66 44) scale(.95)"><g class="snore" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M52 34 h15 l-15 16.5 h15" stroke="#fffdf6" stroke-width="10.3"/><path d="M52 34 h15 l-15 16.5 h15" stroke="#3f4f9e" stroke-width="3.3"/></g><g class="snore" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 h24 l-24 26.4 h24" stroke="#fffdf6" stroke-width="12.3"/><path d="M14 4 h24 l-24 26.4 h24" stroke="#3f4f9e" stroke-width="5.3"/></g></g>
+    
+    
   </g>
 </svg>
