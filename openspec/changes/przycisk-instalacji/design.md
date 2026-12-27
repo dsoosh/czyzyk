@@ -19,6 +19,9 @@ Manifest i service worker już są (`vite-plugin-pwa`). `lib/push.ts` ma `isIos`
 - **`IosInstructions` dostaje wariant bez zdań o powiadomieniach.** Alternatywa: druga kopia instrukcji – rozjadą się przy zmianach iOS.
 - **Na logowaniu przycisk jest drugorzędny i przypięty do dołu ekranu, poza wyśrodkowaną kolumną.** Logo zostaje wtedy w tym samym miejscu co na ekranie startowym ze zmiany `czyzyk-na-okazje`. Alternatywa: przycisk w kolumnie – logo przeskakuje.
 - **W Ustawieniach przycisk jest na górze.** Alternatywa: na dole – rodzice go nie znajdą.
+- **Na stronie głównej baner obok banera powiadomień, w tym samym stylu i z „Nie teraz” na 30 dni.** Rodzic z aktywną sesją nie widzi ekranu logowania, a do Ustawień zagląda rzadko. Alternatywa: baner na każdej stronie – powtarza się przy każdym przejściu.
+- **Baner instalacji stoi nad banerem powiadomień.** Alternatywa: pokazywać jeden naraz – powiadomienia czekałyby na decyzję o instalacji.
+- **Na iPhonie bez banera instalacji.** Baner powiadomień prowadzi tam już do tej samej instrukcji. Alternatywa: oba – dwie prośby o to samo.
 
 ## Risks / Trade-offs
 

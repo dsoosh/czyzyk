@@ -1,3 +1,4 @@
+import { dismissBanner, isBannerDismissed } from "./bannerDismissal";
 import type { Db } from "./supabase";
 
 export interface PushSettings {
@@ -109,24 +110,7 @@ export function notificationPermission(): NotificationPermission | null {
 }
 
 const BANNER_DISMISSED_KEY = "czyzyk.pushBanner.dismissedAt";
-export const BANNER_DISMISS_DAYS = 30;
 
 /** "Nie teraz" on the push banner hides it on this device for 30 days. */
-export function isPushBannerDismissed(now: Date = new Date()): boolean {
-  try {
-    const raw = localStorage.getItem(BANNER_DISMISSED_KEY);
-    if (!raw) return false;
-    const at = Date.parse(raw);
-    return Number.isFinite(at) && now.getTime() - at < BANNER_DISMISS_DAYS * 24 * 60 * 60 * 1000;
-  } catch {
-    return false;
-  }
-}
-
-export function dismissPushBanner(now: Date = new Date()): void {
-  try {
-    localStorage.setItem(BANNER_DISMISSED_KEY, now.toISOString());
-  } catch {
-    // Storage blocked: the banner stays hidden until the next reload.
-  }
-}
+export const isPushBannerDismissed = (now?: Date): boolean => isBannerDismissed(BANNER_DISMISSED_KEY, now);
+export const dismissPushBanner = (now?: Date): void => dismissBanner(BANNER_DISMISSED_KEY, now);

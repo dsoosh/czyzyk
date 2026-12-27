@@ -5,6 +5,7 @@ import { fetchReviewCount } from "../lib/review";
 import { useLoader, useOnForeground } from "../lib/useLoader";
 import { useMediaQuery, WIDE_SCREEN } from "../lib/useMediaQuery";
 import { AssistantPanel } from "./AssistantPanel";
+import { InstallBanner } from "./InstallBanner";
 import { Logo } from "./Logo";
 import { PushBanner } from "./PushBanner";
 
@@ -113,6 +114,7 @@ export function Layout() {
   const connect = androidBridge() != null;
   const outlet = (
     <>
+      <InstallBanner />
       <PushBanner />
       <Outlet context={{ refreshReviewCount: reviewCount.reload, reviewCount: pending } satisfies LayoutContext} />
     </>
