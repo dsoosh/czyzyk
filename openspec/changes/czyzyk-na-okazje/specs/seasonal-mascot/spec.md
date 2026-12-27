@@ -41,7 +41,7 @@ Podczas uruchamiania aplikacji PWA SHALL pokazywać czyżyka lądującego na log
 
 #### Scenario: Długie ładowanie
 - **WHEN** ładowanie trwa dłużej niż lądowanie
-- **THEN** czyżyk zostaje na logo i lekko się porusza, a lądowanie się nie powtarza
+- **THEN** czyżyk zostaje na logo, mruga i podskakuje co 10 s, a 1 stycznia śpi i oddycha; lądowanie się nie powtarza
 
 #### Scenario: Ograniczenie ruchu
 - **WHEN** użytkownik ma w systemie włączone ograniczenie ruchu

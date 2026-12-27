@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from "react-router";
 import { useAuth } from "./auth/AuthProvider";
 import { Layout } from "./components/Layout";
+import { StartScreen } from "./components/StartScreen";
+import { useLanding } from "./lib/useLanding";
 import { AdminLayout } from "./pages/admin/AdminLayout";
 import { AllowedEmailsPage } from "./pages/admin/AllowedEmailsPage";
 import { DevicesPage } from "./pages/admin/DevicesPage";
@@ -33,9 +35,12 @@ import { WaitingPage } from "./pages/WaitingPage";
 export function App() {
   const { state, refreshProfile } = useAuth();
 
+  const landing = useLanding(state.status === "loading");
+  if (landing) return <StartScreen />;
+
   switch (state.status) {
     case "loading":
-      return <p className="p-8 text-center text-slate-500">Wczytywanie…</p>;
+      return <StartScreen />;
     case "signed_out":
       return <LoginPage />;
     case "no_access":

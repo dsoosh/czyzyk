@@ -1,9 +1,12 @@
-// Builds the occasion variants of the bird from the base logos in docs/logo.
+// Builds the occasion variants of the bird (apps/pwa/public/bird) from the base logos in docs/logo.
+// Which variant shows on which day: apps/pwa/src/lib/bird.ts.
 // Usage: node docs/logo/okazje/generate.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
-const write = (name, svg) => writeFileSync(new URL(name, import.meta.url), svg);
+const OUT = new URL("../../../apps/pwa/public/bird/", import.meta.url);
+mkdirSync(OUT, { recursive: true });
+const write = (name, svg) => writeFileSync(new URL(name, OUT), svg);
 const between = (text, from, to) => {
   const start = text.indexOf(from);
   const end = text.indexOf(to, start);
@@ -116,11 +119,11 @@ const snow = `<g class="snow" fill="#fff" stroke="#a8ddd6" stroke-width="1.5">${
 // --- Occasions ------------------------------------------------------------------------------
 
 const OCCASIONS = {
-  codzienny: { label: "Czyżyk", motion: "hop" },
-  swieta: { label: "Czyżyk w czapce Mikołaja", hat: santaHat, loadingBack: snow, motion: "hop" },
-  sylwester: { label: "Czyżyk świętuje Nowy Rok", hat: partyHat, back: confetti, front: blower, motion: "hop" },
-  "nowy-rok": { label: "Śpiący czyżyk", hat: nightcap, front: snore, asleep: true, motion: "breathe" },
-  "trzech-kroli": { label: "Czyżyk w koronie", hat: crown, back: bethlehemStar, motion: "hop" },
+  everyday: { label: "Czyżyk", motion: "hop" },
+  santa: { label: "Czyżyk w czapce Mikołaja", hat: santaHat, startBack: snow, motion: "hop" },
+  "new-years-eve": { label: "Czyżyk świętuje Nowy Rok", hat: partyHat, back: confetti, front: blower, motion: "hop" },
+  sleeping: { label: "Śpiący czyżyk", hat: nightcap, front: snore, asleep: true, motion: "breathe" },
+  crown: { label: "Czyżyk w koronie", hat: crown, back: bethlehemStar, motion: "hop" },
 };
 
 const headTilt = (asleep, cx, cy) => (asleep ? ` transform="rotate(-13 ${cx} ${cy})"` : "");
@@ -144,39 +147,6 @@ const loginSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44
   ${bird(o, true)}
   ${legs}
   ${wordmark}
-</svg>
-`;
-
-// The displacement filter stays on the still bands only; re-filtering a moving bird each frame is slow on phones.
-const MOTION = `<style>
-  .hop { animation: hop 1.1s ease-in-out infinite; transform-origin: 212px 246px; }
-  .breathe { animation: breathe 3.6s ease-in-out infinite; transform-origin: 212px 234px; }
-  .eye { animation: blink 3.4s infinite; transform-origin: 160px 102px; }
-  .bit { animation: fall 2.6s linear infinite; }
-  .blower { animation: blow 1.1s ease-in-out infinite; transform-origin: 112px 108px; }
-  .z { animation: snooze 3.6s ease-in-out infinite both; }
-  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 326px 50px; }
-  @keyframes hop { 0%, 60%, 100% { transform: none } 12% { transform: scale(1.03, .96) } 34% { transform: translateY(-12px) scale(.99, 1.02) } }
-  @keyframes breathe { 50% { transform: scale(1.025, 1.035) } }
-  @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
-  @keyframes fall { 0% { transform: translateY(-26px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(30px); opacity: 0 } }
-  @keyframes blow { 0%, 70%, 100% { transform: scaleX(.45) } 34% { transform: none } }
-  @keyframes snooze { 0% { opacity: 0; transform: translate(6px, 8px) } 35%, 70% { opacity: 1; transform: none } 100% { opacity: 0; transform: translate(-4px, -6px) } }
-  @keyframes twinkle { 50% { transform: scale(1.12) rotate(6deg) } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
-</style>`;
-
-/** Loading screen: the same bird without the wordmark, gently animated. */
-const loadingSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 440 284" role="img" aria-label="Wczytywanie">
-  ${MOTION}
-  ${defs}
-  ${bands}
-  ${o.back ?? o.loadingBack ?? ""}
-  ${
-    o.motion === "breathe"
-      ? `<g class="breathe">${bird({ ...o, front: "" })}</g>${o.front ?? ""}${legs}`
-      : `<g class="hop">${bird(o)}${legs}</g>`
-  }
 </svg>
 `;
 
@@ -204,12 +174,13 @@ const nearWing = `<g class="flap">
 </g>`;
 const farWing = `<g class="flap"><path d="M196 134 C186 92 194 46 232 6 C246 28 254 50 252 72 C256 90 252 104 244 116 C238 132 222 142 196 134 Z" fill="#1f2612"/></g>`;
 
+// With reduced motion the app shows logo-*.svg instead: the media query is not reliable inside an <img>.
 const landingMotion = (o) => `<style>
   .band { animation: paint .5s ease-out both; }
   .jolt { animation: jolt .5s ease-out ${TOUCHDOWN}s; }
   .flight { animation: fly ${TOUCHDOWN}s cubic-bezier(.3, .5, .4, 1) both; transform-origin: 212px 170px; }
   .squash { animation: squash .55s ease-out ${TOUCHDOWN}s; transform-origin: 212px 244px; }
-  .idle { animation: ${o.motion} ${o.motion === "hop" ? "1.6s" : "3.6s"} ease-in-out 2.6s infinite; transform-origin: 212px 244px; }
+  .idle { animation: ${o.motion === "hop" ? "hop 10s ease-in-out 11.7s" : "breathe 3.6s ease-in-out 2.6s"} infinite; transform-origin: 212px 244px; }
   .flap { animation: flap .22s ease-in-out infinite alternate; transform-origin: 220px 146px; }
   .airborne { animation: vanish .01s linear ${TOUCHDOWN - 0.04}s forwards; }
   .landed { animation: appear .01s linear ${TOUCHDOWN - 0.04}s both; }
@@ -221,7 +192,7 @@ const landingMotion = (o) => `<style>
   .asleep { animation: appear .01s linear 2.2s both; }
   .eye { animation: blink 3.4s 1s infinite; transform-origin: 160px 102px; }
   .bit { animation: fall 2.6s linear infinite; }
-  .blower { animation: blow 1.6s ease-in-out 1.7s infinite both; transform-origin: 112px 108px; }
+  .blower { animation: blow 10s ease-in-out 1.7s infinite both; transform-origin: 112px 108px; }
   .z { animation: snooze 3.6s ease-in-out infinite both; }
   .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 326px 50px; }
   @keyframes paint { from { clip-path: inset(-20% 100% -20% 0) } to { clip-path: inset(-20% -5% -20% 0) } }
@@ -239,18 +210,13 @@ const landingMotion = (o) => `<style>
   @keyframes tip { 30% { transform: translateY(-13px) rotate(7deg) } 65% { transform: translateY(2px) } }
   @keyframes rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
   @keyframes nod { from { transform: none } to { transform: rotate(-13deg) } }
-  @keyframes hop { 0%, 60%, 100% { transform: none } 12% { transform: scale(1.03, .96) } 34% { transform: translateY(-9px) scale(.99, 1.02) } }
+  @keyframes hop { 0%, 10%, 100% { transform: none } 2% { transform: scale(1.03, .96) } 5.5% { transform: translateY(-9px) scale(.99, 1.02) } }
   @keyframes breathe { 50% { transform: scale(1.02, 1.03) } }
   @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
   @keyframes fall { 0% { transform: translateY(-26px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(30px); opacity: 0 } }
-  @keyframes blow { 0%, 70%, 100% { transform: scaleX(.45) } 34% { transform: none } }
+  @keyframes blow { 0%, 12%, 100% { transform: scaleX(.45) } 5.5% { transform: none } }
   @keyframes snooze { 0% { opacity: 0; transform: translate(6px, 8px) } 35%, 70% { opacity: 1; transform: none } 100% { opacity: 0; transform: translate(-4px, -6px) } }
   @keyframes twinkle { 50% { transform: scale(1.12) rotate(6deg) } }
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important }
-    .airborne${o.asleep ? ", .awake" : ""} { opacity: 0 }
-    .nod { transform: rotate(-13deg) }
-  }
 </style>`;
 
 // 1.5x the logo's canvas around the same centre: room to fly in, and the logo lines up with the login screen.
@@ -261,7 +227,7 @@ const startSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -
     (element, i) =>
       `<g class="jolt" style="animation-delay:${(TOUCHDOWN + (3 - i) * 0.05).toFixed(2)}s"><g class="band" style="animation-delay:${(i * 0.13).toFixed(2)}s">${element}</g></g>`,
   ).join("\n  ")}
-  <g class="props">${o.back ?? o.loadingBack ?? ""}</g>
+  <g class="props">${o.back ?? o.startBack ?? ""}</g>
   <g class="flight"><g class="squash"><g class="idle">
     <g class="airborne">${farWing}</g>
     ${bodyOnly}
@@ -288,9 +254,9 @@ const TO_MARK = 'transform="translate(200 118) scale(0.85) translate(-176 -104)"
 const markZ = `<g transform="translate(66 44) scale(.95)">${Z(52, 34, 15, 0)}${Z(14, 4, 24, 0)}</g>`.replace(/ class="z" style="[^"]*"/g, "");
 
 const MARK_EXTRAS = {
-  sylwester: `<g transform="translate(-2 5)"><g ${TO_MARK}>${blower}</g></g>`,
-  "nowy-rok": markZ,
-  "trzech-kroli": `<path d="${star(334, 72, 25, 0.42, 8)}" fill="#f7d117" ${OUTLINE}/>`,
+  "new-years-eve": `<g transform="translate(-2 5)"><g ${TO_MARK}>${blower}</g></g>`,
+  sleeping: markZ,
+  crown: `<path d="${star(334, 72, 25, 0.42, 8)}" fill="#f7d117" ${OUTLINE}/>`,
 };
 
 const markSvg = (key, o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
@@ -313,7 +279,6 @@ const markSvg = (key, o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="54
 
 for (const [key, occasion] of Object.entries(OCCASIONS)) {
   write(`mark-${key}.svg`, markSvg(key, occasion));
-  write(`logowanie-${key}.svg`, loginSvg(occasion));
-  write(`ladowanie-${key}.svg`, loadingSvg(occasion));
+  write(`logo-${key}.svg`, loginSvg(occasion));
   write(`start-${key}.svg`, startSvg(occasion));
 }

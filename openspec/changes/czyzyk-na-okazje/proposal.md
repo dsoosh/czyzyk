@@ -15,7 +15,7 @@ Zmiana należy do etapu 6 (szlify). Gotowe, gdy aplikacja sama pokazuje właści
   - 6 stycznia: w koronie,
   - w pozostałe dni: bez przebrania.
 - Wybrana wersja jest w nagłówku, na ekranie logowania, na ekranach oczekiwania i braku dostępu oraz na ekranie ładowania.
-- Przy starcie aplikacji malują się cztery pasy logo „Cztery Żywioły”, a czyżyk nadlatuje i na nich ląduje (ok. 1,5 s). Jeśli ładowanie trwa dłużej, czyżyk siedzi i lekko się porusza.
+- Przy starcie aplikacji malują się cztery pasy logo „Cztery Żywioły”, a czyżyk nadlatuje i na nich ląduje (ok. 1,5 s). Jeśli ładowanie trwa dłużej, czyżyk siedzi, mruga i podskakuje co 10 s (1 stycznia śpi i oddycha).
 - Pierwsze uruchomienie danego dnia czeka na koniec lądowania; kolejne pokazują animację tylko tak długo, jak trwa ładowanie.
 - Ikona aplikacji i ikona karty przeglądarki wracają do wersji bez czapki.
 

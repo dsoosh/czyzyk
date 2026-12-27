@@ -17,8 +17,10 @@
 - **Skrypt zapisuje grafiki od razu do `apps/pwa/public/bird`; robocze kopie z `docs/logo/okazje` znikają.** Alternatywa: kopie w obu miejscach – łatwo się rozjadą.
 - **Grafiki w pamięci podręcznej PWA (`includeAssets`).** Ekran ładowania działa wtedy od razu i bez sieci. Alternatywa: pobieranie na żądanie – grafika pojawiałaby się po zakończeniu ładowania.
 - **Animacja w CSS wewnątrz SVG.** Alternatywa: biblioteka animacji lub Lottie – zbędna zależność.
-- **Przy ograniczeniu ruchu `<picture>` podstawia nieruchome `logo-*`.** Alternatywa: samo `prefers-reduced-motion` w SVG – w teście w Chromium nie zadziałało dla SVG wstawionego jako `<img>`.
+- **Przy ograniczeniu ruchu aplikacja sama wybiera nieruchome `logo-*`.** Alternatywa: samo `prefers-reduced-motion` w SVG – w teście w Chromium nie zadziałało dla SVG wstawionego jako `<img>`.
 - **Płótno `start-*` jest 1,5 raza większe od logo i ma ten sam środek.** Ptak nadlatuje spoza logo. Alternatywa: płótno wielkości logo – ptak ucinany na krawędzi.
+- **Podskok co 10 s, między nimi tylko mruganie.** Alternatywa: co 1,6 s – nerwowe przy dłuższym czekaniu.
+- **Ekran startowy ma ten sam układ co logowanie.** Logo nie przeskakuje między ekranami. Alternatywa: logo na środku ekranu.
 - **Czekanie na koniec lądowania raz dziennie, z datą w `localStorage`.** Bez dostępu do `localStorage` aplikacja nie czeka. Alternatywy: czekanie zawsze – ponad sekunda straty przy każdym otwarciu; nigdy – przy szybkim starcie nikt nie zobaczy lądowania.
 - **Ikony aplikacji przywrócone z wersji sprzed czapki.** Alternatywa: ikona zależna od daty – system telefonu odświeża ikonę w nieprzewidywalnym czasie.
 

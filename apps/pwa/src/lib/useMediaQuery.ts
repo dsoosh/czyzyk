@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 /** Desktop breakpoint (Tailwind `lg`). */
 export const WIDE_SCREEN = "(min-width: 1024px)";
+export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 /** Whether a media query matches, kept in sync with resizes; false where matchMedia is missing. */
 export function useMediaQuery(query: string): boolean {
