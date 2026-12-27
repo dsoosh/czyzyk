@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  <style>
+  .idle { animation: hop 10s ease-in-out 5s infinite; transform-origin: 232px 234px; }
+  .eye { animation: blink 3.4s 1s infinite; transform-origin: 188px 120px; }
+  .bit { animation: fall 3.6s linear infinite; }
+  .blower { animation: blow 10s ease-in-out 1s infinite both; transform-origin: 112px 108px; }
+  .snore { animation: snooze 3.6s ease-in-out infinite; }
+  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 334px 72px; }
+  @keyframes hop { 0%, 10%, 100% { transform: none } 2% { transform: scale(1.03, .96) } 5.5% { transform: translateY(-14px) scale(.99, 1.02) } }
+  @keyframes breathe { 50% { transform: scale(1.03, 1.04) } }
+  @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
+  @keyframes fall { 0% { transform: translateY(-45px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(60px); opacity: 0 } }
+  @keyframes blow { 0%, 12%, 100% { transform: scaleX(.45) } 5.5% { transform: none } }
+  @keyframes snooze { 0%, 100% { opacity: 0; transform: translate(6px, 8px) } 35%, 75% { opacity: 1; transform: none } }
+  @keyframes twinkle { 50% { transform: scale(1.18) rotate(8deg) } }
+</style>
+  <g stroke-linecap="round" stroke-width="16" fill="none">
+    <path d="M70 92 H370" stroke="#8dc63f"/>
+    <path d="M70 128 H370" stroke="#f7d117"/>
+    <path d="M70 164 H370" stroke="#22b3a6"/>
+    <path d="M70 200 H370" stroke="#a8ddd6"/>
+  </g>
+  <path d="M120 236 H330" stroke="#1b1b18" stroke-width="8" stroke-linecap="round"/>
+  <g>
+    
+    <g class="idle">
+    <path d="M276 196 L338 230 L300 230 Z" fill="#1b1b18"/>
+    <path d="M178 172 C180 142 206 130 234 136 C266 144 290 170 290 196 C290 224 262 234 232 234 C200 234 178 206 178 172 Z" fill="#c8d634"/>
+    <path d="M180 178 C184 206 202 226 230 232 C210 220 202 198 202 174 Z" fill="#f7d117"/>
+    <path d="M226 152 C258 152 286 178 296 214 C266 208 236 192 226 152 Z" fill="#1b1b18"/>
+    <path d="M236 174 C254 180 268 190 280 202" stroke="#f7d117" stroke-width="7" stroke-linecap="round" fill="none"/>
+    
+    <g>
+      <circle cx="200" cy="118" r="34" fill="#c8d634"/>
+    <path d="M166 114 A34 34 0 0 1 232 106 C214 100 186 104 166 114 Z" fill="#1b1b18"/>
+    
+      <g transform="translate(200 118) scale(0.85) translate(-176 -104)"><g class="crown" stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M139 86 L131 42 L153 60 L170 26 L188 54 L213 28 L217 77 C190 67 162 72 139 86 Z" fill="#f7b917"/>
+  <path d="M188 54 L213 28 L217 77 C208 74 200 72 192 72 Z" fill="#dc9410" stroke="none" opacity=".55"/>
+  <path d="M139 86 L131 42 L153 60 L170 26 L188 54 L213 28 L217 77 C190 67 162 72 139 86 Z" fill="none"/>
+  <path d="M136 84 C158 68 194 62 219 72 C222 77 222 84 219 88 C196 79 162 84 141 98 C136 95 134 89 136 84 Z" fill="#f7d117"/>
+  <circle cx="131" cy="41" r="6" fill="#d62828"/><circle cx="170" cy="25" r="6.500" fill="#22b3a6"/><circle cx="213" cy="27" r="6" fill="#d62828"/>
+  <ellipse cx="157" cy="82" rx="5" ry="4" fill="#d62828"/><ellipse cx="180" cy="76" rx="5.500" ry="4.500" fill="#22b3a6"/><ellipse cx="203" cy="76" rx="5" ry="4" fill="#d62828"/>
+</g></g>
+      <path d="M168 118 L140 126 L168 132 Z" fill="#1b1b18"/>
+      <circle class="eye" cx="188" cy="120" r="5.5" fill="#1b1b18"/>
+    </g>
+    
+    <path class="guide-star" d="M334.0 47.0 L338.0 62.3 L351.7 54.3 L343.7 68.0 L359.0 72.0 L343.7 76.0 L351.7 89.7 L338.0 81.7 L334.0 97.0 L330.0 81.7 L316.3 89.7 L324.3 76.0 L309.0 72.0 L324.3 68.0 L316.3 54.3 L330.0 62.3 Z" fill="#f7d117" stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    
+  </g>
+</svg>

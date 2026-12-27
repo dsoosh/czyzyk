@@ -7,9 +7,9 @@ import { renderAt } from "../test/render";
 
 const pictures = () => [...document.querySelectorAll("img")].map((img) => img.getAttribute("src"));
 const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
-const stubMotion = (reduced: boolean) =>
+const stubMotion = (reduced: boolean, installed = false) =>
   vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: reduced && query.includes("reduced-motion"),
+    matches: (reduced && query.includes("reduced-motion")) || (installed && query.includes("standalone")),
     addEventListener: () => {},
     removeEventListener: () => {},
   }));
@@ -37,7 +37,7 @@ describe("ekran startowy", () => {
     expect(screen.queryByRole("heading")).not.toBeInTheDocument();
     await wait(200);
     expect(screen.getByRole("heading", { name: "Dziś i jutro" })).toBeInTheDocument();
-    expect(pictures()).toContain("/bird/mark-new-years-eve.svg");
+    expect(pictures()).toContain("/bird/mark-moving-new-years-eve.svg");
   });
 
   it("kolejne uruchomienie tego dnia nie czeka, a następnego dnia znowu tak", async () => {
@@ -63,6 +63,18 @@ describe("ekran startowy", () => {
     expect(pictures()).toEqual(["/bird/logo-new-years-eve.svg"]);
     await wait(100);
     expect(screen.getByRole("heading", { name: "Dziś i jutro" })).toBeInTheDocument();
+    expect(pictures()).toContain("/bird/mark-new-years-eve.svg");
+  });
+
+  it("zainstalowana aplikacja ma własne lądowanie, także po obejrzeniu go na stronie", async () => {
+    const page = renderAt("/");
+    await wait(LANDING_MS);
+    page.unmount();
+
+    stubMotion(false, true);
+    renderAt("/");
+    await wait(100);
+    expect(screen.getByText("Wczytywanie…")).toBeInTheDocument();
   });
 
   it("bez dostępu do localStorage nie czeka", async () => {
@@ -74,16 +86,26 @@ describe("ekran startowy", () => {
     expect(screen.getByRole("heading", { name: "Dziś i jutro" })).toBeInTheDocument();
   });
 
-  it("logowanie pokazuje logo na dziś", async () => {
+  it("logowanie od razu ma przycisk, a czyżyk ląduje dalej na tym samym obrazku", async () => {
+    renderAt("/", { userId: null });
+    const picture = document.querySelector("img");
+    await wait(100);
+    expect(screen.getByRole("heading", { name: "Czyżyk" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Zaloguj przez Google" })).toBeInTheDocument();
+    expect(document.querySelector("img")).toBe(picture);
+    expect(pictures()).toEqual(["/bird/start-new-years-eve.svg"]);
+  });
+
+  it("logowanie przy ograniczeniu ruchu pokazuje nieruchome logo na dziś", async () => {
     stubMotion(true);
     renderAt("/", { userId: null });
     await wait(100);
-    expect(screen.getByRole("img", { name: "Czyżyk" })).toHaveAttribute("src", "/bird/logo-new-years-eve.svg");
+    expect(pictures()).toEqual(["/bird/logo-new-years-eve.svg"]);
   });
 
   it("każda wersja ma komplet grafik", () => {
     for (const variant of ["everyday", "santa", "new-years-eve", "sleeping", "crown"]) {
-      for (const picture of ["mark", "logo", "start"]) {
+      for (const picture of ["mark", "mark-moving", "logo", "start"]) {
         expect(existsSync(join(import.meta.dirname, `../../public/bird/${picture}-${variant}.svg`))).toBe(true);
       }
     }

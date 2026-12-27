@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  
   <g stroke-linecap="round" stroke-width="16" fill="none">
     <path d="M70 92 H370" stroke="#8dc63f"/>
     <path d="M70 128 H370" stroke="#f7d117"/>
@@ -7,6 +8,7 @@
   </g>
   <path d="M120 236 H330" stroke="#1b1b18" stroke-width="8" stroke-linecap="round"/>
   <g>
+    
     
     <path d="M276 196 L338 230 L300 230 Z" fill="#1b1b18"/>
     <path d="M178 172 C180 142 206 130 234 136 C266 144 290 170 290 196 C290 224 262 234 232 234 C200 234 178 206 178 172 Z" fill="#c8d634"/>
@@ -29,13 +31,16 @@
   <path d="M195.0 15.0 L197.3 21.5 L203.5 18.5 L200.5 24.7 L207.0 27.0 L200.5 29.3 L203.5 35.5 L197.3 32.5 L195.0 39.0 L192.7 32.5 L186.5 35.5 L189.5 29.3 L183.0 27.0 L189.5 24.7 L186.5 18.5 L192.7 21.5 Z" fill="#f7d117"/>
 </g></g>
       <path d="M168 118 L140 126 L168 132 Z" fill="#1b1b18"/>
-      <circle cx="188" cy="120" r="5.5" fill="#1b1b18"/>
+      <circle class="eye" cx="188" cy="120" r="5.5" fill="#1b1b18"/>
     </g>
+    
     <g transform="translate(-2 5)"><g transform="translate(200 118) scale(0.85) translate(-176 -104)"><g class="blower" stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
   <path d="M112 104 L92 101 L92 117 L112 112 Z" fill="#f7d117"/>
   <path d="M93 101 L48 97 C27 95 20 112 30 121 C38 128 50 122 48 113 L93 117 Z" fill="#e5487a"/>
   <path d="M82 100 L82 116 M70 99 L70 115 M58 98 L58 114" stroke="#fbfaf5" stroke-width="4" stroke-linecap="butt"/>
   <path d="M48 113 C46 106 36 107 37 113" fill="none"/>
 </g></g></g>
+    
+    
   </g>
 </svg>
