@@ -180,6 +180,104 @@ const loadingSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1
 </svg>
 `;
 
+// --- App start: the four bands paint in, the bird flies in and lands on them ---------------
+
+const TOUCHDOWN = 1.35; // seconds
+
+const bodyOnly = between(body, "<!-- tail -->", "<!-- wing -->");
+const foldedWing = body.slice(body.indexOf("<!-- wing -->"));
+const group = (from, to) => between(bands, from, to).replace(/<\/g>\s*<g[^>]*>\s*$/, "").replace(/<\/g>\s*$/, "");
+const rough = (inner) => `<g filter="url(#rough)">${inner}</g>`;
+const dots = between(bands, `<g fill="${INK}">`, "</g>") + "</g>";
+const scribble = bands.slice(bands.indexOf('<path d="M66 250'));
+const ELEMENTS = [
+  rough(group("<!-- lime band + zigzag -->", "<!-- yellow band + dots -->")),
+  rough(between(bands, "<!-- yellow band + dots -->", "</g>")) + dots,
+  rough(group("<!-- teal band + wave -->", "<!-- pale aqua band (air) -->")),
+  rough(between(bands, "<!-- pale aqua band (air) -->", "</g>")) + scribble,
+];
+
+const nearWing = `<g class="flap">
+  <path d="M204 140 C206 96 232 44 292 14 C300 40 306 60 302 80 C304 96 300 108 294 118 C292 136 282 150 268 160 C246 170 214 164 204 140 Z" fill="#2a3318"/>
+  <path d="M222 138 C232 104 254 74 290 52 L296 68 C268 86 248 112 240 144 Z" fill="#f2d21b"/>
+  <path d="M250 148 C258 124 274 104 298 92 L294 110 C280 120 270 134 264 154 Z" fill="#f2d21b"/>
+</g>`;
+const farWing = `<g class="flap"><path d="M196 134 C186 92 194 46 232 6 C246 28 254 50 252 72 C256 90 252 104 244 116 C238 132 222 142 196 134 Z" fill="#1f2612"/></g>`;
+
+const landingMotion = (o) => `<style>
+  .band { animation: paint .5s ease-out both; }
+  .jolt { animation: jolt .5s ease-out ${TOUCHDOWN}s; }
+  .flight { animation: fly ${TOUCHDOWN}s cubic-bezier(.3, .5, .4, 1) both; transform-origin: 212px 170px; }
+  .squash { animation: squash .55s ease-out ${TOUCHDOWN}s; transform-origin: 212px 244px; }
+  .idle { animation: ${o.motion} ${o.motion === "hop" ? "1.6s" : "3.6s"} ease-in-out 2.6s infinite; transform-origin: 212px 244px; }
+  .flap { animation: flap .22s ease-in-out infinite alternate; transform-origin: 220px 146px; }
+  .airborne { animation: vanish .01s linear ${TOUCHDOWN - 0.04}s forwards; }
+  .landed { animation: appear .01s linear ${TOUCHDOWN - 0.04}s both; }
+  .hat { animation: tip .6s ease-out ${TOUCHDOWN + 0.03}s; transform-origin: 176px 90px; }
+  .props { animation: appear .4s ease-out ${TOUCHDOWN + 0.05}s both; }
+  .word { animation: rise .5s ease-out 1.05s both; }
+  .nod { animation: nod .7s ease-in-out 1.95s both; transform-origin: 190px 130px; }
+  .awake { animation: vanish .01s linear 2.2s forwards; }
+  .asleep { animation: appear .01s linear 2.2s both; }
+  .eye { animation: blink 3.4s 1s infinite; transform-origin: 160px 102px; }
+  .bit { animation: fall 2.6s linear infinite; }
+  .blower { animation: blow 1.6s ease-in-out 1.7s infinite both; transform-origin: 112px 108px; }
+  .z { animation: snooze 3.6s ease-in-out infinite both; }
+  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 326px 50px; }
+  @keyframes paint { from { clip-path: inset(-20% 100% -20% 0) } to { clip-path: inset(-20% -5% -20% 0) } }
+  @keyframes jolt { 25% { transform: translateY(7px) } 60% { transform: translateY(-3px) } }
+  @keyframes fly {
+    0% { transform: translate(440px, -300px) rotate(-14deg) scale(.65) }
+    45% { transform: translate(130px, -70px) rotate(-8deg) scale(.9) }
+    78% { transform: translate(14px, -26px) rotate(16deg) scale(1) }
+    100% { transform: none }
+  }
+  @keyframes squash { 22% { transform: scale(1.07, .88) } 55% { transform: scale(.98, 1.04) } }
+  @keyframes flap { from { transform: scaleY(1) } to { transform: scaleY(-.55) } }
+  @keyframes vanish { to { opacity: 0 } }
+  @keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes tip { 30% { transform: translateY(-13px) rotate(7deg) } 65% { transform: translateY(2px) } }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+  @keyframes nod { from { transform: none } to { transform: rotate(-13deg) } }
+  @keyframes hop { 0%, 60%, 100% { transform: none } 12% { transform: scale(1.03, .96) } 34% { transform: translateY(-9px) scale(.99, 1.02) } }
+  @keyframes breathe { 50% { transform: scale(1.02, 1.03) } }
+  @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
+  @keyframes fall { 0% { transform: translateY(-26px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(30px); opacity: 0 } }
+  @keyframes blow { 0%, 70%, 100% { transform: scaleX(.45) } 34% { transform: none } }
+  @keyframes snooze { 0% { opacity: 0; transform: translate(6px, 8px) } 35%, 70% { opacity: 1; transform: none } 100% { opacity: 0; transform: translate(-4px, -6px) } }
+  @keyframes twinkle { 50% { transform: scale(1.12) rotate(6deg) } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important }
+    .airborne${o.asleep ? ", .awake" : ""} { opacity: 0 }
+    .nod { transform: rotate(-13deg) }
+  }
+</style>`;
+
+// 1.5x the logo's canvas around the same centre: room to fly in, and the logo lines up with the login screen.
+const startSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -115 660 690" role="img" aria-label="Czyżyk">
+  ${landingMotion(o)}
+  ${defs}
+  ${ELEMENTS.map(
+    (element, i) =>
+      `<g class="jolt" style="animation-delay:${(TOUCHDOWN + (3 - i) * 0.05).toFixed(2)}s"><g class="band" style="animation-delay:${(i * 0.13).toFixed(2)}s">${element}</g></g>`,
+  ).join("\n  ")}
+  <g class="props">${o.back ?? o.loadingBack ?? ""}</g>
+  <g class="flight"><g class="squash"><g class="idle">
+    <g class="airborne">${farWing}</g>
+    ${bodyOnly}
+    <g class="landed">${foldedWing}${legs}</g>
+    <g${o.asleep ? ' class="nod"' : ""}>
+      ${head}<g class="hat">${o.hat ?? ""}</g>
+      ${face}${o.asleep ? `<g class="awake">${OPEN_EYE}</g><g class="asleep">${CLOSED_EYE}</g>` : OPEN_EYE}
+    </g>
+    <g class="airborne">${nearWing}</g>
+    ${o.asleep ? "" : `<g class="props">${o.front ?? ""}</g>`}
+  </g></g></g>
+  ${o.asleep ? `<g class="props" style="animation-delay:2.4s">${o.front}</g>` : ""}
+  <g class="word">${wordmark}</g>
+</svg>
+`;
+
 // --- Simple mark (header) -------------------------------------------------------------------
 
 const simple = read("czyzyk-logo-prosty.svg");
@@ -217,4 +315,5 @@ for (const [key, occasion] of Object.entries(OCCASIONS)) {
   write(`mark-${key}.svg`, markSvg(key, occasion));
   write(`logowanie-${key}.svg`, loginSvg(occasion));
   write(`ladowanie-${key}.svg`, loadingSvg(occasion));
+  write(`start-${key}.svg`, startSvg(occasion));
 }

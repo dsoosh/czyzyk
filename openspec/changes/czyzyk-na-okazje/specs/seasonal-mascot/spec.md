@@ -33,15 +33,30 @@ Nagłówek, ekran logowania, ekran ładowania oraz ekrany oczekiwania i braku do
 - **THEN** logo na ekranie logowania i znak w nagłówku po zalogowaniu mają czapkę Mikołaja
 
 ### Requirement: Czyżyk na ekranie ładowania
-Podczas uruchamiania aplikacji PWA SHALL pokazywać animowanego czyżyka i napis „Wczytywanie…”. Napis MUST być dostępny dla czytników ekranu, a grafika MUST być dla nich pominięta.
+Podczas uruchamiania aplikacji PWA SHALL pokazywać czyżyka lądującego na logo „Cztery Żywioły” oraz napis „Wczytywanie…”. Napis MUST być dostępny dla czytników ekranu, a grafika MUST być dla nich pominięta.
 
 #### Scenario: Start aplikacji
 - **WHEN** aplikacja sprawdza sesję użytkownika
-- **THEN** widać animowanego czyżyka nad napisem „Wczytywanie…”
+- **THEN** pojawiają się cztery pasy logo, czyżyk nadlatuje i na nich siada, a pod spodem jest napis „Wczytywanie…”
+
+#### Scenario: Długie ładowanie
+- **WHEN** ładowanie trwa dłużej niż lądowanie
+- **THEN** czyżyk zostaje na logo i lekko się porusza, a lądowanie się nie powtarza
 
 #### Scenario: Ograniczenie ruchu
 - **WHEN** użytkownik ma w systemie włączone ograniczenie ruchu
-- **THEN** czyżyk na ekranie ładowania jest nieruchomy
+- **THEN** na ekranie ładowania jest od razu nieruchome logo, bez lądowania
+
+### Requirement: Lądowanie nie spowalnia codziennego użycia
+Przy pierwszym uruchomieniu danego dnia na urządzeniu PWA SHALL pokazać lądowanie do końca, nie dłużej niż 1,6 s od startu ekranu ładowania. Przy kolejnych uruchomieniach tego dnia oraz przy ograniczeniu ruchu aplikacja MUST przejść dalej od razu po załadowaniu.
+
+#### Scenario: Pierwsze uruchomienie dnia
+- **WHEN** aplikacja jest gotowa po 0,4 s przy pierwszym uruchomieniu danego dnia
+- **THEN** czyżyk kończy lądowanie i dopiero wtedy pojawia się aplikacja
+
+#### Scenario: Kolejne uruchomienie
+- **WHEN** aplikacja jest gotowa po 0,4 s przy drugim uruchomieniu tego dnia
+- **THEN** aplikacja pojawia się od razu
 
 ### Requirement: Stała ikona aplikacji
 Ikona zainstalowanej aplikacji, ikona karty przeglądarki i ikona powiadomień SHALL przedstawiać czyżyka bez przebrania przez cały rok.
