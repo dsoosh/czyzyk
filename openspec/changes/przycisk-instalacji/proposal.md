@@ -10,10 +10,11 @@ Zmiana należy do etapu 6 (szlify). Gotowe, gdy rodzic instaluje Czyżyka z pozi
 
 - Przycisk „Zainstaluj aplikację” na ekranie logowania i w Ustawieniach.
 - Gdy przeglądarka pozwala na instalację, przycisk otwiera jej systemowe okno.
+- Baner „Zainstaluj aplikację” na stronie głównej („Dziś”), gdy przeglądarka pozwala na instalację; „Nie teraz” chowa go na 30 dni.
 - Na iPhonie i iPadzie przycisk rozwija instrukcję „Udostępnij → Do ekranu początkowego”.
 - Przycisku nie ma, gdy Czyżyk działa jako zainstalowana aplikacja, w aplikacji Czyżyk Connect oraz w przeglądarce, która nie pozwala na instalację.
 
-Poza zakresem: baner lub samoczynne okno zachęcające do instalacji, instrukcje dla Firefoksa i Safari na Macu, sklepy z aplikacjami, instalacja aplikacji Czyżyk Connect, zbieranie statystyk instalacji.
+Poza zakresem: samoczynne okno instalacji, baner instalacji na iPhonie, instrukcje dla Firefoksa i Safari na Macu, sklepy z aplikacjami, instalacja aplikacji Czyżyk Connect, zbieranie statystyk instalacji.
 
 ## Capabilities
 
@@ -25,6 +26,6 @@ Poza zakresem: baner lub samoczynne okno zachęcające do instalacji, instrukcje
 
 ## Impact
 
-- `apps/pwa`: nowy przycisk i obsługa zdarzeń instalacji, ekran logowania, Ustawienia, wspólna instrukcja dla iPhone'a.
+- `apps/pwa`: nowy przycisk i obsługa zdarzeń instalacji, ekran logowania, Ustawienia, strona główna, wspólna instrukcja dla iPhone'a.
 - `docs/wdrozenie.md`: sekcja „Telefony rodziny”.
 - Bez zmian w bazie, API, workerze i aplikacji Android.

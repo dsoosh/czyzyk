@@ -9,8 +9,10 @@
 - [x] 2.1 `IosInstructions` w wariancie dla instalacji; weryfikacja: testy obu wariantów, istniejące testy powiadomień bez zmian
 - [x] 2.2 Komponent `InstallButton` ukryty w zainstalowanej aplikacji, w Czyżyk Connect i bez obsługi instalacji; weryfikacja: testy komponentu dla każdego przypadku i dla iPhone'a
 - [x] 2.3 Przycisk na ekranie logowania i w Ustawieniach, opis w `docs/wdrozenie.md` („Telefony rodziny”); weryfikacja: testy obu stron, zrzuty na szerokości telefonu, logo na logowaniu w tym samym miejscu co na ekranie startowym
+- [x] 2.4 Baner `InstallBanner` na stronie głównej z „Nie teraz” na 30 dni; weryfikacja: testy komponentu (okno, odłożenie, inne strony, zainstalowana aplikacja, Czyżyk Connect), zrzut na szerokości telefonu
 
 ## 3. Sprawdzenie całości
 
 - [x] 3.1 `npm run spec:validate`, `npm run typecheck`, `npm run test:unit`
-- [ ] 3.2 Okno instalacji na telefonie z Androidem w Chrome i instrukcja na iPhonie po wdrożeniu
+- [x] 3.2 Okno instalacji na telefonie z Androidem w Chrome po wdrożeniu
+- [ ] 3.3 Instrukcja na iPhonie w Safari po wdrożeniu
