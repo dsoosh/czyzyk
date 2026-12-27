@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  
+  <g stroke-linecap="round" stroke-width="16" fill="none">
+    <path d="M70 92 H370" stroke="#8dc63f"/>
+    <path d="M70 128 H370" stroke="#f7d117"/>
+    <path d="M70 164 H370" stroke="#22b3a6"/>
+    <path d="M70 200 H370" stroke="#a8ddd6"/>
+  </g>
+  <path d="M120 236 H330" stroke="#1b1b18" stroke-width="8" stroke-linecap="round"/>
+  <g>
+    <g transform="translate(-2 5)"><g transform="translate(200 118) scale(0.85) translate(-176 -104)"><g stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <g class="flag"><path d="M312 22 C332 10 350 32 390 18 L390 47 C350 61 332 39 312 51 Z" fill="#fff"/><path d="M312 51 C332 39 350 61 390 47 L390 76 C350 90 332 68 312 80 Z" fill="#dc143c"/></g>
+  <path d="M310 20 V250" stroke-width="8"/><path d="M310 20 V250" stroke="#d8a868" stroke-width="3.600"/><circle cx="310" cy="17" r="5" fill="#f7d117"/>
+</g></g></g>
+    
+    <path d="M276 196 L338 230 L300 230 Z" fill="#1b1b18"/>
+    <path d="M178 172 C180 142 206 130 234 136 C266 144 290 170 290 196 C290 224 262 234 232 234 C200 234 178 206 178 172 Z" fill="#c8d634"/>
+    <path d="M180 178 C184 206 202 226 230 232 C210 220 202 198 202 174 Z" fill="#f7d117"/>
+    <path d="M226 152 C258 152 286 178 296 214 C266 208 236 192 226 152 Z" fill="#1b1b18"/>
+    <path d="M236 174 C254 180 268 190 280 202" stroke="#f7d117" stroke-width="7" stroke-linecap="round" fill="none"/>
+    
+    <g>
+      <circle cx="200" cy="118" r="34" fill="#c8d634"/>
+    <path d="M166 114 A34 34 0 0 1 232 106 C214 100 186 104 166 114 Z" fill="#1b1b18"/>
+    
+      
+      <path d="M168 118 L140 126 L168 132 Z" fill="#1b1b18"/>
+      <circle class="eye" cx="188" cy="120" r="5.5" fill="#1b1b18"/>
+    </g>
+    
+    <g transform="translate(-2 5)"><g transform="translate(200 118) scale(0.85) translate(-176 -104)"><g stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M168 176 L156 212 L168 206 L174 216 L180 180 Z" fill="#dc143c"/><path d="M176 178 L180 216 L188 207 L199 211 L186 174 Z" fill="#fff"/>
+  <path d="M176.0 139.0 L181.4 143.7 L188.5 142.3 L190.8 149.2 L197.7 151.5 L196.3 158.6 L201.0 164.0 L196.3 169.4 L197.7 176.5 L190.8 178.8 L188.5 185.7 L181.4 184.3 L176.0 189.0 L170.6 184.3 L163.5 185.7 L161.2 178.8 L154.3 176.5 L155.7 169.4 L151.0 164.0 L155.7 158.6 L154.3 151.5 L161.2 149.2 L163.5 142.3 L170.6 143.7 Z" fill="#dc143c"/><circle cx="176" cy="164" r="13" fill="#fff"/>
+</g></g></g>
+    
+    
+  </g>
+</svg>

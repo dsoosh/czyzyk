@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  
+  <g stroke-linecap="round" stroke-width="16" fill="none">
+    <path d="M70 92 H370" stroke="#8dc63f"/>
+    <path d="M70 128 H370" stroke="#f7d117"/>
+    <path d="M70 164 H370" stroke="#22b3a6"/>
+    <path d="M70 200 H370" stroke="#a8ddd6"/>
+  </g>
+  <path d="M120 236 H330" stroke="#1b1b18" stroke-width="8" stroke-linecap="round"/>
+  <g>
+    <g transform="translate(-2 5)"><g transform="translate(200 118) scale(0.85) translate(-176 -104)"><g class="balloons" stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M284 90 C280 146 336 160 330 236" fill="none"/><path d="M279 95 L284 87 L289 95 Z" fill="#e5487a"/><ellipse cx="284" cy="66" rx="20" ry="24" fill="#e5487a"/><path d="M273 62 C273 55 276 51 280 49" fill="none" stroke="#fff" stroke-width="4"/><path d="M362 98 C358 154 336 160 330 236" fill="none"/><path d="M357 103 L362 95 L367 103 Z" fill="#f58a1f"/><ellipse cx="362" cy="74" rx="20" ry="24" fill="#f58a1f"/><path d="M351 70 C351 63 354 59 358 57" fill="none" stroke="#fff" stroke-width="4"/><path d="M323 68 C319 124 336 160 330 236" fill="none"/><path d="M318 73 L323 65 L328 73 Z" fill="#2f6fd0"/><ellipse cx="323" cy="44" rx="20" ry="24" fill="#2f6fd0"/><path d="M312 40 C312 33 315 29 319 27" fill="none" stroke="#fff" stroke-width="4"/></g></g></g>
+    
+    <path d="M276 196 L338 230 L300 230 Z" fill="#1b1b18"/>
+    <path d="M178 172 C180 142 206 130 234 136 C266 144 290 170 290 196 C290 224 262 234 232 234 C200 234 178 206 178 172 Z" fill="#c8d634"/>
+    <path d="M180 178 C184 206 202 226 230 232 C210 220 202 198 202 174 Z" fill="#f7d117"/>
+    <path d="M226 152 C258 152 286 178 296 214 C266 208 236 192 226 152 Z" fill="#1b1b18"/>
+    <path d="M236 174 C254 180 268 190 280 202" stroke="#f7d117" stroke-width="7" stroke-linecap="round" fill="none"/>
+    
+    <g>
+      <circle cx="200" cy="118" r="34" fill="#c8d634"/>
+    <path d="M166 114 A34 34 0 0 1 232 106 C214 100 186 104 166 114 Z" fill="#1b1b18"/>
+    
+      <g transform="translate(200 118) scale(0.85) translate(-176 -104)"><g stroke="#1b1b18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M142 86 C140 50 164 34 184 36 C206 38 220 56 217 78 C192 68 166 72 142 86 Z" fill="#d62828"/>
+  <path d="M184 36 C166 42 158 60 160 77 C172 72 186 71 198 73 C202 56 196 42 184 36 Z" fill="#f7d117"/>
+  <path d="M184 36 C196 42 202 56 198 73 C205 74 211 75 217 78 C220 56 206 38 184 36 Z" fill="#22b3a6"/>
+  <path d="M112 97 C122 82 150 74 176 73 C194 72 210 74 219 78 C222 82 221 86 218 88 C196 80 166 84 142 98 C130 103 118 104 112 97 Z" fill="#2f6fd0"/>
+  <g transform="translate(0 12)"><path d="M184 26 V20" stroke-width="5"/>
+  <g class="propeller"><path d="M184 19 C172 4 150 6 146 16 C150 26 172 28 184 19 Z" fill="#e5487a"/><path d="M184 19 C196 4 218 6 222 16 C218 26 196 28 184 19 Z" fill="#8dc63f"/></g>
+  <circle cx="184" cy="19" r="4.500" fill="#f7d117"/></g>
+</g></g>
+      <path d="M168 118 L140 126 L168 132 Z" fill="#1b1b18"/>
+      <circle class="eye" cx="188" cy="120" r="5.5" fill="#1b1b18"/>
+    </g>
+    
+    <g transform="translate(-2 5)"><g transform="translate(200 118) scale(0.85) translate(-176 -104)"></g></g>
+    
+    
+  </g>
+</svg>
