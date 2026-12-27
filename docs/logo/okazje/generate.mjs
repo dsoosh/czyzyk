@@ -1,0 +1,220 @@
+// Builds the occasion variants of the bird from the base logos in docs/logo.
+// Usage: node docs/logo/okazje/generate.mjs
+import { readFileSync, writeFileSync } from "node:fs";
+
+const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
+const write = (name, svg) => writeFileSync(new URL(name, import.meta.url), svg);
+const between = (text, from, to) => {
+  const start = text.indexOf(from);
+  const end = text.indexOf(to, start);
+  if (start < 0 || end < 0) throw new Error(`Base logo changed: "${from}" … "${to}" not found`);
+  return text.slice(start, end);
+};
+
+const INK = "#1b1b18";
+const OUTLINE = `stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
+
+// --- Parts of the base drawings -------------------------------------------------------------
+
+const logo = read("czyzyk-logo.svg");
+const defs = between(logo, "<defs>", "<rect");
+const bands = between(logo, '<g filter="url(#rough)">', '<g filter="url(#roughSoft)">');
+const body = between(logo, "<!-- tail -->", "<!-- head -->");
+const head = between(logo, "<!-- head -->", "<!-- black bib -->");
+const face = between(logo, "<!-- black bib -->", "<!-- eye -->");
+const legs = between(logo, "<!-- legs -->", '<path d="M104.95');
+const wordmark = logo.slice(logo.indexOf('<path d="M104.95'), logo.indexOf("</svg>"));
+
+const OPEN_EYE = `<g class="eye"><circle cx="160" cy="102" r="6.5" fill="${INK}"/><circle cx="158" cy="100" r="2" fill="#fff"/></g>`;
+const CLOSED_EYE = `<path d="M150 105 C154 112 164 112 168 105" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`;
+
+// --- Props, all drawn in the coordinates of the detailed logo (head: 176,104 r40) -----------
+
+const star = (cx, cy, r, inner = 0.45, points = 5) =>
+  Array.from({ length: points * 2 }, (_, i) => {
+    const radius = i % 2 ? r * inner : r;
+    const angle = (Math.PI * i) / points - Math.PI / 2;
+    return `${i ? "L" : "M"}${(cx + radius * Math.cos(angle)).toFixed(1)} ${(cy + radius * Math.sin(angle)).toFixed(1)}`;
+  }).join(" ") + " Z";
+
+const santaHat = `<g ${OUTLINE}>
+  <path d="M140 84 C138 52 166 24 204 24 C232 24 254 40 264 62 C250 54 236 56 226 64 C220 70 218 76 216 80 Z" fill="#d62828"/>
+  <path d="M226 64 C236 56 250 54 264 62 C252 60 240 62 230 70 Z" fill="#a61e1e" stroke="none"/>
+  <path d="M130 92 C148 74 196 64 222 72 C228 78 228 86 223 91 C198 82 158 88 136 104 C128 101 126 96 130 92 Z" fill="#fbfaf5"/>
+  <circle cx="266" cy="66" r="11" fill="#fbfaf5"/>
+</g>`;
+
+const partyHat = `<g ${OUTLINE}>
+  <path d="M144 86 L195 24 L215 80 C192 70 166 73 144 86 Z" fill="#e5487a"/>
+  <g stroke="none">
+    <path d="M160.300 66.200 L171.500 52.600 L208 60.400 L212.500 73 C196 66 178 63 160.300 66.200 Z" fill="#f7d117"/>
+    <path d="M181.700 40.200 L188.500 31.900 L198.600 34 L202.500 45 Z" fill="#22b3a6"/>
+  </g>
+  <path d="M144 86 L195 24 L215 80 C192 70 166 73 144 86 Z" fill="none"/>
+  <path d="M138 88 C158 71 196 66 219 77 C223 81 222 87 218 89 C196 79 164 84 144 98 C137 96 135 92 138 88 Z" fill="#fbfaf5"/>
+  <path d="${star(195, 27, 12, 0.5, 8)}" fill="#f7d117"/>
+</g>`;
+
+const blower = `<g class="blower" ${OUTLINE}>
+  <path d="M112 104 L92 101 L92 117 L112 112 Z" fill="#f7d117"/>
+  <path d="M93 101 L48 97 C27 95 20 112 30 121 C38 128 50 122 48 113 L93 117 Z" fill="#e5487a"/>
+  <path d="M82 100 L82 116 M70 99 L70 115 M58 98 L58 114" stroke="#fbfaf5" stroke-width="4" stroke-linecap="butt"/>
+  <path d="M48 113 C46 106 36 107 37 113" fill="none"/>
+</g>`;
+
+const nightcap = `<g ${OUTLINE}>
+  <path d="M140 84 C140 48 172 26 206 32 C246 40 268 74 266 112 C254 96 238 84 216 80 Z" fill="#3f4f9e"/>
+  <path d="M216 80 C238 84 254 96 266 112 C258 90 240 78 220 75 Z" fill="#2d3973" stroke="none"/>
+  <g fill="#f7d117" stroke="none">
+    <path d="${star(170, 58, 8)}"/><path d="${star(199, 48, 7)}"/><path d="${star(232, 66, 6.5)}"/>
+  </g>
+  <path d="M130 92 C148 74 196 64 222 72 C228 78 228 86 223 91 C198 82 158 88 136 104 C128 101 126 96 130 92 Z" fill="#a8ddd6"/>
+  <circle cx="266" cy="118" r="11" fill="#f7d117"/>
+</g>`;
+
+const crown = `<g class="crown" ${OUTLINE}>
+  <path d="M139 86 L131 42 L153 60 L170 26 L188 54 L213 28 L217 77 C190 67 162 72 139 86 Z" fill="#f7b917"/>
+  <path d="M188 54 L213 28 L217 77 C208 74 200 72 192 72 Z" fill="#dc9410" stroke="none" opacity=".55"/>
+  <path d="M139 86 L131 42 L153 60 L170 26 L188 54 L213 28 L217 77 C190 67 162 72 139 86 Z" fill="none"/>
+  <path d="M136 84 C158 68 194 62 219 72 C222 77 222 84 219 88 C196 79 162 84 141 98 C136 95 134 89 136 84 Z" fill="#f7d117"/>
+  <circle cx="131" cy="41" r="6" fill="#d62828"/><circle cx="170" cy="25" r="6.500" fill="#22b3a6"/><circle cx="213" cy="27" r="6" fill="#d62828"/>
+  <ellipse cx="157" cy="82" rx="5" ry="4" fill="#d62828"/><ellipse cx="180" cy="76" rx="5.500" ry="4.500" fill="#22b3a6"/><ellipse cx="203" cy="76" rx="5" ry="4" fill="#d62828"/>
+</g>`;
+
+const CONFETTI = [
+  [72, 40, "#e5487a", 20], [104, 62, "#22b3a6", -30], [118, 24, "#f7b917", 45], [66, 160, "#e5487a", 70],
+  [112, 186, "#f7b917", 15], [84, 214, "#e5487a", -20], [262, 34, "#22b3a6", 30], [296, 66, "#e5487a", -40],
+  [330, 28, "#f7b917", 10], [352, 92, "#e5487a", 60], [318, 136, "#fbfaf5", -15], [374, 172, "#e5487a", 25],
+  [392, 66, "#22b3a6", 80], [356, 222, "#f7b917", -50], [46, 196, "#fbfaf5", 35], [250, 88, "#fbfaf5", 65],
+];
+const confetti = `<g class="confetti">${CONFETTI.map(
+  ([x, y, fill, angle], i) =>
+    `<g class="bit" style="animation-delay:-${((i * 0.37) % 2.6).toFixed(2)}s"><rect x="${x - 5}" y="${y - 3}" width="11" height="7" rx="1.5" fill="${fill}" stroke="${INK}" stroke-width="1.4" transform="rotate(${angle} ${x} ${y})"/></g>`,
+).join("")}</g>`;
+
+const Z = (x, y, size, i) =>
+  // Light halo under each letter, so it reads over the black zigzag.
+  `<g class="z" style="animation-delay:${i * 0.8}s" fill="none" stroke-linecap="round" stroke-linejoin="round">${[
+    ["#fffdf6", size / 4.5 + 7],
+    ["#3f4f9e", size / 4.5],
+  ]
+    .map(([color, width]) => `<path d="M${x} ${y} h${size} l${-size} ${(size * 1.1).toFixed(1)} h${size}" stroke="${color}" stroke-width="${width.toFixed(1)}"/>`)
+    .join("")}</g>`;
+const snore = `<g>${Z(100, 72, 14, 0)}${Z(66, 42, 20, 1)}${Z(26, 10, 26, 2)}</g>`;
+
+const bethlehemStar = `<g class="guide-star" ${OUTLINE}>
+  <path d="M334 44 C362 40 392 50 420 74 C392 66 366 66 338 62 Z" fill="#fbe98a"/>
+  <path d="${star(326, 50, 27, 0.42, 8)}" fill="#f7d117"/>
+</g>`;
+
+const snow = `<g class="snow" fill="#fff" stroke="#a8ddd6" stroke-width="1.5">${[
+  [58, 30], [98, 70], [70, 128], [108, 190], [284, 30], [324, 80], [366, 40], [348, 140], [392, 104], [378, 208], [46, 220],
+]
+  .map(([x, y], i) => `<circle class="bit" style="animation-delay:-${((i * 0.43) % 2.6).toFixed(2)}s" cx="${x}" cy="${y}" r="${4 + (i % 3)}"/>`)
+  .join("")}</g>`;
+
+// --- Occasions ------------------------------------------------------------------------------
+
+const OCCASIONS = {
+  codzienny: { label: "Czyżyk", motion: "hop" },
+  swieta: { label: "Czyżyk w czapce Mikołaja", hat: santaHat, loadingBack: snow, motion: "hop" },
+  sylwester: { label: "Czyżyk świętuje Nowy Rok", hat: partyHat, back: confetti, front: blower, motion: "hop" },
+  "nowy-rok": { label: "Śpiący czyżyk", hat: nightcap, front: snore, asleep: true, motion: "breathe" },
+  "trzech-kroli": { label: "Czyżyk w koronie", hat: crown, back: bethlehemStar, motion: "hop" },
+};
+
+const headTilt = (asleep, cx, cy) => (asleep ? ` transform="rotate(-13 ${cx} ${cy})"` : "");
+
+function bird({ hat = "", front = "", asleep }, filter) {
+  return `<g${filter ? ' filter="url(#roughSoft)"' : ""}>
+    ${body}
+    <g${headTilt(asleep, 190, 130)}>
+      ${head}${hat}
+      ${face}${asleep ? CLOSED_EYE : OPEN_EYE}
+    </g>
+    ${front}
+  </g>`;
+}
+
+/** Login screen: bird with the wordmark. */
+const loginSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 460" role="img" aria-label="Czyżyk">
+  ${defs}
+  ${bands}
+  ${o.back ?? ""}
+  ${bird(o, true)}
+  ${legs}
+  ${wordmark}
+</svg>
+`;
+
+// The displacement filter stays on the still bands only; re-filtering a moving bird each frame is slow on phones.
+const MOTION = `<style>
+  .hop { animation: hop 1.1s ease-in-out infinite; transform-origin: 212px 246px; }
+  .breathe { animation: breathe 3.6s ease-in-out infinite; transform-origin: 212px 234px; }
+  .eye { animation: blink 3.4s infinite; transform-origin: 160px 102px; }
+  .bit { animation: fall 2.6s linear infinite; }
+  .blower { animation: blow 1.1s ease-in-out infinite; transform-origin: 112px 108px; }
+  .z { animation: snooze 3.6s ease-in-out infinite both; }
+  .guide-star { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 326px 50px; }
+  @keyframes hop { 0%, 60%, 100% { transform: none } 12% { transform: scale(1.03, .96) } 34% { transform: translateY(-12px) scale(.99, 1.02) } }
+  @keyframes breathe { 50% { transform: scale(1.025, 1.035) } }
+  @keyframes blink { 0%, 92%, 100% { transform: none } 96% { transform: scaleY(.1) } }
+  @keyframes fall { 0% { transform: translateY(-26px); opacity: 0 } 20%, 75% { opacity: 1 } 100% { transform: translateY(30px); opacity: 0 } }
+  @keyframes blow { 0%, 70%, 100% { transform: scaleX(.45) } 34% { transform: none } }
+  @keyframes snooze { 0% { opacity: 0; transform: translate(6px, 8px) } 35%, 70% { opacity: 1; transform: none } 100% { opacity: 0; transform: translate(-4px, -6px) } }
+  @keyframes twinkle { 50% { transform: scale(1.12) rotate(6deg) } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>`;
+
+/** Loading screen: the same bird without the wordmark, gently animated. */
+const loadingSvg = (o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 440 284" role="img" aria-label="Wczytywanie">
+  ${MOTION}
+  ${defs}
+  ${bands}
+  ${o.back ?? o.loadingBack ?? ""}
+  ${
+    o.motion === "breathe"
+      ? `<g class="breathe">${bird({ ...o, front: "" })}</g>${o.front ?? ""}${legs}`
+      : `<g class="hop">${bird(o)}${legs}</g>`
+  }
+</svg>
+`;
+
+// --- Simple mark (header) -------------------------------------------------------------------
+
+const simple = read("czyzyk-logo-prosty.svg");
+const markBands = between(simple, '<g stroke-linecap="round" stroke-width="16"', '<path d="M276 196');
+const markBody = between(simple, '<path d="M276 196', '<circle cx="200" cy="118"');
+const markHead = between(simple, '<circle cx="200" cy="118"', '<path d="M168 118');
+const TO_MARK = 'transform="translate(200 118) scale(0.85) translate(-176 -104)"';
+const markZ = `<g transform="translate(66 44) scale(.95)">${Z(52, 34, 15, 0)}${Z(14, 4, 24, 0)}</g>`.replace(/ class="z" style="[^"]*"/g, "");
+
+const MARK_EXTRAS = {
+  sylwester: `<g transform="translate(-2 5)"><g ${TO_MARK}>${blower}</g></g>`,
+  "nowy-rok": markZ,
+  "trzech-kroli": `<path d="${star(334, 72, 25, 0.42, 8)}" fill="#f7d117" ${OUTLINE}/>`,
+};
+
+const markSvg = (key, o) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 332 210" role="img" aria-label="Czyżyk">
+  ${markBands}
+    ${markBody}
+    <g${headTilt(o.asleep, 212, 142)}>
+      ${markHead}
+      ${o.hat ? `<g ${TO_MARK}>${o.hat}</g>` : ""}
+      <path d="M168 118 L140 126 L168 132 Z" fill="${INK}"/>
+      ${
+        o.asleep
+          ? `<path d="M179 122 C182 129 192 129 195 122" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
+          : `<circle cx="188" cy="120" r="5.5" fill="${INK}"/>`
+      }
+    </g>
+    ${MARK_EXTRAS[key] ?? ""}
+  </g>
+</svg>
+`;
+
+for (const [key, occasion] of Object.entries(OCCASIONS)) {
+  write(`mark-${key}.svg`, markSvg(key, occasion));
+  write(`logowanie-${key}.svg`, loginSvg(occasion));
+  write(`ladowanie-${key}.svg`, loadingSvg(occasion));
+}
