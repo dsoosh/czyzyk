@@ -10,7 +10,9 @@ describe("czyżyk na okazje", () => {
   it.each([
     ["2026-12-05", "everyday"],
     ["2026-12-06", "santa"],
-    ["2026-12-30", "santa"],
+    ["2026-12-26", "santa"],
+    ["2026-12-27", "everyday"],
+    ["2026-12-30", "everyday"],
     ["2026-12-31", "new-years-eve"],
     ["2027-01-01", "sleeping"],
     ["2027-01-02", "everyday"],
