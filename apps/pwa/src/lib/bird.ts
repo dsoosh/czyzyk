@@ -19,7 +19,7 @@ type BirdPicture = "mark" | "mark-moving" | "logo" | "start";
 
 /** Occasions as inclusive "MM-DD" ranges, the same every year. */
 const OCCASIONS: { from: string; to: string; variant: BirdVariant }[] = [
-  { from: "12-06", to: "12-30", variant: "santa" },
+  { from: "12-06", to: "12-26", variant: "santa" },
   { from: "12-31", to: "12-31", variant: "new-years-eve" },
   { from: "01-01", to: "01-01", variant: "sleeping" },
   { from: "01-06", to: "01-06", variant: "crown" },
