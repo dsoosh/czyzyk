@@ -8,7 +8,7 @@ Określa, jak wygląda czyżyk w aplikacji w zwykłe dni i przy okazjach oraz co
 ### Requirement: Czyżyk zależny od daty
 PWA SHALL wybierać wersję czyżyka według bieżącego dnia w strefie Europe/Warsaw:
 
-- 6–30 grudnia: w czapce Mikołaja,
+- 6–26 grudnia: w czapce Mikołaja,
 - 31 grudnia: świętujący Sylwestra,
 - 1 stycznia: śpiący,
 - 6 stycznia: w koronie,
@@ -49,6 +49,10 @@ W pozostałe dni MUST być pokazywany czyżyk bez przebrania. Wybór, także w �
 #### Scenario: Dni między okazjami
 - **WHEN** ktoś otwiera aplikację 3 stycznia albo 7 stycznia
 - **THEN** widzi czyżyka bez przebrania
+
+#### Scenario: Po świętach
+- **WHEN** ktoś otwiera aplikację 26 grudnia, a potem 27 grudnia
+- **THEN** pierwszego dnia widzi czyżyka w czapce Mikołaja, a drugiego bez przebrania
 
 ### Requirement: Ta sama wersja na wszystkich ekranach
 Nagłówek, ekran logowania, ekran ładowania oraz ekrany oczekiwania i braku dostępu SHALL pokazywać tę samą wersję czyżyka, właściwą dla bieżącego dnia.
