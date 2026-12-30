@@ -14,7 +14,8 @@ self.addEventListener("push", (event) => {
       tag: data.tag,
       lang: "pl",
       icon: "/pwa-192.png",
-      badge: "/pwa-192.png",
+      // Status bar icon: Android keeps only the alpha channel, so an opaque image turns into a white square.
+      badge: "/notification-badge.png",
       data: { url: data.url || "/" },
     }),
   );

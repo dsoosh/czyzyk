@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -17,6 +19,12 @@ export const sharedAliases = {
   "@czyzyk/shared/prompts": sharedPrompts,
   "@czyzyk/shared/contacts": sharedContacts,
 };
+
+// Browsers may take imported worker scripts from the HTTP cache; a content hash in the URL makes a new handler take effect.
+const pushHandlerHash = createHash("sha256")
+  .update(readFileSync(new URL("./public/push-handler.js", import.meta.url)))
+  .digest("hex")
+  .slice(0, 8);
 
 export default defineConfig({
   // Only VITE_* variables reach the bundle; server secrets must never use this prefix.
@@ -52,7 +60,7 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/auth\//],
         runtimeCaching: [],
         // Web Push: show notifications and open "Dziś i jutro" on tap (public/push-handler.js).
-        importScripts: ["push-handler.js"],
+        importScripts: [`push-handler.js?v=${pushHandlerHash}`],
       },
     }),
   ],

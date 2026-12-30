@@ -2,6 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
+import { inflateSync } from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as push from "../../lib/push";
 import { renderAt } from "../../test/render";
@@ -227,9 +228,21 @@ describe("Service worker: push-handler.js", () => {
       tag: "digest-2026-10-09",
       lang: "pl",
       icon: "/pwa-192.png",
-      badge: "/pwa-192.png",
+      badge: "/notification-badge.png",
       data: { url: "/" },
     });
+  });
+
+  it("ikona paska stanu ma przezroczyste tło", () => {
+    const png = readFileSync(resolve(PWA_ROOT, "public/notification-badge.png"));
+    expect([png.readUInt32BE(16), png.readUInt32BE(20), png[25]]).toEqual([96, 96, 6]); // 96×96, RGBA
+    const idat: Buffer[] = [];
+    for (let at = 8; at < png.length; at += 12 + png.readUInt32BE(at)) {
+      if (png.toString("latin1", at + 4, at + 8) === "IDAT") idat.push(png.subarray(at + 8, at + 8 + png.readUInt32BE(at)));
+    }
+    // The top row (after its filter byte) is fully transparent; an opaque icon would show as a white square.
+    const topRow = inflateSync(Buffer.concat(idat)).subarray(1, 1 + 96 * 4);
+    expect(topRow.every((byte) => byte === 0)).toBe(true);
   });
 
   it("stuknięcie otwiera „Dziś i jutro”, nigdy obcą stronę", async () => {

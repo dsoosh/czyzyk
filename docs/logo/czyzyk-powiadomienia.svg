@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="98 22 268 268" role="img" aria-label="Czyżyk">
+  <!-- Status bar silhouette for apps/pwa/public/notification-badge.png (96 px). Android uses only the alpha channel. -->
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="98" y="22" width="268" height="268">
+      <rect x="98" y="22" width="268" height="268" fill="#fff"/>
+      <!-- eye -->
+      <circle cx="165" cy="103" r="10" fill="#000"/>
+      <!-- wing outline and bar -->
+      <path d="M326 222 C296 216 262 206 238 190 C214 174 200 154 206 134 C230 120 262 124 284 146" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g fill="#fff" mask="url(#cut)">
+    <!-- tail -->
+    <path d="M286 190 L360 234 L344 240 L364 260 L328 256 L268 216 Z"/>
+    <!-- body -->
+    <path d="M136 106 C136 78 154 62 178 62 C200 62 216 72 224 84 C250 94 266 112 280 136 C306 160 318 194 326 222 L286 212 C272 232 234 238 204 228 C172 218 152 192 146 160 Z"/>
+    <!-- bill -->
+    <path d="M144 92 L102 108 L144 122 Z"/>
+    <!-- legs -->
+    <path d="M200 222 L196 250 M228 226 L228 252" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>
