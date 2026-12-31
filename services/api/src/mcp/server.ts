@@ -57,7 +57,7 @@ export function buildMcpServer(db: Db, userId: string, log: ToolLog): McpServer 
     "list_events",
     {
       title: "Wydarzenia",
-      description: "Aktywne wydarzenia, które zaczynają się w podanych dniach (włącznie), z rzeczami i płatnościami.",
+      description: "Aktywne wydarzenia, które zaczynają się w podanych dniach (włącznie), i trwające wtedy zajęcia cykliczne, z rzeczami i płatnościami. Przy cyklicznych start to pierwsze zajęcia, a weekdays to dni tygodnia (1 = poniedziałek).",
       inputSchema: { from: day, to: day },
       annotations: read,
     },
@@ -67,7 +67,7 @@ export function buildMcpServer(db: Db, userId: string, log: ToolLog): McpServer 
     "find_duplicates",
     {
       title: "Możliwe duplikaty",
-      description: "Pary jednorazowych wydarzeń z tego samego dnia o podobnym tytule lub miejscu. To tylko podpowiedź: para może być dwoma różnymi wydarzeniami.",
+      description: "Pary wydarzeń z tego samego dnia albo zajęć cyklicznych w te same dni tygodnia o tej samej godzinie, o podobnym tytule lub miejscu. To tylko podpowiedź: para może być dwoma różnymi wydarzeniami.",
       inputSchema: { from: day, to: day },
       annotations: read,
     },
@@ -108,7 +108,7 @@ export function buildMcpServer(db: Db, userId: string, log: ToolLog): McpServer 
     {
       title: "Scal wydarzenia",
       description:
-        "Dołącza wydarzenie merge_id do keep_id, gdy to na pewno to samo wydarzenie. Rzeczy, płatności, grupy i wiadomości przechodzą na keep_id, a jego puste pola są uzupełniane. Można cofnąć.",
+        "Dołącza wydarzenie merge_id do keep_id, gdy to na pewno to samo wydarzenie. Rzeczy, płatności, grupy i wiadomości przechodzą na keep_id, a jego puste pola są uzupełniane. Zajęcia cykliczne da się scalić tylko przy tym samym początku, dniach, godzinie i końcu. Można cofnąć.",
       inputSchema: { keep_id: z.uuid(), merge_id: z.uuid(), rationale },
       annotations: write,
     },

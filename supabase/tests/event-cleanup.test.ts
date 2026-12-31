@@ -88,7 +88,7 @@ describe("scalanie wydarzeń", () => {
     ["inny dzień w Warszawie", { starts_at: "2026-10-14T23:30:00Z" }, /różnych dniach/],
     ["odwołane", { status: "cancelled" }, /aktywne/],
     ["do przeglądu", { status: "needs_review" }, /aktywne/],
-    ["cykliczne", { repeat_weekdays: [3] }, /cyklicznych/],
+    ["cykliczne z jednorazowym", { repeat_weekdays: [3] }, /cyklicznego z jednorazowym/],
     ["ocenione przez admina", { reviewed_at: "2026-10-01T10:00:00Z" }, /ocenił już administrator/],
     ["całe przedszkole", { group_id: null }, /całego przedszkola/],
     ["zajęcia w godzinach", { in_hours: true }, /stałe zajęcia/],
@@ -100,6 +100,35 @@ describe("scalanie wydarzeń", () => {
     await expect(merge(keep, other)).rejects.toThrow(message);
     expect(await event(other)).toEqual(before);
     expect((await one("select count(*)::int as n from cleanup_actions")).n).toBe(0);
+  });
+
+  it("łączy takie same zajęcia cykliczne z dwóch grup i pozwala to cofnąć", async () => {
+    const series = { repeat_weekdays: [3], repeat_until: "2027-06-23" };
+    const keep = await addEvent({ ...series, ends_at: "2026-10-14T07:45:00Z" });
+    const other = await addEvent({ ...series, group_id: wilki });
+    await db.client.query("insert into payments (description, event_id, group_id) values ('zajęcia', $1, $2)", [other, wilki]);
+    const before = await event(other);
+    const action = await merge(keep, other);
+    expect(await event(keep)).toMatchObject({ status: "active", repeat_weekdays: [3], extra_group_ids: [wilki] });
+    expect(await event(other)).toMatchObject({ status: "cancelled", merged_into: keep });
+    expect((await one("select event_id from payments")).event_id).toBe(keep);
+    const days = async () =>
+      (await as(db.client, user(olaId), (q) => q("select o.id from event_occurrences('2026-10-19', '2026-10-25') o join events e on e.id = o.id and e.status = 'active'"))).rows.map((r) => r.id);
+    expect(await days()).toEqual([keep]);
+    await undo(action);
+    expect(await event(other)).toMatchObject({ status: "active", merged_into: null, repeat_weekdays: before.repeat_weekdays });
+    expect(await days()).toEqual([other]);
+  });
+
+  it.each([
+    ["inne dni", { repeat_weekdays: [3, 5] }],
+    ["inny koniec", { repeat_until: "2027-01-31" }],
+    ["inna godzina", { starts_at: "2026-10-14T08:00:00Z" }],
+  ])("odrzuca zajęcia cykliczne: %s", async (_name, fields) => {
+    const keep = await addEvent({ repeat_weekdays: [3] });
+    const other = await addEvent({ repeat_weekdays: [3], group_id: wilki, ...fields });
+    await expect(merge(keep, other)).rejects.toThrow(/inny początek, dni/);
+    expect((await event(other)).status).toBe("active");
   });
 
   it("odrzuca prywatne wydarzenie rodziny i to samo wydarzenie", async () => {

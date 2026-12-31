@@ -3,7 +3,7 @@ import { duplicateCandidates, hideNumbers, type EventRow } from "./data.js";
 
 const event = (o: Partial<EventRow>): EventRow => ({
   id: "a", title: "Bal", start: "2026-10-14", end: null, all_day: true, location: null, meeting_point: null, whole_kindergarten: false,
-  groups: ["Sowy"], children: [], recurring: false, routine: false, reviewed_by_admin: false, bring: [], payments: [], ...o,
+  groups: ["Sowy"], children: [], recurring: false, weekdays: null, repeat_until: null, routine: false, reviewed_by_admin: false, bring: [], payments: [], ...o,
 });
 
 describe("duplicateCandidates", () => {
@@ -17,10 +17,21 @@ describe("duplicateCandidates", () => {
     expect(pairs.map((p) => p.a.id + p.b.id)).toEqual(["ab", "cd"]);
   });
 
-  it("pomija inne dni, wydarzenia cykliczne i puste miejsca", () => {
+  it("pomija inne dni, parę cykliczne z jednorazowym i puste miejsca", () => {
     expect(
-      duplicateCandidates([event({ id: "a" }), event({ id: "b", start: "2026-10-15" }), event({ id: "c", recurring: true }), event({ id: "d", title: "Zebranie" })]),
+      duplicateCandidates([event({ id: "a" }), event({ id: "b", start: "2026-10-15" }), event({ id: "c", recurring: true, weekdays: [3] }), event({ id: "d", title: "Zebranie" })]),
     ).toEqual([]);
+  });
+
+  it("łączy w pary zajęcia cykliczne z tych samych dni tygodnia i godziny", () => {
+    const series = (o: Partial<EventRow>) => event({ title: "J. angielski – dodatkowy", start: "2026-10-19T14:30", all_day: false, recurring: true, weekdays: [1], ...o });
+    const pairs = duplicateCandidates([
+      series({ id: "a" }),
+      series({ id: "b", title: "Angielski dla dzieci w wieku szkolnym", start: "2026-10-26T14:30" }),
+      series({ id: "c", weekdays: [1, 3] }),
+      series({ id: "d", start: "2026-10-19T15:30" }),
+    ]);
+    expect(pairs.map((p) => p.a.id + p.b.id)).toEqual(["ab"]);
   });
 });
 

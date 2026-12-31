@@ -163,4 +163,23 @@ describe("narzędzia", () => {
     expect(log).toContain("merge_events");
     for (const secret of [SECRET_TEXT, "Zajezdni", "ta sama wycieczka", "Bearer", "teatrzyk"]) expect(log).not.toContain(secret);
   });
+
+  it("pokazuje zajęcia cykliczne, które trwają w podanych dniach", async () => {
+    await db.client.query("delete from cleanup_actions; delete from events");
+    const add = (title: string, until: string | null) =>
+      db.client.query("insert into events (title, starts_at, repeat_weekdays, repeat_until) values ($1, '2026-10-19T12:30:00Z', '{1}', $2)", [title, until]);
+    await add("J. angielski – dodatkowy", null);
+    await add("Angielski dla dzieci", "2027-06-21");
+    await add("Angielski na próbę", "2026-11-30");
+    await db.client.query("insert into events (title, starts_at) values ('Bal', '2026-10-19T12:30:00Z')");
+
+    const { client, call } = await connect();
+    const range = { from: "2026-12-01", to: "2026-12-31" };
+    const { data } = await call("list_events", range);
+    expect(data.map((e: { title: string }) => e.title).sort()).toEqual(["Angielski dla dzieci", "J. angielski – dodatkowy"]);
+    expect(data[0]).toMatchObject({ start: "2026-10-19T14:30", recurring: true, weekdays: [1] });
+    expect((await call("find_duplicates", range)).data).toHaveLength(1);
+    expect((await call("list_events", { from: "2026-09-01", to: "2026-09-30" })).data).toEqual([]);
+    await client.close();
+  });
 });

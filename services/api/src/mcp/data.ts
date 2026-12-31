@@ -32,18 +32,24 @@ export interface EventRow {
   /** Children the event is for; empty: the whole group. */
   children: string[];
   recurring: boolean;
+  /** ISO weekdays of a recurring event (1 = Monday), else null; `start` is its first occurrence. */
+  weekdays: number[] | null;
+  /** Last day of a recurring event; null: no end. */
+  repeat_until: string | null;
   routine: boolean;
   reviewed_by_admin: boolean;
   bring: string[];
   payments: string[];
 }
 
-/** Active events that start between two Warsaw days (inclusive); one family's private events are left out. */
+/** Active events that start between two Warsaw days (inclusive), and recurring ones still running then; one family's private events are left out. */
 export async function listEvents(db: Db, from: string, to: string): Promise<EventRow[]> {
   const { rows } = await db.query<EventRow>(
     `select e.id, e.title, ${local("e.starts_at", "e.all_day")} as start, ${local("e.ends_at", "e.all_day")} as end,
             e.all_day, e.location, e.meeting_point, e.group_id is null as whole_kindergarten, ${GROUPS} as groups,
-            e.audience as children, e.repeat_weekdays is not null as recurring, e.in_hours as routine,
+            e.audience as children, e.repeat_weekdays is not null as recurring,
+            case when e.repeat_weekdays is not null then array(select distinct d from unnest(e.repeat_weekdays) d order by d) end as weekdays,
+            to_char(e.repeat_until, 'YYYY-MM-DD') as repeat_until, e.in_hours as routine,
             e.reviewed_at is not null as reviewed_by_admin,
             array(select b.description from public.bring_items b
                    where b.event_id = e.id and b.status = 'active' and b.family_id is null order by 1) as bring,
@@ -51,7 +57,9 @@ export async function listEvents(db: Db, from: string, to: string): Promise<Even
                    where p.event_id = e.id and p.status = 'active' and p.family_id is null order by 1) as payments
        from public.events e
       where e.status = 'active' and e.family_id is null
-        and (e.starts_at at time zone 'Europe/Warsaw')::date between $1::date and $2::date
+        and (e.starts_at at time zone 'Europe/Warsaw')::date <= $2::date
+        and ((e.starts_at at time zone 'Europe/Warsaw')::date >= $1::date
+             or (e.repeat_weekdays is not null and coalesce(e.repeat_until, $1::date) >= $1::date))
       order by e.starts_at, e.created_at
       limit ${MAX_EVENTS}`,
     [from, to],
@@ -84,13 +92,19 @@ export interface Candidate {
   b: EventRow;
 }
 
-/** Pairs worth a look: one-off events of the same day with a similar title or place. */
+/** One-off events of the same day, or series on the same weekdays at the same time. */
+function sameTime(a: EventRow, b: EventRow): boolean {
+  if (a.recurring !== b.recurring || a.routine !== b.routine) return false;
+  if (!a.recurring) return a.start.slice(0, 10) === b.start.slice(0, 10);
+  return a.start.slice(10) === b.start.slice(10) && a.weekdays?.join() === b.weekdays?.join();
+}
+
+/** Pairs worth a look: events at the same time with a similar title or place. */
 export function duplicateCandidates(events: EventRow[]): Candidate[] {
   const pairs: Candidate[] = [];
-  const oneOff = events.filter((e) => !e.recurring);
-  oneOff.forEach((a, i) => {
-    for (const b of oneOff.slice(i + 1)) {
-      if (a.start.slice(0, 10) !== b.start.slice(0, 10) || a.routine !== b.routine) continue;
+  events.forEach((a, i) => {
+    for (const b of events.slice(i + 1)) {
+      if (!sameTime(a, b)) continue;
       const same_title = overlap(a.title, b.title) >= 0.5;
       const same_place = overlap(a.location, b.location) >= 0.5;
       if (same_title || same_place) pairs.push({ day: a.start.slice(0, 10), same_title, same_place, a, b });
