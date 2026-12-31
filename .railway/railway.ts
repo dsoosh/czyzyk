@@ -90,6 +90,8 @@ export default defineRailway(() => {
       OPENAI_API_KEY: preserve(),
       OPENAI_CHAT_MODEL: preserve(),
       ASSISTANT_DAILY_LIMIT: "100",
+      // Cleaning up over MCP (mcp-access): the OAuth client registered in Supabase for Claude; unset = /mcp is off.
+      MCP_OAUTH_CLIENT_ID: preserve(),
     },
   });
 

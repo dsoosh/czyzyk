@@ -86,6 +86,8 @@ export interface EventItem extends Provenance {
   /** Recurring events (recurring-events): ISO weekdays, 1 = Monday; null for one-off events. */
   repeat_weekdays?: number[] | null;
   repeat_until?: string | null;
+  /** The event this one was joined to while cleaning up duplicates (event-cleanup). */
+  merged_into?: string | null;
   /** Set on an occurrence of a recurring event (lib/recurrence). */
   occurrence_day?: string;
 }
@@ -139,7 +141,7 @@ export interface Group {
 const PROVENANCE = "id, group_id, source_message_ids, confidence, rationale, status";
 /** Items a group can join (events, bring items, payments, actions); closures have no extra groups. */
 const SHARED = `${PROVENANCE}, extra_group_ids`;
-export const EVENT_COLUMNS = `${SHARED}, child_ids, title, starts_at, ends_at, all_day, location, meeting_point, drop_offs, schedule, in_hours, repeat_weekdays, repeat_until`;
+export const EVENT_COLUMNS = `${SHARED}, child_ids, title, starts_at, ends_at, all_day, location, meeting_point, drop_offs, schedule, in_hours, repeat_weekdays, repeat_until, merged_into`;
 export const BRING_COLUMNS = `${SHARED}, child_ids, event_id, description, due_date, packed_by, packed_at`;
 export const PAYMENT_COLUMNS = `${SHARED}, child_ids, event_id, description, amount_pln, due_date, paid_by, paid_at`;
 export const ACTION_COLUMNS = `${SHARED}, child_ids, question, due_date, resolved_by, resolved_at, suggested_actions, resolution, kind`;
@@ -325,7 +327,11 @@ export async function fetchEvent(db: Db, id: string) {
     run<Payment[]>(db.from(ITEM_TABLES.payment).select(PAYMENT_COLUMNS).eq("event_id", id).eq("status", "active").order("due_date")),
     fetchGroupNames(db),
   ]);
-  return { event, bring, payments, groups };
+  // Null also when the family does not see the other event.
+  const mergedInto = event?.merged_into
+    ? await run<{ id: string; title: string } | null>(db.from("events").select("id, title").eq("id", event.merged_into).maybeSingle())
+    : null;
+  return { event, bring, payments, groups, mergedInto };
 }
 
 export interface ContextMessage {

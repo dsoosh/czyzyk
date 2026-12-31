@@ -25,6 +25,8 @@ Admin ma dziś RPC `review_item` i `admin_delete_event`. Usunięcie jest trwałe
 ## Risks / Trade-offs
 
 - Serwer OAuth w Supabase jest w becie → osobny moduł weryfikacji; wyłączenie `client_id` w konfiguracji zamyka `/mcp`.
+- Token klienta OAuth nadal działa w samym Supabase Auth (np. odczyt własnego konta) → nie daje dostępu do danych Czyżyka; zgodę można odebrać w Supabase.
+- Wydarzenie dla całej grupy i wydarzenie dla wybranych dzieci innej grupy → baza odmawia, bo scalenie pokazałoby je zbyt wielu rodzinom albo ukryło przed częścią.
 - Błędne scalenie → ograniczenia w bazie, dziennik i „Cofnij”.
 - Treść wiadomości trafia do rozmowy Claude admina → narzędzie źródeł zwraca wiadomości tylko jednej sprawy, bez numerów telefonów; logi API nie zawierają argumentów ani wyników.
 
@@ -38,5 +40,6 @@ Wycofanie: usunięcie `client_id` z konfiguracji i odebranie zgody.
 
 ## Open Questions
 
-- Czy Claude zapisuje pewne sprawy sam (założenie tej wersji), czy tylko proponuje? W drugim wariancie narzędzia do zapisu są używane dopiero po odpowiedzi admina.
 - Częstotliwość; założenie: raz dziennie wieczorem.
+
+Rozstrzygnięte 2026-12-31: Claude sam zapisuje pewne sprawy, a wątpliwe opisuje w podsumowaniu.

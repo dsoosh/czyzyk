@@ -18,7 +18,7 @@ Scalenie SHALL zostawić jedno wydarzenie, przenieść na nie grupy, adresatów,
 - **THEN** po scaleniu nadal nie widzi wydarzenia
 
 ### Requirement: Granice scalania
-Baza MUST odrzucić scalenie, gdy wydarzenia są w różnych dniach, któreś jest nieaktywne, cykliczne albo prywatne dla rodziny, gdy dołączane ocenił już admin albo gdy przekroczono dzienny limit zapisów.
+Baza MUST odrzucić scalenie, gdy wydarzenia są w różnych dniach, któreś jest nieaktywne, cykliczne albo prywatne dla rodziny, gdy dołączane ocenił już admin, gdy scalenie zmieniłoby krąg rodzin (wydarzenie całej grupy z wydarzeniem wybranych dzieci innej grupy) albo gdy przekroczono dzienny limit zapisów.
 
 #### Scenario: Różne dni
 - **WHEN** Claude spróbuje scalić wydarzenia z różnych dni

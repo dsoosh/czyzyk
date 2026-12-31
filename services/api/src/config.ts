@@ -21,6 +21,10 @@ export const apiEnvSchema = baseEnvSchema.extend({
   OPENAI_CHAT_MODEL: z.string().min(1).optional(),
   /** Questions per family member and Warsaw day. */
   ASSISTANT_DAILY_LIMIT: z.coerce.number().int().positive().default(100),
+  /** OAuth client registered in Supabase for Claude (mcp-access). Without it /mcp answers 503. */
+  MCP_OAUTH_CLIENT_ID: z.string().min(1).optional(),
+  /** This API's public domain, set by Railway: the address of the MCP server in its OAuth metadata. */
+  RAILWAY_PUBLIC_DOMAIN: z.string().min(1).optional(),
   /** Comma-separated PWA origins (or bare domains) allowed to call /push/* from the browser. */
   PWA_ORIGIN: z
     .string()
