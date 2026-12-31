@@ -14,6 +14,7 @@
     "@anthropic-ai/sdk": "^0.131.0",
     "@czyzyk/shared": "*",
     "@fastify/cors": "^11.3.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "fastify": "^5.12.0",
     "jose": "^6.2.12",
     "pg": "^8.23.1",

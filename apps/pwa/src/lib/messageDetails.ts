@@ -7,6 +7,8 @@ export interface MessageItem {
   id: string;
   title: string;
   status: string;
+  /** An event joined to another one (event-cleanup). */
+  merged?: boolean;
   /** What the message did to it: created, changed, cancelled; empty when only its source. */
   ops: ("create" | "update" | "cancel")[];
 }
@@ -26,7 +28,7 @@ export interface MessageDetails {
 }
 
 const TITLE_COLUMNS: Record<ItemKind, string> = {
-  event: "id, title, status",
+  event: "id, title, status, merged_into",
   bring_item: "id, description, status",
   payment: "id, description, status",
   action_required: "id, question, status",
@@ -72,7 +74,7 @@ export async function fetchMessageDetails(db: Db, messageId: string, admin: bool
     const rows = await run<(Record<string, unknown> & { id: string; status: string })[]>(
       db.from(ITEM_TABLES[kind]).select(TITLE_COLUMNS[kind]).in("id", ids),
     );
-    for (const row of rows) items.push({ kind, id: row.id, title: itemTitle(kind, row), status: row.status, ops: byKey.get(`${kind}:${row.id}`)!.ops });
+    for (const row of rows) items.push({ kind, id: row.id, title: itemTitle(kind, row), status: row.status, merged: row.merged_into != null, ops: byKey.get(`${kind}:${row.id}`)!.ops });
   }
   return { items, calls };
 }

@@ -7,8 +7,9 @@ import type { ApiConfig } from "./config.js";
 import { icalRoutes } from "./ical/routes.js";
 import { importRoutes } from "./import/routes.js";
 import { ingestRoutes } from "./ingest/routes.js";
+import { mcpRoutes } from "./mcp/routes.js";
 import { pushRoutes } from "./push/routes.js";
-import { createSessionVerifier, type SessionVerifier } from "./push/session.js";
+import { createClientVerifier, createSessionVerifier, supabaseIssuer, type SessionVerifier } from "./push/session.js";
 import { DailyLimiter, RateLimiter } from "./rateLimit.js";
 
 export interface AppDeps {
@@ -18,6 +19,8 @@ export interface AppDeps {
   now?: () => number;
   /** Overrides session verification for /push/* (tests verify against a local key set). */
   verifySession?: SessionVerifier;
+  /** Overrides verification of MCP tokens (tests verify against a local key set). */
+  verifyMcpClient?: SessionVerifier;
   /** Claude for /assistant/ask; null or absent answers 503 (no CHAT_MODEL / ANTHROPIC_API_KEY). */
   assistantModel?: AssistantModel | null;
 }
@@ -28,7 +31,7 @@ export interface AppDeps {
  */
 export function buildApp(
   config: Pick<ApiConfig, "LOG_LEVEL" | "NODE_ENV" | "INGEST_RATE_LIMIT_PER_IP" | "INGEST_RATE_LIMIT_PER_TOKEN"> &
-    Partial<Pick<ApiConfig, "SUPABASE_URL" | "SUPABASE_JWT_SECRET" | "PWA_ORIGIN" | "ASSISTANT_DAILY_LIMIT">>,
+    Partial<Pick<ApiConfig, "SUPABASE_URL" | "SUPABASE_JWT_SECRET" | "PWA_ORIGIN" | "ASSISTANT_DAILY_LIMIT" | "MCP_OAUTH_CLIENT_ID" | "RAILWAY_PUBLIC_DOMAIN">>,
   deps: AppDeps,
 ): FastifyInstance {
   const silent = config.NODE_ENV === "test" && !deps.logStream;
@@ -83,6 +86,19 @@ export function buildApp(
     perUser: new RateLimiter(10, deps.now),
     daily: new DailyLimiter(config.ASSISTANT_DAILY_LIMIT ?? 100),
     now: deps.now,
+  });
+  const { SUPABASE_URL: supabaseUrl, MCP_OAUTH_CLIENT_ID: clientId, RAILWAY_PUBLIC_DOMAIN: domain } = config;
+  app.register(mcpRoutes, {
+    db: deps.db,
+    oauth:
+      supabaseUrl && clientId && domain
+        ? {
+            verify: deps.verifyMcpClient ?? createClientVerifier({ supabaseUrl, jwtSecret: config.SUPABASE_JWT_SECRET, clientId }),
+            issuer: supabaseIssuer(supabaseUrl),
+            origin: `https://${domain}`,
+          }
+        : null,
+    perIp: new RateLimiter(120, deps.now),
   });
   app.register(icalRoutes, { prefix: "/ical", db: deps.db, perIp: new RateLimiter(config.INGEST_RATE_LIMIT_PER_IP, deps.now) });
 

@@ -45,6 +45,12 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      # Robolectric downloads its Android runtime from Maven Central during the tests, outside Gradle's
+      # cache; Maven sometimes refuses and every Robolectric test fails.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('apps/android/gradle/libs.versions.toml') }}
       # assembleRelease (R8, unsigned here) catches release-only breakage before android-release.yml.
       - run: ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease --stacktrace
       - name: Release APK size

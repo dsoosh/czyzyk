@@ -53,7 +53,7 @@ export function MessageDetailsPanel({ message, admin }: { message: ContextMessag
                   <span className="text-xs text-slate-500">
                     {item.ops.length > 0 && ` · ${item.ops.map((op) => OP_LABELS[op]).join(", ")}`}
                     {item.status === "needs_review" && " · czeka na przegląd"}
-                    {item.status === "cancelled" && " · odwołane"}
+                    {item.status === "cancelled" && (item.merged ? " · połączone z innym" : " · odwołane")}
                   </span>
                 </li>
               ))}

@@ -23,6 +23,9 @@ export function AdminLayout() {
           Przegląd
           <ReviewBadge pending={context?.reviewCount ?? 0} className="ml-1 inline-block" />
         </NavLink>
+        <NavLink to="/admin/porzadki" className={tab}>
+          Porządki
+        </NavLink>
         <NavLink to="/admin/import" className={tab}>
           Import
         </NavLink>

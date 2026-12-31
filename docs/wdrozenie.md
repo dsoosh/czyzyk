@@ -224,3 +224,19 @@ Domyślnie wszystkie wywołania modeli idą do Anthropic (`ANTHROPIC_API_KEY`, n
 - **api**: `OPENAI_API_KEY` i `OPENAI_CHAT_MODEL` – asystent „Zapytaj”.
 
 Usunięcie tych zmiennych przywraca Anthropic. Nazwę użytego modelu widać przy każdym wpisie w **Admin → LLM**.
+
+# Porządki przez Claude (MCP)
+
+Claude może łączyć zdublowane wydarzenia i rozstrzygać niepewne sprawy z **Przeglądu**. Łączy się z usługą `api` pod adresem `/mcp`, tylko za zgodą administratora. Niczego nie usuwa trwale, a każdą zmianę widać i można cofnąć w **Admin → Porządki**. Dopóki nie ustawisz `MCP_OAUTH_CLIENT_ID`, adres `/mcp` odpowiada 503.
+
+1. **Supabase → Authentication → OAuth Server:** włącz serwer OAuth (funkcja w wersji beta), wpisz *Authorization Path* `/oauth/zgoda` i zostaw **wyłączoną** dynamiczną rejestrację klientów. *Site URL* musi być adresem PWA (sekcja 2).
+2. **Supabase → Authentication → OAuth Apps → Add a new client:** nazwa `Claude`, typ **Public**, Redirect URI `https://claude.ai/api/mcp/auth_callback`. Skopiuj *Client ID*.
+3. **Railway → usługa `api` → Variables:** `MCP_OAUTH_CLIENT_ID` = skopiowany *Client ID*. Usługa musi mieć publiczną domenę.
+4. **Claude → Customize → Connectors → Add custom connector:** adres `https://<domena api>/mcp`, a w ustawieniach OAuth wpisz ten sam *Client ID* i zostaw puste pole hasła klienta. Połącz, zaloguj się kontem administratora i zatwierdź dostęp na stronie Czyżyka.
+5. Zezwól konektorowi na używanie narzędzi bez pytania, jeśli mają działać w zaplanowanym zadaniu.
+
+**Sprawdzenie:** poproś Claude o listę możliwych duplikatów, bez zmieniania czegokolwiek. Potem połącz jedną parę i cofnij ją w **Admin → Porządki**.
+
+**Wyłączenie:** usuń `MCP_OAUTH_CLIENT_ID` z Railway albo klienta w Supabase.
+
+Wiadomości źródłowe, które Claude czyta przy ocenie sprawy, trafiają do rozmowy na koncie Claude administratora. Numery telefonów są ukrywane. Logi usługi `api` zawierają tylko nazwę narzędzia, wynik i czas.

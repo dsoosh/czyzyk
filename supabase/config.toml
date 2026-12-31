@@ -48,6 +48,12 @@ client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
 secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
 skip_nonce_check = false
 
+# mcp-access: Claude signs in as a client registered by hand; nobody can register one on their own.
+[auth.oauth_server]
+enabled = true
+allow_dynamic_registration = false
+authorization_url_path = "/oauth/zgoda"
+
 # Rejects every email that is not on public.allowed_emails before the account exists.
 [auth.hook.before_user_created]
 enabled = true

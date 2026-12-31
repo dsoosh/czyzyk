@@ -10,6 +10,7 @@ import { ImportPage } from "./pages/admin/ImportPage";
 import { KindergartenPage } from "./pages/admin/KindergartenPage";
 import { LlmCallsPage } from "./pages/admin/LlmCallsPage";
 import { PromptsPage } from "./pages/admin/PromptsPage";
+import { CleanupsPage } from "./pages/admin/CleanupsPage";
 import { ContactsPage } from "./pages/admin/ContactsPage";
 import { ReviewPage } from "./pages/admin/ReviewPage";
 import { EvalCasePage } from "./pages/admin/EvalCasePage";
@@ -25,6 +26,7 @@ import { ClosuresPage } from "./pages/lists/ClosuresPage";
 import { ListsLayout } from "./pages/lists/ListsLayout";
 import { PaymentsPage } from "./pages/lists/PaymentsPage";
 import { LoginPage } from "./pages/LoginPage";
+import { ConsentPage, takePendingConsent } from "./pages/ConsentPage";
 import { NoAccessPage } from "./pages/NoAccessPage";
 import { SettingsPage } from "./pages/settings/SettingsPage";
 import { SourcePage } from "./pages/SourcePage";
@@ -33,6 +35,9 @@ import { WaitingPage } from "./pages/WaitingPage";
 
 export function App() {
   const { state, refreshProfile } = useAuth();
+
+  // Signing in returns to the home page, so the request to connect Claude is remembered (mcp-access).
+  const consent = takePendingConsent();
 
   const landing = useLanding(state.status === "loading");
   // Sign-in shows the same landing itself, so nobody waits for its button.
@@ -57,6 +62,7 @@ export function App() {
         </div>
       );
     case "ready":
+      if (consent) return <ConsentPage authorizationId={consent} />;
       return (
         <Routes>
           <Route element={<Layout />}>
@@ -79,6 +85,7 @@ export function App() {
                 <Route path="urzadzenia" element={<DevicesPage />} />
                 <Route path="grupy" element={<GroupsPage />} />
                 <Route path="przeglad" element={<ReviewPage />} />
+                <Route path="porzadki" element={<CleanupsPage />} />
                 <Route path="import" element={<ImportPage />} />
                 <Route path="przedszkole" element={<KindergartenPage />} />
                 <Route path="kontakty" element={<ContactsPage />} />

@@ -23,7 +23,7 @@ export function EventPage() {
   const { data, error, loading, reload } = useLoader(() => fetchEvent(client, id), [client, id]);
   if (error) return <LoadError message={error} onRetry={reload} />;
   if (!data) return loading ? <Loading /> : null;
-  const { event, bring, payments, groups } = data;
+  const { event, bring, payments, groups, mergedInto } = data;
   if (!event) return <p className="text-slate-600">Nie znaleziono wydarzenia.</p>;
 
   const day = warsawDay(event.starts_at);
@@ -41,7 +41,20 @@ export function EventPage() {
         <RepeatIcon event={event} />
         {event.title}
       </h1>
-      {event.status === "cancelled" && <p className="font-semibold text-red-700">Odwołane</p>}
+      {event.merged_into ? (
+        <p className="font-semibold text-slate-700">
+          Połączone z{" "}
+          {mergedInto ? (
+            <Link to={`/kalendarz/wydarzenie/${mergedInto.id}`} className="text-brand-700 underline">
+              {mergedInto.title}
+            </Link>
+          ) : (
+            "innym wydarzeniem"
+          )}
+        </p>
+      ) : (
+        event.status === "cancelled" && <p className="font-semibold text-red-700">Odwołane</p>
+      )}
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-2xl bg-white p-4 shadow-sm">
         <dt className="text-slate-500">Termin</dt>
         <dd>{repeatLabel(event) ? `${repeatLabel(event)}, od ${when}` : when}</dd>
