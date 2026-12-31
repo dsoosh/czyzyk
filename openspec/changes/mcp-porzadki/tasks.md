@@ -5,12 +5,14 @@
 - [x] 1.1 Migracja: `events.merged_into`, dziennik porządków z RLS tylko dla admina; weryfikacja: test bazodanowy, w tym osoba spoza rodziny
 - [x] 1.2 Funkcje scalania, decyzji w przeglądzie i cofania z granicami i limitem; weryfikacja: test bazodanowy każdego scenariusza `event-cleanup`
 - [x] 1.3 Odcięcie tokenów z `client_id` od tabel i RPC; weryfikacja: test bazodanowy obejmujący wszystkie funkcje dostępne dla `authenticated` oraz zwykłą sesję
+- [x] 1.4 Scalanie takich samych zajęć cyklicznych; weryfikacja: test bazodanowy scalenia, cofnięcia i odmów
 
 ## 2. API
 
 - [x] 2.1 Weryfikacja tokenu MCP, metadane logowania i odmowa tokenów OAuth w pozostałych adresach; weryfikacja: testy scenariuszy `mcp-access`
 - [x] 2.2 Narzędzia MCP do odczytu i zapisu; weryfikacja: test klientem MCP na testowej bazie
 - [x] 2.3 Logi bez treści; weryfikacja: test przechwytujący logi
+- [x] 2.4 Zajęcia cykliczne na liście wydarzeń i duplikatów; weryfikacja: testy jednostkowe i test narzędzia na testowej bazie
 
 ## 3. PWA
 

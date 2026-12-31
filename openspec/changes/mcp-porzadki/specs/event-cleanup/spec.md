@@ -18,10 +18,18 @@ Scalenie SHALL zostawić jedno wydarzenie, przenieść na nie grupy, adresatów,
 - **THEN** po scaleniu nadal nie widzi wydarzenia
 
 ### Requirement: Granice scalania
-Baza MUST odrzucić scalenie, gdy wydarzenia są w różnych dniach, któreś jest nieaktywne, cykliczne albo prywatne dla rodziny, gdy dołączane ocenił już admin, gdy scalenie zmieniłoby krąg rodzin (wydarzenie całej grupy z wydarzeniem wybranych dzieci innej grupy) albo gdy przekroczono dzienny limit zapisów.
+Baza MUST odrzucić scalenie, gdy wydarzenia są w różnych dniach, któreś jest nieaktywne albo prywatne dla rodziny, gdy tylko jedno jest cykliczne albo zajęcia cykliczne różnią się początkiem, dniami tygodnia, godziną lub końcem, gdy dołączane ocenił już admin, gdy scalenie zmieniłoby krąg rodzin (wydarzenie całej grupy z wydarzeniem wybranych dzieci innej grupy) albo gdy przekroczono dzienny limit zapisów.
 
 #### Scenario: Różne dni
 - **WHEN** Claude spróbuje scalić wydarzenia z różnych dni
+- **THEN** operacja jest odrzucona, a dane się nie zmieniają
+
+#### Scenario: Takie same zajęcia cykliczne
+- **WHEN** Claude scali cotygodniowe zajęcia ogłoszone w dwóch grupach, z tym samym początkiem, dniem, godziną i końcem
+- **THEN** w kalendarzu zostaje jedna seria, widoczna dla rodzin obu grup
+
+#### Scenario: Zajęcia cykliczne w innych terminach
+- **WHEN** serie różnią się dniami tygodnia, godziną, początkiem albo końcem
 - **THEN** operacja jest odrzucona, a dane się nie zmieniają
 
 #### Scenario: Wydarzenie poprawione przez admina
@@ -53,3 +61,10 @@ Każda operacja zapisu SHALL trafić do dziennika z uzasadnieniem i dać się co
 #### Scenario: Użytkownik spoza rodziny
 - **WHEN** osoba spoza rodziny albo członek rodziny bez roli admina próbuje odczytać dziennik
 - **THEN** nie dostaje żadnych wpisów
+
+### Requirement: Wyszukiwanie duplikatów
+Lista wydarzeń SHALL zawierać także zajęcia cykliczne, które zaczęły się wcześniej, a trwają w podanym zakresie. Lista możliwych duplikatów SHALL obejmować pary zajęć cyklicznych w te same dni tygodnia o tej samej godzinie.
+
+#### Scenario: Zajęcia trwające od jesieni
+- **WHEN** Claude szuka duplikatów w grudniu, a dwie takie same serie zaczęły się w październiku
+- **THEN** ta para jest na liście

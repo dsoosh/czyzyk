@@ -18,9 +18,10 @@ Admin ma dziś RPC `review_item` i `admin_delete_event`. Usunięcie jest trwałe
 4. **Uprawnienie sprawdzane przy każdym wywołaniu.** API weryfikuje podpis, `client_id` i aktualną rolę admina, po czym wywołuje wąskie funkcje SQL niedostępne dla `anon` i `authenticated`. Alternatywa: rola zapisana w tokenie. Odrzucona: odebranie roli działałoby z opóźnieniem.
 5. **Scalenie to status `cancelled` i `merged_into`.** Alternatywa: `admin_delete_event`. Odrzucona: nie da się cofnąć.
 6. **Dziennik porządków ze stanem przed i po.** Cofnięcie przywraca stan sprzed operacji tylko wtedy, gdy elementy nie zmieniły się później. Alternatywa: odtwarzanie z `item_changes`. Odrzucona: historia nie zawiera grup, powiązań ani decyzji admina.
-7. **Granice pilnuje baza, a nie instrukcja dla modelu:** ten sam dzień, oba wydarzenia aktywne i jednorazowe, brak wydarzeń prywatnych rodzin, limit zapisów na dobę. Treść wiadomości jest niezaufana i może próbować sterować modelem. Alternatywa: same zasady w prompcie.
+7. **Granice pilnuje baza, a nie instrukcja dla modelu:** ten sam dzień, oba wydarzenia aktywne, oba jednorazowe albo oba z tej samej serii terminów, brak wydarzeń prywatnych rodzin, limit zapisów na dobę. Treść wiadomości jest niezaufana i może próbować sterować modelem. Alternatywa: same zasady w prompcie.
 8. **Sprawy już ocenione przez admina są nietykalne dla automatu**, z jednym wyjątkiem: ocenione wydarzenie może być tym, które zostaje; jego treść się nie zmienia.
 9. **Wątpliwe przypadki trafiają do podsumowania przebiegu, nie do bazy.** Alternatywa: nowy rodzaj propozycji w „Przeglądzie”. Odłożona, bo wymaga przebudowy tej strony.
+10. **Serie scalane tylko przy identycznych terminach.** Pierwszy przebieg pominął zajęcia ogłoszone w dwóch grupach. Alternatywa: suma dni i dat obu serii. Odrzucona: dodałaby albo odebrała komuś zajęcia; takie pary Claude tylko zgłasza.
 
 ## Risks / Trade-offs
 
